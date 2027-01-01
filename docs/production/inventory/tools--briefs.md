@@ -172,3 +172,4 @@
 | [tools/briefs/update-2027-01-01a-her-shore.json](../../../tools/briefs/update-2027-01-01a-her-shore.json) | 7574 |
 | [tools/briefs/update-2027-01-01b-orchil-and-light.json](../../../tools/briefs/update-2027-01-01b-orchil-and-light.json) | 3833 |
 | [tools/briefs/update-2027-01-01b-river-tube.json](../../../tools/briefs/update-2027-01-01b-river-tube.json) | 3870 |
+| [tools/briefs/update-2027-01-01c-gulls.json](../../../tools/briefs/update-2027-01-01c-gulls.json) | 2349 |

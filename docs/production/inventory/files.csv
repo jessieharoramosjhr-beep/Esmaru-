@@ -134,15 +134,15 @@ docs/animals/RABBITS.md,docs/animals,6320,37c9cff0ed786b477d410380a60e1b6950d135
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/animals/WOLVES.md,docs/animals,5099,55085c254eafe07e0301dd2ce199549be5bd9936
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,9854255,793401cdc3ad81f431a7e1e87c31e96965916543
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,9919387,512cfe306a3fe7c5411eca35349395ec1bca146f
 docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,8368477,b674582bd37188430e05edded87530872ce0cf89
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,7417601,a89aaf469897c75fd2b7d19fe7bb2fa2a0ac5ed7
-docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2429708,443f38e9e08c38452dba83211b27647bf2804dc8
+docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2494499,7a334a846ac10b00183b16938e8ef354fe1a5aa0
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b9c90869eb3c64f30d58e0c331e9b93e0
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,2445670,7487e1a503d7c0cb2a5e3f34534f8880d1f4db10
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1801311,2ad94caee62492893e7abdcd670262aa09c94790
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,67703015,a0f9f891724e6eca5a69cc4edeca0de4fcc75f4e
-docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,27661958,19c0b40fb736c653ddc43235b74bd5226ec7614b
+docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,27662292,046828423aa15a26b7ebe7ea51832fe80d853ca0
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
 docs/briefs/README.txt,docs/briefs,26442,7e18d7a8067f875a67084bfa3010873f40662562
 docs/concepts/halen/build.jpg,docs/concepts,86605,38dd274d8e3d7decaebb46e0c24e066d623f7eb5
@@ -194,12 +194,12 @@ docs/island/refs/12-black-sand-beach.jpg,docs/island,329643,3ea080fe30b3f86f0a2c
 docs/island/refs/13-anaga-coast.jpg,docs/island,186515,25d5f165df040fa445d0289b4e4cfd41595e208f
 docs/island/refs/14-cliffs-from-the-sea.jpg,docs/island,378038,6e4e53c48b9c01ceb1ac0c9c444704f58d5f849b
 docs/island/refs/15-cliff-beach.jpg,docs/island,185779,3040af3f7f680b555b776978999b7e9b6aac4710
-docs/languages/README.md,docs/languages,2717,3cbe1e02d58840feceef2ede107457982ba01121
+docs/languages/README.md,docs/languages,2718,ed993c2be14d0c412b3db7ef38ec475ac265405d
 docs/languages/bigbaka.md,docs/languages,33456,0788faeccdb4d28629a398b1de4506e010666ce6
 docs/languages/bigbaka.pdf,docs/languages,136950,f3ac9b078894cfa7ab82efd85b05c1db10979993
 docs/languages/hiromb.md,docs/languages,39103,8d8bd00ecc97289f42a0ca57d0cb7558f218a723
 docs/languages/hiromb.pdf,docs/languages,146258,7ba3a188a4408167512c414a65563f6452d9492b
-docs/languages/keilan.md,docs/languages,54311,01fdd8511d96542caaf2a498d46c8ee2f994fc16
+docs/languages/keilan.md,docs/languages,54542,d7bf501287dd4f96e7e0f096d9063822ad5a3bcd
 docs/languages/keilan.pdf,docs/languages,182628,953938587ce77e4296d180c81c37e6ac6cbd94e4
 docs/languages/saro.md,docs/languages,39100,a4fe013ee2902c8ebcf2b13d8ecdd2380df9a045
 docs/languages/saro.pdf,docs/languages,146701,4365e3fe30ec841d325161009c6ff8d68da7f1f8
@@ -270,6 +270,7 @@ docs/research/DRAGON-TREE.md,docs/research,5871,11fef32fd5b55687a8b44e093db38745
 docs/research/DRINK-AND-HUNGER.md,docs/research,3284,1e5efeb1337df392b63dbd89f5ceaa666c2234ef
 docs/research/FIRST-ISLANDERS-FACES.md,docs/research,6354,a1afd7211f05217f90056c470b8d282433989897
 docs/research/FLOWERS.md,docs/research,26291,df01b87f34c3b5dfddc47614718ab4c450aefc8d
+docs/research/GULLS.md,docs/research,7183,18e5559f128d2dcb5d559a7239dd1b6642ac9cc4
 docs/research/HAIR-LOOK.md,docs/research,11149,7008e3040adbbc426d50f1a24a0898a1cf9aba45
 docs/research/HAIR-MOTION.md,docs/research,9712,78d5e49407e115f6a14770657705d4ab824e682b
 docs/research/HOUSES-OUTSIDE.md,docs/research,5990,8a0f86b4e03d45a9fd267b53d13cf48c10e3757c
@@ -431,7 +432,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,170910,424daa40f7526b19b44f8acd1a7d15ab384790ed
+docs/unfinished-work.md,docs,173302,a6f0fe111a494d94350587f0d3aa5eb21d7fdb46
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,18109,24891f5e8f17352aa0b1eb0a829ddfb5827bf9cb
@@ -1085,6 +1086,11 @@ game/characters/animals/goat-paint.astz,game/characters,2964528,5e0652b2f976f2f6
 game/characters/animals/goat-paint.jpg,game/characters,3281191,470d1285177e76c12471a79d3d01fc8e82bf1643
 game/characters/animals/goat.bin,game/characters,2079376,747a74d2a8a6dd389c19938a7218c66488debdb9
 game/characters/animals/goat.json,game/characters,3608,1e93ad91ece63c90259e3c7c0909ee8f074eca45
+game/characters/animals/gull-adult.jpg,game/characters,171079,19c2f0847c37e61b83bd483ba14b9650843f2e10
+game/characters/animals/gull-relief.jpg,game/characters,303796,d4c99411b134ea029b0e4eae672b8368fadb23e3
+game/characters/animals/gull-young.jpg,game/characters,255762,22c39c0962f0024f192b1d1c848dcd6842c5d8c2
+game/characters/animals/gull.bin,game/characters,665704,41bddd8f3a31b899e9a1968c22ada4bebb1d0616
+game/characters/animals/gull.json,game/characters,453,36d78190b60b15383aef5fabb019c6f1f5873ebf
 game/characters/animals/horse-coat.astz,game/characters,2810544,3bde3b653ed7bd90b77a10d43595f280368bcc14
 game/characters/animals/horse-coat.jpg,game/characters,2009893,81c03d831aefe841696b25083babbc4dd32102da
 game/characters/animals/horse-paint.astz,game/characters,2747744,b395367fac8c5befe2bb696ae879f431501dc714
@@ -1578,7 +1584,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,15086027,141195d4cda19f613e4e9fdd6cf0324df09cffc5
+game/hollow-hearth.js,game,15101270,5bf1b3683ef03412ff683b176c7661fd7ccadbec
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1609,7 +1615,7 @@ game/images/title/FONTS-LICENSE.txt,game/images,8859,05c5ede35374685d7be200c7a10
 game/images/title/menu-italic.woff2,game/images,17668,173b64fb27df01503d298afc8ac0e2dcf532cade
 game/images/title/menu.woff2,game/images,18200,8ccea5858507f7649a39aa45bc699fae15ac1391
 game/images/title/name.woff2,game/images,21864,ac337c5b87047927f7a45851216b5f100d0773c9
-game/index.html,game,89633,5eacd2a97bd536d75463c1800580bb1d1dfdadd6
+game/index.html,game,89633,47af5e3f64c6c67dd73a49cad62177d1a7f158f4
 game/lisuna-opening.mp4,game,4547845,ac6e18793c0dcc09e8ceeccbf9e1b911a8988bf6
 game/manifest.json,game,658,996a380b7f2713387a306da748423529e65fef5d
 game/mh-data.js,game,5479123,f3271bc7f335037a3f3de5590ab5e56f71fce084
@@ -1661,8 +1667,8 @@ game/studio/faces.json,game/studio,9393,c64926d9803a79a27ca3be398a07e14213a67531
 game/studio/library.json,game/studio,26554,cb3e36584cd3436872b929c2268d94025d437e9a
 game/studio/photo.js,game/studio,454194,891eb7789de48174ceb20d7f79001d50394f7259
 game/studio/studio.js,game/studio,638344,afebb49c2ca06bae239289f35d941c6ff84d66eb
-game/studio/where.json,game/studio,23837,89ba9d81cad42897dc891c7296312725fcbd8759
-game/sw.js,game,14237,220e59f159260ae39daf2cd6cefcb8e35edcf884
+game/studio/where.json,game/studio,23887,57e6619c7b174c574f6c2b97ecd9d5c754e3ebdf
+game/sw.js,game,14237,151d9b38741978b79128b57cd6c00b1be7050b4f
 game/tree-law.js,game,5189,f13a4d290c4d7bf693d9551cdf7f11e44cf1f314
 game/vendor/LICENSE-face-api.txt,game/vendor,1093,2fafbb10f03612df4be170842302c07d82d6bee6
 game/vendor/face-api.min.js,game/vendor,663829,93ca07ec67cccef74d80e67aad293252a2ee0388
@@ -2189,6 +2195,9 @@ qa/going-home/voice-6-nothing-comes.jpg,qa,85063,ebf03eafaeb440299fb04d2ec574b3b
 qa/going-home/voice-7-the-sand.jpg,qa,97898,8b68e7fa39155895d5f3e0a7dc43f4686c32a11c
 qa/going-home/voice-8-the-bowl.jpg,qa,169286,cfc7f2355d6054711dac0e1232dd97846530de7b
 qa/going-home/voice-9-drinks.jpg,qa,112183,0136d4f8cc75163a839a8af562cc9bd4719206e5
+qa/gulls/1-overhead.jpg,qa,71173,726a9cd3b3c0c2881b612d5f28fd52e9659d2fc9
+qa/gulls/2-close.jpg,qa,131620,9cecb2a3fa45d22ad8968f7ed120dff297842287
+qa/gulls/3-a-wingbeat.jpg,qa,166669,936e23c864eee34cddb0e463da7159aba3650a42
 qa/hair-cuts/play.jpg,qa,702569,9478fcc608b7956c19b85a78d884556ac1806228
 qa/hair-grows/caps.jpg,qa,328063,79479ab7d055728c342c8aaa1ec385bf3a903132
 qa/hair-grows/days.jpg,qa,316295,0b195b5350f9fff0412d2923cfeb827a036c61e7
@@ -2798,8 +2807,8 @@ qa/plant-feel/fern-night.jpg,qa,51416,57c5939bd081a25060f11b4e74c7c6ee551a9834
 qa/plant-feel/fern-one-pace.jpg,qa,121406,5f0ae9cff01a24efc5b354b4725f126a4cce6538
 qa/plant-feel/fern-with-dew.jpg,qa,95593,1e673247ed0a22380f4962f79812cde6a497b8c4
 qa/plant-feel/your-arm-after-the-cardon.jpg,qa,179381,df81eae1c2b68f5a8f89cd4280f69eacae7beb09
-qa/plant-uses/sea-lettuce-picked.jpg,qa,173102,cf663b1c2640198069ce75728ed9a6b591154900
-qa/plant-uses/the-flower-that-stays.jpg,qa,228154,664ff29745f80d84d8dbd15cd1f01b86e4475d88
+qa/plant-uses/sea-lettuce-picked.jpg,qa,170186,bb9ce26db11841c3713d246fbbd5ff8dcb4c12d5
+qa/plant-uses/the-flower-that-stays.jpg,qa,236353,71532252ea2bbbf3953e9d9a9728bbd13164d163
 qa/plants/berry-bush.jpg,qa,301909,ac249b907f4ab6865fb159f307dba0daea67e9d7
 qa/plants/black-beach.jpg,qa,196010,ea7c97efa04aff9a2eeedb3991e8f39edb4184b5
 qa/plants/dragon-trees.jpg,qa,285198,5bc13f5b3aa627fb94454b1a16eb962e4f6f9aaf
@@ -2917,7 +2926,7 @@ qa/sisters-wood/iphone-S07.png,qa,2685111,16cf3b741c0984b60c06a9bc87bcf7cf15e355
 qa/sisters-wood/iphone-S12.png,qa,2602746,a4042e7ec45e26afd453735cd8b99c7c19cee75d
 qa/skirt-over-legs/halen-night.jpg,qa,204980,8596f7df5c8778632fdc77ff816019d1bab21662
 qa/skirt-over-legs/halen-plain.jpg,qa,138979,bb4db6f54ab84618f03d131a2b2852f081b958d9
-qa/smooth-frame/1-playing.png,qa,1255472,fc9123ede656140d6a068e5cad06ec02b30ca10b
+qa/smooth-frame/1-playing.png,qa,1442362,57ff9af7c3fbfcf643271009c97e1a9ebb890985
 qa/spoken-pages/0-1-lamp-ralena_home_01.png,qa,695439,54fe7765e72310933e14deeecc83b2f764a4432a
 qa/spoken-pages/0-2-missing-ralena_home_03.png,qa,688127,a22de2f6704727fa93c3c9b99b90e532ac187dde
 qa/spoken-pages/0-3-answer-ralena_home_05.png,qa,759174,d2a10eb7187ff709fef4d01d01ef22b899a1f6a2
@@ -3336,9 +3345,9 @@ source/main/046-tongue-teachers-castilian-by-district-crossing-h.js,source/main,
 source/main/047-creative-v120.js,source/main,138107,890b7c0919d28babf184e5f344ab629e18510ac8
 source/main/048-creative-wardrobe-v120-1.js,source/main,90262,56137ed329a124c5077aaaf0301c99263752f793
 source/main/049-creator-life-v120-5.js,source/main,235779,a00b730e37b6d30f1882a2a9e4e842b859816b15
-source/main/050-creative-play-v1-1.js,source/main,199514,6e2457ab18b897404bd124e103bd608355b045ef
+source/main/050-creative-play-v1-1.js,source/main,199514,074a5058d3f553d823f328b897ec14b0ceae2f2f
 source/main/051-resistance-v1-3.js,source/main,98494,80b648bbd5a5799429bb98e3fbf8e752fa693764
-source/main/052-homes-in-a-day-v1-6.js,source/main,240254,6a3afc8b4734de8fd03e29d7a9a75a9652670591
+source/main/052-homes-in-a-day-v1-6.js,source/main,240254,68f6b5903261c25b319035f41bc031bd34a08abf
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,66779,631999796ce581d355baa4b514286a38da252d7a
@@ -3711,7 +3720,8 @@ source/main/055zzzzzzzzq-weather-marks.js,source/main,28244,5f4f4938737085665375
 source/main/055zzzzzzzzr-among-people.js,source/main,17238,0b585aa012889ab18fb7ebf11e05b0a8914d2dff
 source/main/055zzzzzzzzs-goat-pen.js,source/main,9862,9b17de00ad8629dfa63bc46e5aecc593baa04a9d
 source/main/055zzzzzzzzt-fire-seats.js,source/main,8704,1e2113bb087b8ed29a22f04feaacbb2ce690f4fb
-source/main/055zzzzzzzzt-turnstones.js,source/main,79641,9b4d1e1e36ebcf7415483c245317e7e206a90db3
+source/main/055zzzzzzzzt-turnstones.js,source/main,79772,fc83be05a286ec247bcdf1ba1c33698a972ec67d
+source/main/055zzzzzzzzt2-gulls.js,source/main,22334,46d6b6452c1219197c68480ed4ad50983c3fbf23
 source/main/055zzzzzzzzu-deep-dark.js,source/main,34422,50903cb75ba18f20549a920e966a67fdc6f728b3
 source/main/055zzzzzzzzu-village-words.js,source/main,23021,2e9dd1c852c5523f7169fa984120fd47fe92ea6b
 source/main/055zzzzzzzzv-tube-life.js,source/main,25999,b235ca7476b586149398652dcff8c826a8ac3db4
@@ -3721,7 +3731,7 @@ source/main/055zzzzzzzzy-cave-homes.js,source/main,26445,0ad9640df2874d038efe3ee
 source/main/055zzzzzzzzz-rabbit.js,source/main,14657,daafadf37d4673bfb1ab67c7c5130093db0dd36b
 source/main/055zzzzzzzzzz-deer.js,source/main,10372,643424af309d32485e3674ab5863e9964f94ea21
 source/main/056-close-and-service-worker.js,source/main,1223,8c78bdb650d784cd23f1330dcdea79532d5f934a
-source/main/INDEX.md,source/main,201227,25eb568706a37493e2d491e1dc14daa35269588c
+source/main/INDEX.md,source/main,201842,168d918b9ec5302f0449484a12e815c31103e170
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -3766,7 +3776,7 @@ source/studio/22-floats.js,source/studio,12706,314113fe42b63f5ce26df4fe8939f3cfc
 source/studio/23-check.js,source/studio,14678,3824336ba3b2f8618ebbdacc9cfa73f8885837a5
 source/unfinished/055zzzzzz7-strokes.js,source/unfinished,39414,ee0cb32ba0c5ce773628c4fdddc78189346b43ff
 source/unfinished/055zzzzzzzzz-water-pale.js,source/unfinished,25681,1f7fc9c36e9dbad49d2de0c36b4c8972f76e82fc
-source/unfinished/README.md,source/unfinished,1925,ac8c92d8b025bb92e6723b0d9cc075a4a01a15dc
+source/unfinished/README.md,source/unfinished,2025,9da543e55f70bd4ce38e5fa9bdde4c8dd6eda602
 source/unfinished/water-pale/pale-made.patch,source/unfinished,4080,7a5a5e50dc6429fe3c106bd6481c1c8cd7ae6a14
 tests/acted-pages.cjs,tests,9153,7377cf662c9eb54d656f100557a7db6124b6daa3
 tests/aimed-blows.cjs,tests,9462,61873965717d2aea7fd36b3f234f80368d903dd7
@@ -3869,6 +3879,7 @@ tests/going-home-parts.cjs,tests,35249,1420a97915acf4abe84e617751b42d86619f31a7
 tests/going-home.cjs,tests,8652,271ff278463c9c8d1594e034fad4ab693ac139c4
 tests/gravity.cjs,tests,7073,cfd3485ceb5b837668dae8d87c7d0d4fcc8a1999
 tests/ground-combat.cjs,tests,4229,f46d4743b49ebdd647968ca66e478dc67badb983
+tests/gulls.cjs,tests,8252,c094c4b880c32c8e267ea130693bd9c56c38e546
 tests/hair-cuts.cjs,tests,25801,252e33bb5d8a9e07c759f3f7e506602bebee963f
 tests/hair-grows.cjs,tests,5292,bc74a7dca0d12d37bcdc4a4127f8c47e3f77be82
 tests/hair-set.cjs,tests,5370,8bad816a5d656aaf839596cb9efc7d29fd9834d2
@@ -4133,6 +4144,8 @@ tools/animals/goat/look.py,tools/animals,2059,d6157670f8fea32edcda4cf1ddba1bbd1d
 tools/animals/goat/parts.py,tools/animals,5237,7e4ded5edbbe007fa6e5b3a9ece60cc4b2581971
 tools/animals/goat/shape.py,tools/animals,15325,c8e7b3531a86282e9c55cdf19221a3caeda786bf
 tools/animals/goat/skeleton.py,tools/animals,3347,9c1f66afabb689c878adca1d9e154fc87a6fd7e6
+tools/animals/gull/README.md,tools/animals,599,a834a36e5b61dff0d6a75eea4a6676842c03b187
+tools/animals/gull/gull.py,tools/animals,27105,907060e2a71d0c3980cf0efebf9984244144b8b9
 tools/animals/horse/README.md,tools/animals,3189,1fdd73aa77dfa947235e9f444021ca85a4778a31
 tools/animals/horse/clay.py,tools/animals,10983,a2f59fec036efbc9dea187029c55e49b0254d378
 tools/animals/horse/coat.py,tools/animals,13830,067c550b09b7e076a2a1214c52b189141b05810d
@@ -4349,6 +4362,7 @@ tools/briefs/update-2026-12-31m-village-words.json,tools/briefs,1631,04897c2bad4
 tools/briefs/update-2027-01-01a-her-shore.json,tools/briefs,7574,d86f44627f955a5a39d8ead6feecdb369fdabcec
 tools/briefs/update-2027-01-01b-orchil-and-light.json,tools/briefs,3833,e0937f553603914729bc4b2be4f69caa526267f2
 tools/briefs/update-2027-01-01b-river-tube.json,tools/briefs,3870,735231180102cd179a286d2f60b3e0c0eeed1fc3
+tools/briefs/update-2027-01-01c-gulls.json,tools/briefs,2349,da1d48fe5fc967c71a4572293ff54b2228040ed0
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/caves/bones.py,tools/caves,27701,fc194837b63f7b95d2b3b9af364fbf8466d66a4d
@@ -4402,7 +4416,7 @@ tools/hair/styles/young-beard.py,tools/hair,25928,150b669858e3e1089570d8ec360b82
 tools/hair/tips.py,tools/hair,3046,04c22331f1634aade35a855bb20ea3fecfe0759a
 tools/hair/waves.py,tools/hair,4121,f4b49f7f9735d8c0764697779db2a41828e91706
 tools/hands/bake-hand.py,tools/hands,43155,67b3774b1efa864185f0fc83b9ca8c40cdbcccca
-tools/keilan/additions.json,tools/keilan,11588,ee1906b00992d47c969a05ea98094a2b88f78ead
+tools/keilan/additions.json,tools/keilan,11965,1d714efb77f67add98333a75dd67119a10378a2b
 tools/keilan/check.cjs,tools/keilan,15622,691b75e2fd0c7dc0bc5ad877a02e1da578bd91ee
 tools/keilan/dictionary.json,tools/keilan,24764,c64e0c1deb6836e705bc61603626d9a63ef89d08
 tools/keilan/extract.py,tools/keilan,7898,29bbc436dff1652178fa3571367f74920dc10d80

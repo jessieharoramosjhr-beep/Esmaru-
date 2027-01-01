@@ -1,0 +1,20 @@
+{
+ "label": "E S M A R U   /   1 JANUARY 2027   •   THE GULLS OVER THE CLIFFS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "The birds over the island are yellow-legged gulls", "sections": [
+   ["Old birds", "Slate-grey back and wings, white head, belly and tail. Black wing ends with a few white spots, a white rear edge along the whole wing. Deep yellow bill with a red spot, pale eye in a red ring, yellow webbed feet under the tail."],
+   ["Young birds", "Brown and streaked with a dark mask, a black bill and a dark band on the tail. A mixed sky: most are old, a few young."],
+   ["How they fly", "They lean first and the turn follows. Going up the hand of the wing folds, going down it is stretched and its feathers bend. The head stays level. Against a cliff the wind carries them and they hang there without a beat."],
+   ["How many", "Twelve over the whole island. Never a flock that beats in step and never at the same height."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Gulls in place of the two flocks of cubes", "sections": [
+   ["What is new", "HH.gull16 (source/main/055zzzzzzzzt2-gulls.js): flight by weight, lean and wind, drawn with the turnstone's shader and a model of its own. The old sky birds are gone."],
+   ["What it costs", "At most three draws and three in the water's mirror, a few hundredths of a millisecond a step on a computer. A real phone has not been measured."],
+   ["Whoever changes the turnstone's shader", "runs tests/gulls.cjs too: the gull exchanges passages in it by their text."],
+   ["Still open", "Standing on rocks, landing and taking off, sitting on the water. The gulls of the missions are still the old simple shapes. Research: docs/research/GULLS.md."]]},
+  "Esmaru-v1.10-Language-Brief.pdf": {"title": "A word waiting for Jessie: venahula, the gull", "sections": [
+   ["Keilan", "venahula, the yellow-legged gull: vena (sea) and hula (call), made the way venanule, sea lettuce, is made. Venahulali sorosa aatha: there are gulls at the shore, I see them."],
+   ["State", "It passes the word and sentence checker. Nobody says it in the game before Jessie says yes."]]}
+ }
+}
