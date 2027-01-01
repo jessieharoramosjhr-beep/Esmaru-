@@ -567,8 +567,25 @@ vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);floa
  c*=(.82+.36*s1.b)*(.86+.28*s2.b);c=mix(c,c*vec3(.52,.55,.60),smoothstep(.60,.86,g9f(w.xz*vec2(.31,.47)+9.))*.45);c*=g9lit((s1.rg*2.-1.)*mix(.10,.30,hi)+(s2.rg*2.-1.)*mix(.08,.22,hi)*nr);
  float ns=nr*(1.-smoothstep(1.4,4.2,vD));if(ns>.01){float a=g9h(floor(w.xz*310.)*.37),b=g9h(floor(w.xz*170.)*.61+7.);c*=1.+((a-.5)*.44+(b-.5)*.30)*ns;c=mix(c,c*(b>.90?vec3(1.10,.74,.46):b<.035?vec3(.22,.22,.24):b>.80?vec3(1.22,1.24,1.26):vec3(1.)),ns*.8);}
  vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.10,.08,.06)*smoothstep(.66,.94,st)*uG9Wn*nr*hi;return c;}
-vec3 g9picon(G9Q vec3 w,float nr,float red){vec3 v=g9v(w.xz*9.);vec3 c=mix(vec3(.1,.065,.055),mix(vec3(.3,.15,.1),vec3(.48,.22,.12),red),v.z*v.z);
- c*=.7+.5*(1.-v.x);c*=mix(1.,.45,(1.-smoothstep(0.,.07,v.y))*nr);c=mix(c*.8,c,g9f(w.xz*.4));return c;}
+/* picon: the cinders of the cones (1 Jan 2027; docs/research/PICON.md). [S] basalt lapilli, 2 to 64 mm, full of bubbles, dark; where they have rusted, red. Read from pictures taken on La Palma's young cones and on the Montana Roja of Tenerife:
+   the black is charcoal and even, fine as gravel, with lumps of two to four centimetres in it, a few blue grey, now and then a rusty one; the red is a dull dark maroon, knobbly lumps with black gaps, some mauve, few ochre. The two
+   meet as a mixture, lump by lump. Until then it was one size of cell, brick orange, each with a pale edge: a roof of broken tiles. tx: the rock picture, read outside of any branch */
+vec3 g9picon(G9Q vec3 w,float nr,float red,vec4 tx){float big=g9f(w.xz*.23+5.),rd=clamp(red+(g9n(w.xz*.9)-.5)*.5,0.,1.);
+ vec3 bed=mix(vec3(.030,.029,.029),vec3(.055,.025,.019),rd),mn=mix(bed,mix(vec3(.066,.064,.065),vec3(.165,.073,.053),rd),.60)*(.80+.40*big)*(.72+.56*tx.b);
+ float n1=1.-smoothstep(9.,24.,vD);vec3 c=mix(mn,bed*(.8+.4*tx.b),n1*.85);
+ for(int k=0;k<3;k++){float s=k==0?56.:k==1?23.:8.3,on=k==0?1.-smoothstep(3.,8.,vD):k==1?1.-smoothstep(9.,24.,vD):1.-smoothstep(26.,50.,vD);if(on<.01)continue;
+  G9Q vec2 p=w.xz*s+(k==0?11.3:k==1?4.7:0.),i=floor(p);vec2 f=fract(p);float bd=9.,id=0.,ie=0.;vec2 bv=vec2(0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+3.1),q2=g9h(i+g+27.3);if(k==2&&q2>.17)continue;if(k==1&&q2>.72)continue;
+   vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.66-.17;float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,(d.y*ca-d.x*sa)*(1.05+.45*q));
+   float R=k==2?.27+1.1*q2:.36+.20*fract(q2*7.1),l=length(e)/R;l*=1.+.14*sin(e.x/R*4.+q*40.)+.10*sin(e.y/R*5.5+q2*50.);if(l<bd){bd=l;bv=d/R;id=fract(q*5.7+q2);ie=fract(q*17.9+q2*3.3);}}
+  float in1=(1.-smoothstep(.90,1.04,bd))*on;if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));
+   vec2 kn=vec2(g9n(w.xz*s*2.7+id*31.)-.5,g9n(w.xz*s*2.7+id*31.+17.)-.5);vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.5+kn.x*1.3,.24+h,bv.y+(tx.g-.5)*.5+kn.y*1.3));
+   vec3 r=ie<rd?mix(vec3(.105,.046,.034),vec3(.225,.100,.072),id*id*.9+.1):mix(vec3(.042,.041,.042),vec3(.098,.095,.094),id*id);
+   r=ie<rd?(id>.90?vec3(.215,.155,.148):id<.05?vec3(.235,.165,.095):r):(id>.93?vec3(.150,.153,.162):id<.045?vec3(.165,.086,.060):r);
+   r*=(.66+.68*tx.b);if(nr>.05){float vs=g9n(w.xz*310.+id*40.);r*=mix(1.,.42,smoothstep(.62,.78,vs)*(1.-smoothstep(.9,3.2,vD)));}
+   float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);r*=mix(.56+.44*h,.24+.76*lt,L116S)*(.34+.66*smoothstep(0.,.5,h));c=mix(c,r,in1);}
+  else c*=mix(1.,.42,(1.-smoothstep(1.,1.45,bd))*on*(k==0?.5:1.));}
+ return c;}
 /* malpaís (31 Dec 2026; docs/SHORE.md, "The old lava"). [S] A flow of this kind is covered with loose, rough, spiny clinkers over a dense inside (USGS, NPS); on the islands grey lichen settles on it first (Arafo's flow of 1705).
    Read from pictures of Tenerife's malpaís: broken blocks from a fist to a head, faces and corners, charcoal to earth brown, one in ten ochre, now and then a red one; black holes between them and in places blown dust.
    Before, it was smooth brown with black blots. tx: the rock picture, read outside of any branch */
@@ -714,9 +731,9 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
   gBr=Bj.r*(1.-gRkA);c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
   {float nd=Bj.g;if(nd>.02&&sk<.5){float ne=smoothstep(.30,.62,nd+(g9n(w.xz*1.7+3.)-.5)*.46+en*.8);if(ne>.01)c=mix(c,g9needle(w,nr),ne);}}
   float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
-  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
+  c=mix(c,g9rock(w,nr,coast),rk);{float pv=G9E(Aj.b);vec4 tx=sfR(w.xz*2.1);if(pv>.01)c=mix(c,g9picon(w,nr,smoothstep(.50,.66,g9f(w.xz*.045)),tx),pv);}{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
   float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);{float pb=B.b+Bj.b>.01?g9pb(w.xz):0.;vec4 tx=sfR(w.xz*1.3);if(pb>.02)c=g9pebble(w,nr,tx,c,pb);}
-  if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
+  {vec4 tx=sfR(w.xz*2.1+.4);if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.12,tx),vec3(.06,.05,.045),.35),G9E(Cj.g));}}
  /* the beach runs on into the sea bed: it used to change to it in a straight line at one height (fix, 23 Dec) */
  if(sk<.5&&w.y>=sea-.35&&w.y<sea+.1)c=mix(g9bed(w,nr,C),c,smoothstep(-.35,.1,w.y-sea+(g9n(w.xz*2.3)-.5)*.2));
  /* steep ground is the same rock as the cliffs (rk16) */
