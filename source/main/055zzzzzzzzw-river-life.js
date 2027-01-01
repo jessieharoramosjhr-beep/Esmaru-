@@ -213,3 +213,33 @@ HH.riverLife16 = (() => {
   M.advance=advance;
   return M;
 })();
+
+// Where a roof voxel meets the valley its lower corners can be pulled
+// down to the bank. A side 4.3 m high then spans the air in the doorway.
+// Test the finished quad, after terrain displacement. Preserve new walls
+// built by a player and every other roof, including the coastal caves.
+function riverDoor16(chunk,r){
+  const c=RH113.cave;
+  if(!c||c.closed||!r.I||!r.V)return;
+  const x=c.mx-c.dx*.5,z=c.mz-c.dz*.5;
+  if(Math.abs((chunk.cx+.5)*CH-x)>CH/2+1||Math.abs((chunk.cz+.5)*CH-z)>CH/2+1)return;
+  const I=r.I,V=r.V;
+  let keep=0;
+  for(let i=0;i+5<I.length;i+=6) {
+    let lo=Infinity,hi=-Infinity,s=0,plane=true;
+    for(let k=i;k<i+6;k++){
+      const a=I[k]*8;
+      const dx=V[a]-x,dz=V[a+2]-z;
+      if(Math.abs(dx*c.dx+dz*c.dz)>.001){plane=false;break;}
+      s+=c.dx?dz:dx;lo=Math.min(lo,V[a+1]);hi=Math.max(hi,V[a+1]);
+    }
+    if(plane&&Math.abs(s)<3&&hi-lo>1.6&&lo<c.g+1.4&&hi>c.g+2.7 &&
+       world[IDX(c.x,c.g+2,c.z)]===AIR) continue;
+    for(let k=0;k<6;k++)I[keep++]=I[i+k];
+  }
+  if(keep<I.length)r.I=I.slice(0,keep);
+}
+{
+  const make=meshChunk;
+  meshChunk=function(c){const r=make.apply(this,arguments);riverDoor16(c,r);return r;};
+}

@@ -1,0 +1,39 @@
+{
+  "label":"E S M A R U   /   1 JANUARY 2027   •   RIVER AND NORTH-WEST",
+  "footer":"River work branch   /   Earlier editions follow for reference",
+  "closing":"See the river survey on gameplay/northwest-river. Earlier editions follow.",
+  "briefs":{
+    "Esmaru-v1.10-Reference-Art-Brief.docx":{
+      "title":"The freshwater bends",
+      "sections":[
+        ["In the open","Young Canary willow grows in groups below the lip of the bank. Look for slender shoots with alternating leaves. In bright daylight a red darter may perch just over the quiet margin. Keep the open view across the stepping stones."],
+        ["From water into rock","The spray at the head reaches maidenhair ferns in the rock joints. The story’s climbing waterfall stays. Inside, the contact with water darkens the foot of the rock. A warm lamp picks out small chips and broken edges."],
+        ["Reference views","See the fixed views and the route in qa/nw-river/walk. The species and chronology notes are in docs/research/NW-RIVER.md."]
+      ]
+    },
+    "Esmaru-v1.10-Plant-Brief.pdf":{
+      "title":"A willow on the freshwater side",
+      "sections":[
+        ["The evidence","The remains of domestic fires at La Cerera on Gran Canaria include charcoal from Canary willow. The modern species grows in damp channels. Its exact cover around 1495 is unknown."],
+        ["Form","Young sao shoots rise together from an eroding patch of soil. The narrow blades fold around a midrib. A turned leaf shows the paler underside. A passing leg bends the shoots and they take a moment to spring back."],
+        ["Along the gradient","The spray wall has fine, dark-stalked maidenhair fans. Willows thin out downstream. Spiny rush remains at the brackish end. Keep the dark tube free of green planting."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf":{
+      "title":"A walk to the outlet",
+      "sections":[
+        ["Along the bank","A continuous dry route runs from the eastern side of the head pool to the outlet on island 905357006. Follow the lip, stepping back from the cut where the bank steepens. The young switches bend underfoot."],
+        ["At the margin","Approach a resting darter and it flies out over the water. Look again after moving away. The insect is absent during heavy rain and after dark."],
+        ["In the rock","The sound of falling water loses its high frequencies as the player walks inside. The shaft and the sump keep their water cells. The spring remains separate from the deep current."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf":{
+      "title":"Testing the north-west river",
+      "sections":[
+        ["Controller","The connected replay in tests/nw-river-route.cjs uses the movement solver and virtual Xbox axes. It covers 103.2 metres on the reference island. Keep the independent bank probes separate from the connected route."],
+        ["Light and weather","Use the matched Studio cameras for clear daylight, mist, rain and lamp light. Check the arch from both sides. Take the insect close-up in dry daylight. Prebuild the underground chunks before a single exposure."],
+        ["Checks","Run node tests/nw-river.cjs for footing, mesh dimensions, plant recovery, insect behaviour and water corners. See docs/NW-RIVER.md for branch status."]
+      ]
+    }
+  }
+}

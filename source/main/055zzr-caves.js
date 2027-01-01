@@ -222,28 +222,45 @@ const CAVES16 = (() => {
   return api;
 })();
 
-// Only the exposed water skin changes. The two-by-two shaft and the
-// submerged cells at the end of the tube still carry a swimmer through.
-// Round the square corners and vary the falling sheet by height. Every
-// copy of a shared corner follows the same map, including across chunks.
+// Split only the exposed, vertical spring quads. Round a common grid
+// across chunk boundaries so the surface reads as a falling sheet.
+// Leave the submerged shaft and sump cells intact for swimmers.
 function riverWaterSkin16(c,r){
-  const spring=CAVES16.spring,end=CAVES16.river?.end,V=r.WV;
-  if(!spring||!end||!V?.length)return;
-  const {floor,hypot,abs,max,sin,cos}=Math;
-  const ex=floor(end.x)+.5,ez=floor(end.z)+.5;
-  if(hypot(c.cx*CH+CH/2-spring.x,c.cz*CH+CH/2-spring.z)>CH+3 &&
-     hypot(c.cx*CH+CH/2-ex,c.cz*CH+CH/2-ez)>CH+5)return;
-  for(let i=0;i<V.length;i+=8){
-    const x=V[i],y=V[i+1],z=V[i+2],shaft=y>=spring.y0&&y<spring.y1-1.05;
-    if(!shaft && (y<end.f||y>end.f+6))continue;
-    const cx=shaft?spring.x:ex,cz=shaft?spring.z:ez;
-    const dx=x-cx,dz=z-cz,radius=shaft?1:3.5;
-    if(max(abs(dx),abs(dz))!==radius)continue;
-    const len=hypot(dx,dz);
-    const w=shaft?.89+.08*cos(y*2.7):3.28+.17*sin(dx+dz*1.2+y);
-    const scale=shaft?w/len:.31+.69*w/len;
-    V[i]=cx+dx*scale+.075*sin(y*2.32);
-    V[i+2]=cz+dz*scale+.091*cos(y*1.8);
+  const spring=CAVES16.spring,V=r.WV,I=r.WI;
+  if(!spring||!I?.length||!V?.length)return;
+  const {hypot,abs,max,min,sin,cos,atan2}=Math;
+  if(hypot((c.cx+.5)*CH-spring.x,(c.cz+.5)*CH-spring.z)>CH+3)return;
+  const oldLength=I.length;
+  for(let j=0;j<oldLength;j+=6){
+    const a=I[j]*8,b=I[j+1]*8,d=I[j+5]*8;
+    const y=V[a+1];
+    if(y<spring.y0||y>=spring.y1-.9)continue;
+    if(V[b+1]===y&&V[d+1]===y)continue;
+    const x=V[a]-spring.x,z=V[a+2]-spring.z;
+    if(max(abs(x),abs(z))!==1)continue;
+    const X=V[b]-V[a],Z=V[b+2]-V[a+2],u=V[d]-V[a],v=V[d+2]-V[a+2];
+    if(!(x*(X+u)===0 && abs(x)===1 || z*(Z+v)===0 && abs(z)===1))continue;
+    if(max(abs(x+X+u),abs(z+Z+v))>1)continue;
+    const n=5,base=V.length/8;
+    if(!u32&&base+36>65000)break;
+    for(let h=0;h<=n;h++)for(let w=0;w<=n;w++){
+      const A=w/n,B=h/n;
+      const yy=y+(V[b+1]-y)*A+(V[d+1]-y)*B;
+      const dx=x+X*A+u*B,dz=z+Z*A+v*B,angle=atan2(dz,dx);
+      const taper=min(1,max(0,(yy-spring.y0-1)*.93));
+      const radius=1.03-taper*.21+.064*cos(yy*2.7)+.085*sin(angle*7+yy*.94)+.052*cos(13*angle-yy*2);
+      const scale=radius/hypot(dx,dz);
+      V.push(spring.x+dx*scale+.075*sin(yy*2.32),yy,spring.z+dz*scale+.091*cos(yy*1.8));
+      for(let k=3;k<8;k++){
+        const q=V[a+k]+(V[b+k]-V[a+k])*A+(V[d+k]-V[a+k])*B;
+        V.push(k===5?q*(.35+.1*cos(angle*6+yy)):q);
+      }
+      if(h<n&&w<n){
+        const id=base+h*(n+1)+w;
+        if(h||w)I.push(id,id+1,id+n+2,id,id+n+2,id+n+1);
+        else {I[j]=id;I[j+1]=id+1;I[j+2]=id+n+2;I[j+3]=id;I[j+4]=id+n+2;I[j+5]=id+n+1;}
+      }
+    }
   }
 }
 {

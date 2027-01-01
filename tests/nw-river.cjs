@@ -131,7 +131,7 @@ console.log('PASS · wet headwall roots and cave shadow');
 
 // Check the new models with the production mesh sink, including the
 // returned light, stem contact, flight response and weather gating.
-let tick;
+let tick; game.meshChunk=()=>({});
 game.HH.on=(id,fn)=>{assert.equal(id,'tick:filter');tick=dt=>fn(null,dt)};
 const oldModels=new Set(models.keys());
 vm.runInContext(read('055zzzzzzzzw-river-life.js'),game);
@@ -183,21 +183,37 @@ for(let i=0;i<60;i++)game.scatterDraw82();
 assert.ok(!visible());
 console.log('PASS · perch, weather, foot contact, recovery, ground edits');
 
-// Water quads in adjacent chunks must agree. A surface pool and a
-// distant water block are outside the area the spring rounds.
+// Adjacent water quads follow the same curve with no open edge. The
+// surface pool, sump and a distant water block keep their own geometry.
 const tube=read('055zzr-caves.js');
 game.CAVES16={spring:{x:145,z:138,y0:8,y1:17},river:{end:{x:121.1,z:119.6,f:4}}};
-game.CH=16;
+game.CH=16; game.u32=true;
 vm.runInContext(tube.slice(tube.indexOf('function riverWaterSkin16'),tube.lastIndexOf('const make=meshChunk')).trim().slice(0,-1),game);
-function testCorner(x,y,z,chunk){
-  const r={WV:[x,y,z,1,0,.3,0,1]};
+function testSheet(x,y,z,dx,dz,chunk){
+  const r={WV:[],WI:[0,1,2,0,2,3]};
+  for(const [a,b] of [[0,0],[1,0],[1,1],[0,1]])r.WV.push(x+a*dx,y+b,z+a*dz,a,b,.3,0,1);
   game.riverWaterSkin16({cx:chunk,cz:Math.floor(z/16)},r);
-  assert.deepEqual(r.WV.slice(3),[1,0,.3,0,1]);return r.WV.slice(0,3);
+  assert.ok(r.WV.every(Number.isFinite)&&r.WI.every(i=>i>=0&&i*8<r.WV.length));
+  return r;
 }
-const edge=testCorner(144,11,137,8);
-assert.deepEqual(edge,testCorner(144,11,137,9));
-assert.ok(Math.hypot(edge[0]-145,edge[2]-138)<1.15);
-assert.deepEqual(testCorner(144,17.88,137,9),[144,17.88,137]);
-assert.deepEqual(testCorner(12,4,12,0),[12,4,12]);
-assert.notDeepEqual(testCorner(125,6,123,7),[125,6,123]);
-console.log('PASS · lower water, spring continuity and surface exclusion');
+const l=testSheet(144,11,137,1,0,8),r=testSheet(144,11,137,0,1,9);
+assert.equal(l.WI.length,150);
+for(let i=4;i<40;i+=6)assert.deepEqual(l.WV.slice(i*8,i*8+3),r.WV.slice(i*8,i*8+3));
+assert.equal(testSheet(144,17,137,1,0,9).WI.length,6);
+assert.equal(testSheet(12,4,12,1,0,0).WI.length,6);
+assert.equal(testSheet(125,6,123,1,0,7).WI.length,6);
+console.log('PASS · spring continuity, sump and surface exclusion');
+
+game.RH113.cave={x:131,z:139,mx:131.5,mz:139.5,dx:0,dz:1,g:18};
+game.AIR=0;game.world={};
+function doorway(id,x=131,top=23){
+  const r={V:[],I:[0,1,2,0,2,3]};
+  for(const [X,Y] of [[x,18.71],[x+1,19.04],[x+1,top],[x,top]])r.V.push(X,Y,139,0,0,0,0,0);
+  game.world[game.IDX(131,20,139)]=id;
+  game.riverDoor16({cx:8,cz:8},r);return r.I.length;
+}
+assert.equal(doorway(0),0);
+assert.equal(doorway(1),6);
+assert.equal(doorway(0,132),6);
+assert.equal(doorway(0,131,19.71),6);
+console.log('PASS · stretched rock over open centre removed, built surfaces kept');
