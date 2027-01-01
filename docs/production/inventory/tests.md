@@ -54,6 +54,7 @@
 | [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 33850 |
 | [tests/closet.cjs](../../../tests/closet.cjs) | 8048 |
 | [tests/clothes-through.cjs](../../../tests/clothes-through.cjs) | 12142 |
+| [tests/clouds.cjs](../../../tests/clouds.cjs) | 9083 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
 | [tests/controller-carry-bath-clothing.cjs](../../../tests/controller-carry-bath-clothing.cjs) | 9083 |
@@ -182,8 +183,6 @@
 | [tests/no-black.cjs](../../../tests/no-black.cjs) | 4063 |
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 11553 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 10004 |
-| [tests/nw-river-pad.cjs](../../../tests/nw-river-pad.cjs) | 1412 |
-| [tests/nw-river.cjs](../../../tests/nw-river.cjs) | 5779 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
 | [tests/one-light.cjs](../../../tests/one-light.cjs) | 15545 |
@@ -224,7 +223,7 @@
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |
 | [tests/plant-feel.cjs](../../../tests/plant-feel.cjs) | 13922 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
-| [tests/plant-uses.cjs](../../../tests/plant-uses.cjs) | 9951 |
+| [tests/plant-uses.cjs](../../../tests/plant-uses.cjs) | 10018 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
 | [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15331 |
@@ -295,6 +294,7 @@
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11428 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |
 | [tests/the-moment.cjs](../../../tests/the-moment.cjs) | 19358 |
+| [tests/throwing.cjs](../../../tests/throwing.cjs) | 13486 |
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 17093 |
@@ -307,7 +307,7 @@
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 25370 |
 | [tests/trunk-slide.cjs](../../../tests/trunk-slide.cjs) | 3745 |
 | [tests/turf-to-the-wall.cjs](../../../tests/turf-to-the-wall.cjs) | 14100 |
-| [tests/turnstones.cjs](../../../tests/turnstones.cjs) | 16756 |
+| [tests/turnstones.cjs](../../../tests/turnstones.cjs) | 17637 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 14090 |

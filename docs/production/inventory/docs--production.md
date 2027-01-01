@@ -17,4 +17,4 @@
 | [docs/production/people-and-culture.md](../people-and-culture.md) | 9548 |
 | [docs/production/story.md](../story.md) | 6635 |
 | [docs/production/testing.md](../testing.md) | 14731 |
-| [docs/production/world.md](../world.md) | 3222 |
+| [docs/production/world.md](../world.md) | 3114 |

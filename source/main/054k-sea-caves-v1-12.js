@@ -339,6 +339,7 @@ function* scCaveG112(c, rm, M, R) {
     if (Math.min(...gs) <= SEA + .6 || footK(s) < k + L / 2) continue;
     let y0 = gs[0] + r * .6, y1 = gs[6] + r * .6; for (let i = 1; i < 6; i++) { const f = i / 6, need = gs[i] + r * .6 - (y0 + (y1 - y0) * f); if (need > 0) { y0 += need; y1 += need; } }
     scPole112(M, [A[0], y0, A[1]], [Bq[0], y1, Bq[1]], r, [.66, .62, .55]); placed.push({ x: p[0], z: p[2], r: L / 2 }); break; }
+  if (c.river) yield* rhLip113(c,rm);
   rm.env = null;
 }
 /* the ground as it is drawn and walked; at generation, before it can be asked, the top of the blocks */

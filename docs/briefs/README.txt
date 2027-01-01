@@ -1,8 +1,5 @@
 1495 • See ../ISLAND-1495.md for current camera, environment and test instructions. The new leading pages take precedence over older dates and perspective options.
 
-31 December 2026 • North-west river (work branch)
-Reference Art, Plants, Gameplay and Controller, and Development Notes cover the fords, headwall and river mouth. See tools/briefs/update-2026-12-31-river.json.
-
 31 December 2026 • Hesa and Tavi
 The Bible, Reference Art and Development Notes show the casting for both paths through the woods. Hesa wears blue with an apron. Tavi wears red. See tools/briefs/update-2026-12-31-models.json.
 

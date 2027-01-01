@@ -84,32 +84,34 @@ HH.riverBank16 = (() => {
         seed:i,seg:5,ring:3,rough:.32,col:()=>[.204,.105,.049]});
     }
   },{sway:.065,H:1});
-  // Fronds project towards local +z, down the face. Fans divide at their tips.
+  // Maidenhair. A fine dark rachis arches off the rock, the pinnae hang
+  // on hairlike alternating stalks. Each fan has a short cleft outer rim.
   ib82Def('riverFern16', s => {
-    for(let i=0; i<7; ++i) {
-      const a=(i-3)*.41, h=.15+.16*hash3(i,27,41,6);
-      const at=t=>[sin(a)*t*.22, .18*t-h*t*t*1.4, .035+cos(a)*(.12*t+.08*sin(PI*t))];
-      const stalk=[{p:[0,-.065,-.04],r:.004}];
-      for(let j=0; j<=6; ++j) {
-        const p=at(j/6);
-        stalk.push({p,r:.0026-j*.00024});
-        if(!j) continue;
-        for (const sign of [-1,1]) {
-          const c=.7+.43*hash3(i,j,sign,41);
-          for(let k=0; k<4; ++k) {
-            const phi = sign*(.28+k*.31) + a*.55, length=.03+.014*sin(k*.9);
-            for(const u of [0,-1,1]) {
-              const b=phi+.155*u, r=u?length:0;
-              s.v(p[0]+sin(b)*r,p[1]-cos(b)*r,p[2]+r*.37,0,.42,.91,
-                scl82([.124,.245,.057],c*(u?1:.48)));
-            }
+    for(let i=0;i<9;i++) {
+      const a=(i-4)*.33, size=.62+.38*hash3(i,2,41,91);
+      const at=t=>[sin(a)*t*.24*size, size*(.25*t-.53*t*t), .028+size*cos(a)*(.22*t+.057*sin(PI*t))];
+      const stalk=[{p:[0,-.045,-.085],r:.004}];
+      for(let j=0;j<=9;j++){
+        const p=at(j/9);
+        stalk.push({p,r:.0024-j*.00018});
+        if(j<2)continue;
+        const sign=j%2?1:-1, phi=sign*.84+.53*a;
+        const c=.74+.35*hash3(i,j,1,682);
+        const q=[p[0]+sin(phi)*.024,p[1]-.015*cos(phi),p[2]+.008];
+        tube82(s,[{p,r:.0011},{p:q,r:.00068}],{seg:3,col:()=>[.039,.022,.012]});
+        for(let k=0;k<5;k++){
+          const radius=size*(.032+.024*sin(PI*(k+.5)/5))*(j===9?.77:1);
+          for(const u of [0,-1,1]){
+            const b=phi+(k-2)*.29+u*.143,r=u?radius:0;
+            const colour=scl82([.163,.317,.065],c*(u?1.17:.49));
+            s.v(q[0]+sin(b)*r,q[1]-cos(b)*r,q[2]+r*(.41+.15*sin(i+j)),
+              .34*sin(b),.57,.76,colour);
           }
         }
       }
-      tube82(s,stalk,{seg:3,cap:false,col:()=>[.035,.025,.019]});
+      tube82(s,stalk,{seg:3,cap:false,col:()=>[.042,.027,.015]});
     }
-  });
-
+  },{sway:.012,H:.32});
   // One small cache per reach. Walk outwards from the river spline to
   // find the real bank, including the levelled valley and the tidal mouth.
   const reach = new Float32Array(48*2*24*6), count = new Int8Array(96);

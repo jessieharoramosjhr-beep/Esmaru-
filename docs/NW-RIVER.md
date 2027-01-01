@@ -49,3 +49,5 @@ Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog re
 2027-01-01 02:04 UTC · Studio Xbox survey, 5592 movement steps in 66 separate legs. Time cave centre works both ways. Visible daylight under the sill. Ranking and follow-ups in handoff.
 
 2027-01-01 02:08 UTC · Added period evidence for willow charcoal at La Cerera and Gallotia, matched baselines to bend 108,92. Testing a continuous basalt sill after separate stones left a slit. First willow and darter meshes in Studio only.
+
+2027-01-01 02:12 UTC · Integrated main 5b9f9cd0 locally. Added willow switches, root fans, maidenhair, darter and wet rock. First Studio macro 16-darter. Bundle and ford tests passed. Still checking arch lighting, tube, movement and weather.

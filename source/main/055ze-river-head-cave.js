@@ -168,8 +168,16 @@ function rhFx113(c, dt, near) { const F = RH113.fx, top = c.fallTop;
   RH113.fx = F.filter(f => f.t < f.life && f.y < top + 10); if (RH113.fx.length > 900) RH113.fx.splice(0, RH113.fx.length - 900); }
 function rhSound113(dist) { if (typeof AC === 'undefined' || !AC || !master || !noiseBuffer) return; let S0 = RH113.snd;
   if (!S0) { if (dist > 45) return; try { const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), lp = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = noiseBuffer; src.loop = true;
-      bp.type = 'bandpass'; bp.frequency.value = 850; bp.Q.value = .5; lp.type = 'lowpass'; lp.frequency.value = 2600; g.gain.value = 0; src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(master); src.start(); S0 = RH113.snd = { src, g, bp }; } catch (e) { rhErr113('sound', e); RH113.snd = { g: null }; return; } }
-  if (!S0.g) return; const want = (S.volume > 0 && !TC112.vis && !inMenu) ? Math.min(.16, .55 / (1 + dist * dist / 40)) : 0;
+      bp.type = 'bandpass'; bp.frequency.value = 850; bp.Q.value = .5; lp.type = 'lowpass'; lp.frequency.value = 2600; g.gain.value = 0; src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(master); src.start(); S0 = RH113.snd = { src, g, bp, lp }; } catch (e) { rhErr113('sound', e); RH113.snd = { g: null }; return; } }
+  if (!S0.g) return;
+  // The fall loses treble behind the shoulder of the cave. Below the
+  // valley there are metres of rock between the ear and the open pool.
+  const c=RH113.cave, depth=c ? (camEx-c.mx)*c.dx+(camEz-c.mz)*c.dz : 0;
+  const side=c ? Math.abs(c.dx ? camEz-c.mz : camEx-c.mx) : 99;
+  const cover=camEy<SEA-2 ? 1 : c && side<3 && camEy<c.g+5
+    ? .78*Math.min(1,Math.max(0,depth/5)) : 0;
+  S0.lp.frequency.setTargetAtTime(2600-2110*cover,AC.currentTime,.24);
+  const want = (1-.9*cover) * ( (S.volume > 0 && !TC112.vis && !inMenu) ? Math.min(.16, .55 / (1 + dist * dist / 40)) : 0);
   try { S0.g.gain.setTargetAtTime(want, AC.currentTime, .3); S0.bp.frequency.setTargetAtTime(780 + 160 * Math.sin(AC.currentTime * .7), AC.currentTime, .5); } catch (_) {} }
 function rhDraw113(sk, amb, fn, ff, fc) { const c = RH113.cave, now = performance.now() / 1000, dt = Math.min(.1, Math.max(0, now - (RH113.lt || now))); RH113.lt = now;
   if (!c || c.closed) { rhSound113(1e9); return; }
@@ -193,3 +201,78 @@ function rhDraw113(sk, amb, fn, ff, fc) { const c = RH113.cave, now = performanc
     return old.apply(this, arguments); }; }
 window.__rh113 = () => ({ diag: RH113.diag, err: RH113.err, cave: RH113.cave && { x: RH113.cave.x, z: RH113.cave.z, d: RH113.cave.d, mx: RH113.cave.mx, mz: RH113.cave.mz, dx: RH113.cave.dx, dz: RH113.cave.dz, fallS: RH113.cave.fallS, fallTop: RH113.cave.fallTop, kF: RH113.cave.kF, closed: !!RH113.cave.closed }, keep: RH113.keep.size });
 /* ===================== [RIVER HEAD CAVE v1.13.3] END ===================== */
+
+// Finish the river aperture while the rock builder still has its own light
+// field. The two side cuts meet the sloping valley outside the cave mask.
+// Depth k goes into the wall. All dimensions use the carved cell frame.
+function* rhLip113(c,rm) {
+  const {min,max,abs,floor}=Math;
+  const rand=(i,j)=>hash3(i,j,c.id,SEED);
+  const g=c.g, V=rm.V;
+  // This is freshwater basalt. The coastal sand/ash material made a
+  // continuous orange ring around the room at exactly eye height.
+  for(let i=0;i<V.length;i+=12){
+    const dx=V[i]-c.mx,dz=V[i+2]-c.mz;
+    const d=dx*c.dx+dz*c.dz,y=V[i+1]-g;
+    if(d<-.8||y>4.2)continue;
+    V[i+11]=1;
+    V[i+6]*=.69+.31*min(1,max(0,(y-.84)*1.88));
+    if(!(i%12288))yield;
+  }
+  function block(k,s,h,w,t,l,a,shade,cut) {
+    const p=rhW113(c,k,s,g+h);
+    rm.mat=1;
+    scBlock112(rm,p[0],p[1],p[2],c.dx?l:w,t,c.dx?w:l,a,shade,.31,4,cut);
+  }
+  // Join the headwall to the water with continuous irregular beds.
+  // The lower lip returns under the floor. Full inner clearance at foot
+  // and shoulder height, with the higher middle of the carved arch above.
+  rm.mat=1;
+  const start=V.length;
+  const point=(i,j)=>{
+    const s=i*.16,edge=abs(s),h=1+(edge<=1.44+1e-6?1.98-.56*(edge/1.46)**2:0);
+    const y=j<0?.998+j*.48:j===0?1:h+(j-1)*.27;
+    const k=-.61+max(0,y-3.8)*.58;
+    const r=.12*scFbm112(s*1.8,y*3.2,16)+.087*Math.sin(y*6+s*.3)+.097*rand(i,j);
+    return rhW113(c,k-r,s,g+y+.065*(rand(i,9)-.5));
+  };
+  const normal=[-c.dx,0,-c.dz],light=[.98,.98,.98,.98];
+  for(let i=-16;i<16;i++) {
+    if(!(i%4))yield;
+    for(let j=-5;j<18;j++){
+      if(!j && i>=-9 && i<9)continue;
+      const a=point(i,j),b=point(i+1,j),d=point(i,j+1),e=point(i+1,j+1);
+      rm.quad(a,b,e,d,light,normal);
+      if(j===1||j===-1){
+        const l=j===1?a:d,r=j===1?b:e;
+        const back=p=>[p[0]+.96*c.dx,p[1],p[2]+.96*c.dz];
+        rm.quad(l,r,back(r),back(l),light,[0,j===1?-1:1,0]);
+      }
+    }
+  }
+  for(let side=-1;side<=1;side+=2){
+    yield;
+    block(-.08,side*2.21,1.13,.81,1.87,.77,.033*side,.9,0);
+    for(let i=0;i<7;i++) {
+      const h=.12+i*.54, w=.39+.26*rand(i,side);
+      block(-.51,side*(1.43+w+.09*rand(i,5)),h,w,.25+rand(i,8)*.31,.34+rand(i,9)*.24,
+        .24*(rand(i,4)-.5),min(.96,.71+.16*h),3);
+    }
+  }
+  for(let i=start;i<V.length;i+=12) {
+    // Open to the sky on the outer face. Keep the entrance's own
+    // hemisphere in the recess, and damp mineral colour at the foot.
+    const k=(V[i]-c.mx)*c.dx+(V[i+2]-c.mz)*c.dz;
+    const t=min(1,max(0,(-k-.23)*2));
+    V[i+7]*=1-t;V[i+8]+=t*(1-V[i+8]);V[i+9]*=1-t;
+    V[i+6]*=.74+.34*min(1,max(0,(V[i+1]-g-.74)*1.9));
+  }
+  // Chips in the inside corners and in the strand line under the arch.
+  for(let i=0;i<106;i++){
+    if(!(i%12))yield;
+    const k=rand(i,3)*(c.len-.4),w=.03+.155*rand(i,5)**3;
+    const s=(i%2?1:-1)*(.92+.57*rand(i,6));
+    block(k,s,.994,w,.58*w,w*.81,rand(i,4)*6.28,.58+.21*rand(i,7),3);
+  }
+  rm.mat=0;
+}

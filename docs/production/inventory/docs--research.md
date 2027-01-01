@@ -20,14 +20,14 @@
 | [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 8267 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
-| [docs/research/NW-RIVER.md](../../research/NW-RIVER.md) | 2141 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
 | [docs/research/SHORE-AND-WOOD-PLANTS.md](../../research/SHORE-AND-WOOD-PLANTS.md) | 13266 |
 | [docs/research/SHORE-ROCK.md](../../research/SHORE-ROCK.md) | 3120 |
 | [docs/research/SITTING.md](../../research/SITTING.md) | 2490 |
 | [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
+| [docs/research/THROWING.md](../../research/THROWING.md) | 3308 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
-| [docs/research/TURNSTONES.md](../../research/TURNSTONES.md) | 10475 |
+| [docs/research/TURNSTONES.md](../../research/TURNSTONES.md) | 12475 |
 | [docs/research/VILLAGE-WORDS.md](../../research/VILLAGE-WORDS.md) | 7630 |
 | [docs/research/WEATHER-MARKS.md](../../research/WEATHER-MARKS.md) | 4899 |
 | [docs/research/WORK-PLACES.md](../../research/WORK-PLACES.md) | 12602 |

@@ -7,8 +7,8 @@
 
    What each one does now. Only what is wood, or as hard as wood, stops a body; leaves and thin twigs still give way (055zzzzz5b bends them).
      cardón      Euphorbia canariensis: a clump of upright, four- or five-edged, spiny stems as thick as a forearm from one foot [S docs/PLANTS.md]. It stops her at its outer stems, and it still pricks (036). Its foot
-                 is the wider the older the clump is [G: .34 of its drawn size]
-     palm        one trunk, .24 m
+                 is the wider the older the clump is [G: .55 of its drawn size: the stems stand .8 of it apart between knee and shoulder, measured on the drawn plants]
+     palm        one trunk, .35 m, as it is drawn (it was .24 until 1 Jan 2027: one stood a hand deep in the bark)
      juniper     a short thick trunk, bent, .22 m
      olive, fig  .16 m
      dead cardón the grey stump, .2 m
@@ -16,7 +16,7 @@
 
    Cost: the plan is laid in squares of 8 m once for each island; a body asks one square. Nothing is made while playing. Test: tests/feet-on-rock.cjs */
 HH.wildTrunks16 = (() => {
-  const M = { on: true, err: null, n: 0, laid: 0 }, Q = 8, FOOT = { cardon: .34, palm: .24, sabina: .22, olive: .16, fig: .16, pine: .28, dragon: .4, laurel: .2 }, TALL = { cardon: 2.2, palm: 9, sabina: 2.4, olive: 2.4, fig: 2, pine: 9, dragon: 4, laurel: 5 };
+  const M = { on: true, err: null, n: 0, laid: 0 }, Q = 8, FOOT = { cardon: .55, palm: .35, sabina: .22, olive: .16, fig: .16, pine: .28, dragon: .4, laurel: .2 }, TALL = { cardon: 2.2, palm: 9, sabina: 2.4, olive: 2.4, fig: 2, pine: 9, dragon: 4, laurel: 5 };
   let plan = null, len = -1, head = new Int32Array(1), next = new Int32Array(0), W = 0, H = 0;
   function lay(p) {
     plan = p; len = p.length; W = Math.ceil(SX / Q); H = Math.ceil(SZ / Q); if (head.length !== W * H) head = new Int32Array(W * H); head.fill(-1); if (next.length < len) next = new Int32Array(len + 128); M.n = 0; M.laid++;
