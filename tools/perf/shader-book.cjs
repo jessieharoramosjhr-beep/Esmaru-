@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* Makes game/story/shader-book.json (SHADE16, 000-b) out of what tools/perf/tour.cjs saw:
+     CHROME=/usr/bin/chromium node tools/perf/shader-book.cjs --link   compile and link the entire book in WebGL
      node tools/perf/shader-book.cjs /path/to/tour-output
    Shaders the most missions need come first, then in the order they were asked for. Each text is stored once.
    Run the tour again after changing a shader: one that is missing still works, it is just built in the middle of play.
@@ -11,6 +12,47 @@
    first, after a shader was changed in one place: its old words in the book become the new ones, in every variant of it (a stronger device's too). Then --add what is really new.
    used.json is what tools/perf/play.cjs leaves in OUT (*-used.json). */
 const fs=require('node:fs'),path=require('node:path'),dir=process.argv[2],by=new Map();if(!dir){console.log('usage: shader-book.cjs <tour output folder> | --add <used.json…> | --renew <used.json…> | --check <used.json…>');process.exit(2)}
+if (dir === '--link') {
+  // --renew also edits related variants that the latest tour never used.
+  // Compile them too before shipping. CHROME selects the system browser.
+  (async () => {
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined,
+      args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+    try {
+      const page = await browser.newPage();
+      const result = await page.evaluate(({ text, pairs }) => {
+        const gl = document.createElement('canvas').getContext('webgl');
+        if (!gl) throw Error('WebGL unavailable');
+        for (const ext of ['OES_standard_derivatives','EXT_shader_texture_lod','WEBGL_draw_buffers','EXT_frag_depth']) gl.getExtension(ext);
+        const errors = [], shaders = new Map();
+        function compile(type, index) {
+          const key = type + ':' + index;
+          if (shaders.has(key)) return shaders.get(key);
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader,text[index]);
+          gl.compileShader(shader);
+          shaders.set(key,shader);
+          return shader;
+        }
+        for (const [v,f] of pairs) {
+          const program = gl.createProgram(), vs = compile(gl.VERTEX_SHADER,v), fs = compile(gl.FRAGMENT_SHADER,f);
+          gl.attachShader(program,vs);
+          gl.attachShader(program,fs);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program,gl.LINK_STATUS)) errors.push({v,f,link:gl.getProgramInfoLog(program),
+            vertex:gl.getShaderInfoLog(vs),fragment:gl.getShaderInfoLog(fs)});
+          gl.deleteProgram(program);
+        }
+        if (gl.isContextLost()) throw Error('WebGL context lost');
+        return {total:pairs.length,errors};
+      }, require('../../game/story/shader-book.json'));
+      console.log(JSON.stringify(result));
+      if (!result.total || result.errors.length) process.exitCode = 1;
+    } finally { await browser.close(); }
+  })().catch(e => { console.error(e); process.exitCode = 1; });
+  return;
+}
 if(dir==='--add'||dir==='--check'){const f=path.resolve(__dirname,'../../game/story/shader-book.json'),b=JSON.parse(fs.readFileSync(f)),at=new Map(b.text.map((t,i)=>[t,i])),num=t=>{if(!at.has(t)){at.set(t,b.text.length);b.text.push(t)}return at.get(t)},have=new Set(b.pairs.map(p=>p.join()));let n=0,of=0;
   for(const u of process.argv.slice(3))for(const [v,g] of JSON.parse(fs.readFileSync(u)).used){of++;if(at.has(v)&&at.has(g)&&have.has(at.get(v)+','+at.get(g)))continue;n++;console.log('missing:',v.length,g.length,g.replace(/\s+/g,' ').slice(-90));if(dir==='--add'){const p=[num(v),num(g)];have.add(p.join());b.pairs.push(p)}}
   if(n&&dir==='--add')fs.writeFileSync(f,JSON.stringify(b));console.log(n,'of',of,'were missing;',b.pairs.length,'shaders in the book');process.exit(0)}
