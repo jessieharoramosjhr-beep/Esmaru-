@@ -12,6 +12,8 @@ And: "if any of this work could apply to any other part of the shores, even if i
   grains are mostly black and deep red-brown, hardly rounded, weathered out of the rocks round the bay, and only the few white shell grains are round (ULPGC and University of Barcelona beach studies: [1](https://accedacris.ulpgc.es/bitstream/10553/553/1/4542.pdf), [2](https://accedacris.ulpgc.es/bitstream/10553/1328/1/4553.pdf), [3](https://revistes.ub.edu/index.php/ActaGeologica/article/download/2910/3115/3843)). *Read in the search digest of these papers; the papers themselves were not opened.*
 - **[S]** From photographs of western black beaches (iNaturalist open data, seen side by side): dry in full sun it is a *warm dark grey*, about #625c56, not black; wet it is nearly black and shines. Close to, no two grains are alike:
   most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell). Photos 731940478, 566844347, 115630222, 280342563.
+- **[S]** With the sun low, dry black sand stays even: bumps a hand wide with short, soft shadows, warm grey, no patches (photos 289739436, 731940478). **In the game (1 Jan 2027):** `g9black` lets the low sun work on small bumps (`s3`) and only a third on broad slopes, which the ground has itself;
+  coloured grains are 3 mm like the rest and one in eleven. Before, patches a stride wide went from black to brown, and ochre crumbs of 7 mm made it look like gravel.
 - **[S]** The stones lying on it are black, broken and angular, glossy when wet; crumbs of dried weed lie in broken lines, never in brown pools. Photo 731940478.
 - **[G]** The brief's #49443c (dry) and #242321 (wet) are kept as the tone in soft light; the sun lifts it to what the photographs show.
 

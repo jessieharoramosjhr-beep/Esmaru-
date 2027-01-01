@@ -1594,10 +1594,12 @@ vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83
  /* the wind's ripples: a hand from crest to crest, only in patches where the sand is dry and loose; the crests wander, fork and run out. Further off than nine metres they are finer than the eye */
  float rp=nr*hi*(1.-smoothstep(4.,9.,vD))*smoothstep(.50,.74,g9n(w.xz*.23+21.)+(s1.a-.8)*.4);
  if(rp>.01){vec2 wo=vec2(g9n(w.xz*.55)-.5,g9n(w.xz*.55+31.)-.5);float al=dot(w.xz,uG9Wd),ph=al*54.+wo.x*22.+(g9n(w.xz*2.3+3.)-.5)*5.;float cr=cos(ph)+.35*cos(ph*2.+.9),br=smoothstep(.16,.44,g9n(vec2(dot(w.xz,vec2(-uG9Wd.y,uG9Wd.x))*1.5+wo.y*2.,al*4.7)));g+=uG9Wd*cr*.15*rp*br;c*=1.-.06*rp*br*sin(ph);}
- c*=g9lit(g);
+ /* how the low sun falls on it. In photographs of black beaches with the sun low the sand is even, with bumps a hand wide and short soft shadows; here whole patches a stride wide went from black to brown (1 Jan 2027). The broad slopes are in the ground itself already, so they count for a third here, and the small bumps do the work */
+ vec4 s3=sfS(w.xz*1.35+.71);float nb=nr*(1.-smoothstep(5.,13.,vD));c*=mix(.84,1.12,s3.b*nb+.55*(1.-nb));
+ c*=mix(1.,g9lit(g*.55+(s3.rg*2.-1.)*.30*nb*mix(.5,1.,hi)),.62);
  float nf=nr*(1.-smoothstep(1.6,5.,vD));if(nf>.01){G9Q vec2 gq=w.xz*190.,gi=floor(gq);float gr=g9h(gi);float dot1=step(.986,gr)*(1.-smoothstep(.1,.34,length(fract(gq)-.5)));c+=mix(vec3(.075,.078,.072),vec3(.075,.09,.04),step(.996,gr))*dot1*nf*(.25+.75*L116S)*(.3+.7*uG9Day);
   /* close to: no two grains alike. Most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell): pictures of the western beaches */
-  float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.62+(g4-.5)*.40)*ns;c=mix(c,c*(g4>.93?vec3(1.75,1.35,.92):g4>.87?vec3(1.55,1.02,.82):vec3(1.)),ns*.7);}
+  float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.66+(g4-.5)*.22)*ns;float g5=fract(g3*7.31+.17);c=mix(c,c*(g5>.955?vec3(1.62,1.34,1.02):g5>.91?vec3(1.42,1.02,.86):vec3(1.)),ns*.7);/* the coloured ones are as small as the rest (3 mm) and one in eleven: at 7 mm and one in eight it was gravel, and brown */}
  return c;}
 /* the resort beach of 2026 (054i; docs/SHORE.md, "Pale sand"). [S] Las Teresitas, 1973: 270,000 tonnes shipped from the Sahara over black sand and stones. Read from pictures taken there: fine and even, pink beige when dry, orange brown when damp
    or in a low sun; nine grains in ten are clear or milky quartz, the rest amber with rust and a few black; the island's own dark sand comes up through it in smears, trodden all over, no dunes and no long ripples */

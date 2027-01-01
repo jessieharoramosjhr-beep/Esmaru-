@@ -17,7 +17,7 @@ Branch `claude/relaxed-ritchie-hf9qis`, always the same as `main` after a push. 
 | Ledges without knife edges, feet on the rock one sees | `038` `g9sk`, `055zzzzzl-crags.js` | `feet-on-rock` |
 
 ## Still open, worst first
-- A square-cut shelf of sand may still stand in places. Black sand close up in low sun looks streaky and brown.
+- A square-cut shelf of sand may still stand in places.
 - Lava rock was not looked at in every light, from afar and on a phone; on a steep corner of her rock the texture is smeared; in the gorge its seams show very near.
 - Painted stones have thin pale rims close up. The birds of `049` in the sky are cubes.
 - Turnstones: the winter breast a little dark and even, pecking tips steeply, the breeding back patchy; their cost on a phone is not measured.
