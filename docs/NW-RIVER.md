@@ -1,5 +1,5 @@
-# North-west river · row 100
-**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river based on c489c4c. [Before and after views](../qa/nw-river/README.md). Part 4 released for follow-up. No release tag or main push.
+# North-west river · row 101
+**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river based on c489c4c. [Before and after views](../qa/nw-river/README.md). Part 4 resumed on 1 January. Row 100 now belongs to the village tube. No release tag or main push.
 
 2026-12-31 23:04 UTC · Reconciled with c489c4c. Row 99 now belongs to parts 9 and 10. Studio launch retried with acorn and system Chromium. Checking fords and the river head against the spring and shore passes next.
 
@@ -36,3 +36,5 @@ Next review the route from dry ground to each end of each crossing under player 
 2026-12-31 23:27 UTC · **Review, part 4 released.** Reworked ford stones, footing, plants and light. All four crossings passed both ways in Studio. Build and targeted tests pass. [Views](../qa/nw-river/README.md). Next check dry approaches, cave seams and the lower tube. No main release.
 
 Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog rebuilt from the GitHub tree plus staged changes (sparse checkout). No other place claimed.
+
+2027-01-01 01:56 UTC · Part 4 claimed. First pass f9c2ba4. Rechecking plants and animals against evidence for 1495. Studio opening for a fixed walk and close-ups, including the time cave and the lower tube. Row 100 owns the shared tube and dead, 99 the Pale. Integrate main after the survey.
