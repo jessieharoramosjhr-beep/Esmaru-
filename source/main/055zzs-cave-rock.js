@@ -70,7 +70,9 @@ const CAVEROCK16 = (() => {
   }
 
   /* the spring's shaft is two blocks wide: the blur would close it, so its throat is kept open */
-  const throat = (px, py, pz) => { const s = CAVES16.spring; if (!s || py < s.y0 + 2) return 0; const dx = px - s.x, dz = pz - s.z, d = dx * dx + dz * dz; return d > 3.2 ? 0 : .17 * (1 - d / 3.2); };
+  const throat = (px, py, pz) => { const s = CAVES16.spring; let t = 0; if (s && py >= s.y0 + 2) { const dx = px - s.x, dz = pz - s.z, d = dx * dx + dz * dz; if (d <= 3.2) t = .17 * (1 - d / 3.2); }
+    /* the hole in the hall's roof: two skins meet there, this lining below and the island's own rock above (055zzzzzk). A metre and a half under the rim this one starts to draw back into the rock and the other comes forward, so they cross all round and nothing gapes between them. Not deeper: what the island draws below the level of the sea is tinted like the sea */
+    const H = CAVES16.hall && CAVES16.hall.hole; if (H && py > H.y - 1.8) { const dx = px - H.x, dz = pz - H.z, d = Math.sqrt(dx * dx + dz * dz); if (d < 4) t += .5 * ss(H.y - 1.8, H.y - .7, py) * (1 - ss(2.6, 4, d)); } return t; };
   /* what the rock adds to the blocks: slow bulges, lumps of an arm's length, smaller ones, and on the walls the shelves the lava left where it stood a while (they stand out a hand or two, soft below, sharper above) */
   function shape(px, py, pz) { const t = py * .86 + 1.9 * vn(px * .09, 3, pz * .09), u = t - Math.floor(t), shelf = u < .72 ? u / .72 : (1 - u) / .28;
     return .15 * (vn(px * .33, py * .33, pz * .33) - .5) + .17 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .10 * (vn(px * 1.55 + 3, py * 1.7, pz * 1.55 + 9) - .5) + .085 * (shelf * shelf - .33) * (.35 + .9 * vn(px * .17 + 40, py * .3, pz * .17)); }
