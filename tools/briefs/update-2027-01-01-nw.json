@@ -30,9 +30,9 @@
     "Esmaru-v1.10-Development-Notes.pdf":{
       "title":"Testing the north-west river",
       "sections":[
-        ["Controller","The connected replay in tests/nw-river-route.cjs uses the movement solver and virtual Xbox axes. It covers 103.2 metres on the reference island. Keep the independent bank probes separate from the connected route."],
+        ["Controller","The connected replay in tests/nw-river-route.cjs uses the movement solver and virtual Xbox axes. With 1.14.98 it covers 98.94 metres on the reference island. Keep the independent bank probes separate from the connected route."],
         ["Light and weather","Use the matched Studio cameras for clear daylight, mist, rain and lamp light. Check the arch from both sides. Take the insect close-up in dry daylight. Prebuild the underground chunks before a single exposure."],
-        ["Checks","Run node tests/nw-river.cjs for footing, mesh dimensions, plant recovery, insect behaviour and water corners. See docs/NW-RIVER.md for branch status."]
+        ["Checks","Run node tests/nw-river.cjs for footing, mesh dimensions, plant recovery, insect behaviour and entrance clearance. See docs/NW-RIVER.md for branch status."]
       ]
     }
   }

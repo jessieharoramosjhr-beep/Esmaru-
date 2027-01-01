@@ -67,15 +67,24 @@ Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog re
 | 127,139 | Plant roots hidden behind the rebuilt cliff | Fern pockets on the exposed face, divided fans on fine alternating stalks. Keep the story's climbing fall |
 | 108,92 | A uniform bare cut. Avoid rows of identical trees | Irregular groups of young sao, roots and trapped fines, a contact response with recovery, and darters hunting from stems |
 | 91,64 to 81,61 | Freshwater shrubs extending out to sea | The more open rush and gravel margin. The last views check that the foreground stays clear |
-| 145,138 and 121,120 | The hard-sided spring sheet, blown-out lamp response, imported marine plants | Finer spring water, a broken mineral line, a damp band and quieter specular light in the lower tube. No flowers or green leaves underground |
+| 145,138 and 121,120 | The hard-sided spring sheet, blown-out lamp response, imported marine plants | Keep the shared spring water, rock and light from the tube pass on main. See the integrated views for the current treatment. No flowers or green leaves underground |
 
 ### How to verify
-Use the Studio guide and the setup in [the camera folder](../qa/nw-river/README.md). Load 905357006 and run st116Fords() once when testing on the title island. Use --page with tests/nw-river-pad.cjs for the return crossing, tests/nw-river-walk.cjs for independent probes, and tests/nw-river-route.cjs for the connected replay. The latter uses the gamepad dead zone and moveBody with a 0.28 m half-width and 1.70 m height. Start 135.04,129.47, end 85.30,54.49. The 15 obstructions in 60 direct bank probes remain natural barriers. The replay found a dry route around the cut. The test is a simulated stick and movement solver, without the story camera or a physical controller.
+Use the Studio guide and the setup in [the camera folder](../qa/nw-river/README.md). Load 905357006 and run st116Fords() once when testing on the title island. Use --page with tests/nw-river-pad.cjs for the return crossing, tests/nw-river-walk.cjs for independent probes, and tests/nw-river-route.cjs for the connected replay. The latter uses the gamepad dead zone and moveBody with a 0.28 m half-width and 1.70 m height. Start 135.04,129.47, end 83.86,57.34 on 1.14.98. 47 of 60 direct bank probes reached within 0.60 m of their targets. The other 13 fell short or drifted outside tolerance. The replay found a dry route around the cut. The test is a simulated stick and movement solver, without the story camera or a physical controller.
 
-The first lower-tube probe ran into the flooded section. Its centreline descends to the submerged bed and is not a dry walking path. Water cell occupancy, swimming and the story triggers stay unchanged. Check a full swim on hardware. The ends of the sump and some strata still read as angular in close-up. The shared dead and the upper village tube remain with row 100. Check the outside shoulder beside the ledge for the shared placement call when it is available, leaving the centre of the entrance and the ford line free.
+The first lower-tube probe ran into the flooded section and ended 3.31 m from its goal. Its centreline descends to the submerged bed and is not a dry walking path. Water cell occupancy, swimming and the story triggers stay unchanged. Check a full swim on hardware. The ends of the sump and some strata still read as angular in close-up. The shared dead and the upper village tube remain with row 100. The shared placement system now exists. Leave the centre of the entrance and the ford line free.
 
 The captures came from the open Studio on this branch with changes loaded in place. The integrated main bundle was rebuilt and syntax-checked separately. A full playthrough, physical controller, listening test and phone frame profile are outstanding. No release.
 
 2027-01-01 18:06 UTC · All 42 screenshots captured and the offline gallery assembled. Resumed after the environment restarted. Reconcile cave changes with 1.14.98 on main and recheck.
 
 2027-01-01 18:10 UTC · Review on branch. Integrated 1.14.98. Rechecking the shared water, light, wildlife and dry route in Studio before retiring the earlier spring treatment.
+
+
+### Replay after integrating 1.14.98
+
+[Grounded route](../qa/nw-river/walk/route-1.14.98.json) · [Lower ford](../qa/nw-river/walk/ford-1.14.98.json) · [All 66 independent probes](../qa/nw-river/walk/probes-1.14.98.json)
+
+The terrain changed under the route. The new search found a 98.94 m walk with 2,386 grounded steps, all dry. The earlier 103.20 m route remains in route.json for comparison. The lower crossing passed all 432 steps with no stalls, loss of contact or submersion. The separate probes total 5,592 movement steps, including successful entry and exit through the time cave and four attempts along the flooded tube. Their targets are independent. They do not constitute a swim test.
+
+2027-01-01 18:14 UTC · Replayed 98.94 m dry and the lower ford both ways on 1.14.98. Capturing the integrated cave and river with the interim spring disabled. Retire the duplicate surface after Studio closes.
