@@ -124,7 +124,10 @@ vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p
 float l116x(float x){return uL116On>.5?x+(1.-x)*.8*smoothstep(.35,.8,x):x;}
 float l116z(float z){return uL116On>.5?mix(z,1.,.6):z;}
 vec3 l116eye(vec3 c){return uL116On>.5?1.-pow(max(1.-c,0.),vec3(1.+(uL116E.x-1.)*.45)):c;} /* the sky is near white already: film holds it back */
-vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);fc*=mix(vec3(1.),uL116ST,smoothstep(-.02,.55,v.y));/* far things fade into the sky that stands behind them, not into the horizon's colour */return l116eye(fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45));}
+/* and far land does not go as pale as the sky at the horizon: on a clear day a ridge is bluer and darker than the sky over it, and with the dark sea behind it it stood there like a white
+   cut-out (1 Jan 2027). uL116ST is the sky overhead against the sky at the horizon: under a grey lid, in fog and in dust they are one colour, and nothing changes */
+float l116Lnd=0.;
+vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.),hi=smoothstep(-.02,.55,v.y);fc*=mix(vec3(1.),uL116ST,hi)*mix(vec3(1.),uL116ST*.35+.3,l116Lnd*mix(.72,1.,smoothstep(-.05,-.3,v.y))*(1.-hi)*smoothstep(.95,.5,uL116ST.r));/* looked at from above, what stands behind is the sea alone: then it is the sea's colour *//* far things fade into the sky that stands behind them, not into the horizon's colour */return l116eye(fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45));}
 /* the air between the eye and what it sees (055zzzzzy). Haze takes a little of a thing's own light and gives back the sky's, blue away from the sun and bright toward it; the
    damp round a fire glows (the light a lamp gives along a line of sight has a closed form). uL116E: x how open the eye is, y haze a metre, z how far colour goes at night, w glow */
 vec3 l116air(vec3 c,vec3 fc){if(uL116On<.5)return c;L116Q vec3 v=vL116W-uL116Cam;L116Q float D=length(v);v/=max(D,.001);
@@ -155,7 +158,7 @@ function l116Patch(vs, fs) {
   /* what takes water: earth, stone, wood and thatch all of it, leaves little (it runs off them); people, their clothes and animals have a wetness of their own */
   const wxk = ownKey || /lsOut\(|uWetH|uBrdT|uCloth/.test(fs) ? '' : grass || /uLeaf16|uForm16/.test(fs) ? '.42' : '1.';
   let head = fs.slice(0, mm.index), body = fs.slice(mm.index + mm[0].length);
-  head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'fc=l116fog(fc);if(dist>.01)c=l116air(c,fc);return mix(c,fc,f*f*(3.-2.*f));');
+  head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'l116Lnd=1.;fc=l116fog(fc);l116Lnd=0.;if(dist>.01)c=l116air(c,fc);return mix(c,fc,f*f*(3.-2.*f));');
   head = head.replace('{c*=1.-uShd;', '{c*=1.-uShd;if(uL116On>.5)c*=uL116E.x;' + (wxk ? 'if(uL116On>.5&&vL116W.y>' + (SEA + .15).toFixed(2) + '&&uWx.x+uWx.w+step(uWxD.z,vL116W.y+2.)*step(1.,uWxD.z)>.004)c=wet16(c);' : '')); /* the eye opens in deep shade and closes in full sun (055zzzzzy) */
   body = body.replace(/\buSkyCol\b/g, 'L116K').replace(/vec3\(\.80,\.88,1\.\)\*uAmb/g, '(L116A*uAmb+L116P)').replace(/vec3\(1\.,\.74,\.44\)\*/g, 'L116B*')
     .replace(/uShOn>0\./g, 'uShOn*(1.-uL116On)>0.').replace(/uShK>0\./g, 'uShK*(1.-uL116On)>0.').replace(/normalize\(vec3\(\.4,\.8,-\.45\)\)/g, 'L116Ld');
