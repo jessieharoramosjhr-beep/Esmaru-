@@ -563,3 +563,33 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 Task 58 · `perf/iphone-58` · 1 Jan 2027. Keep device measurements separate from simulated timing.
 
 - 2027-01-01 23:14 UTC · Claimed. Reproduce the 38–39 fps detail gap and 6.25× pixel jump in 055zzc, then address memory, save stalls, crowded scenes and mission checks (#75, devices #30). No gameplay edits yet.
+
+- 2027-01-01 23:17 UTC · After a3077a2, phone timing simulation passes 30, 36, 38, 39, 40, 45 and 60 fps. Largest canvas step 1.56× on 844×390. Build and syntax pass. Browser initially blocked from listening, rerun in progress. Next check saves and phone caches. No hardware timing.
+
+- 2027-01-01 23:21 UTC · After 4e9c5c8, build, syntax and TIMING_ONLY checks pass for pacing, crowd order, cold mesh eviction, leaf uploads, save reuse and invalidation, and rendered-frame counts. Full browser test timed out at #secondKnock before assertions. Running #75 Weaver, Rescue, Hunt and Night probes. Next verify browser path, hardware remains #30.
+
+- 2027-01-01 23:25 UTC · bee3519 built. One-name, founder and pet rig checks passed. Controller opening timed out, Weaver and Rescue hit the 160 s harness limit (Rescue still building terrain). Hunt and Night running with software compositing. Development brief updated. Next retry startup, then confirm hardware #30.
+
+### Phone test procedure
+
+[S] The controls are in `source/main/055zzc-smooth-frame.js` and the phone limits are in `051-resistance-v1-3.js`. [M] `TIMING_ONLY=1 node tests/smooth-frame.cjs` uses the controller source with 60 Hz time stamps. The 38 and 39 fps cases now reach detail level 2 and fallback. At 40, 45 and 60 they keep full detail. This assumes detail never improves the input interval. The test cannot measure the GPU. In actual play, lowering detail may restore speed before fallback is needed.
+
+The regular sweep can discard bodies last used over 60 seconds ago above 40 MiB. The existing emergency limits still apply. Check a cut back to a crowd after one minute for rebuilds. In Settings, the counter now needs a render in the frame, including in the First Light input path. It measures game draws, not display presentation.
+
+The phone timer prepares only the edited blocks within 0.3 seconds of a scheduled save. Any mismatch forces the original encoding path. Hide and manual saves remain synchronous. The extra pair list lives only until the write or cancellation. Check `HH.quickSave16.reused` and reload after placing or replacing a block just before the save. No save format changed.
+
+For each device, play the same route in the same build, cold and after ten minutes, with automatic performance on. Record Settings → How smoothly it ran here for the supper, a village turn, the four walks in #75, and returning to the island. Track long pauses, sharpness, input response, reloads and lost progress separately. A browser simulation cannot verify heat, battery drain or Safari memory pressure.
+
+- 2027-01-01 23:29 UTC · 14e6e53 plus phone loading panel reuse in 001. Build and 400-update fixture pass. Hunt timed out loading like Rescue. Night reached its mission at 59 s with the new panel and shader preloading disabled, so this is not a speed comparison. Awaiting profile and Weaver retry. Physical iPhones pending.
+
+- 2027-01-01 23:32 UTC · bfdd1f3 built as 1.14.99 with Pages esbuild 0.25.12. Bundle syntax, timing and workload fixtures, one-name, founder and pet checks passed. Night reached 400 chunks and 15 counted frames before the time limit cut off profile export. Weaver retry running with shader preloading on. No device FPS claim.
+
+- 2027-01-01 23:37 UTC · Weaver replay completed on the phone profile, zero page errors. Busy software renderer, 18 frames after warm-up, 17 over 100 ms. Shader book missing 47/90 requests. Renew and add covered all 90 but failed five other WebGL variants. Restored those pairs from e0ea78a. Rerunning all 169 links before release. Hardware checks remain #30.
+
+[M] The Weaver run used `FROM=weaver SECS=16 WALK=1 node tools/perf/play.cjs` with installed Chromium and page opacity zero to avoid compositing. This tests the CPU path with drawing suppressed. It took 283 seconds here, including startup. After warm-up the median was 461 ms and longest 1003 ms on a busy software renderer. Of 90 shader requests 47 lacked an exact match in the shipped list. There were 65 runtime misses including warm-up timing and repeat requests. The profile attributed 60.8% of samples to getShaderParameter, particularly in animal setup. No phone time or speedup can be inferred.
+
+[M] Follow-up to the Weaver profile. The old and refreshed versions of five unobserved pairs both failed to compile in Chromium WebGL. Their original vertex and fragment texts matched the previous release byte for byte when retested. Removed these five entries from the preload book only. The renderer still builds a program on demand on a miss. The final list contains 164 pairs, including every pair from the 90 requests in the trace. Check the entire book after any refresh with `CHROME=/usr/bin/chromium node tools/perf/shader-book.cjs --link`. Test other missions and physical devices separately. A matching entry still needs time to compile.
+
+- 2027-01-01 23:40 UTC · 1.14.99 at 49f019c · WebGL 164/164 links passed, 0 of 90 Weaver requests missing. Release build with esbuild 0.25.12, bundle syntax, timing and workload fixtures, name, founder and pet checks passed. No post-refresh mission timing. Review on devices (#30) and repeat #75, including Rescue and Hunt. Claim released.
+
+- 23:40 UTC · Review only on `perf/iphone-58`. Automatic approval review blocked the production push because the remaining hardware and mission checks are open and release permission was not explicit. No new gameplay deployed. Verify #30 and #75, obtain release approval and integrate the branch after checking current main.
