@@ -30,7 +30,7 @@ const CAVEROCK16 = (() => {
   const isOpenB = b => b === AIR || b === WATER;
   /* rock as the island made it: unchanged since generation (054i's snapshot, which the carve also writes into), so every
      kind of natural block counts and anything placed later is still drawn */
-  const natural = i => { const b = world[i]; if (!b || b === WATER) return false; try { const S = typeof TC112 !== 'undefined' && TC112.snap; if (S && S.w) return S.w[i] === b; } catch (_) {} return NATB.has(b); };
+  const natural = i => { const b = world[i]; if (!b || b === WATER) return false; try { const S = typeof TC112 !== 'undefined' && TC112.snap; if (S && S.w) { if (S.w[i] === b) return true; if (!NATB.has(b) || !api.open || bit(api.open, i)) return false; const y = (i / (SX * SZ)) | 0; return y < terrainHeights[i - y * SX * SZ] - 2; } } catch (_) {} return NATB.has(b); };   /* a pocket beside the tube that was filled with rock after the snapshot is rock too: two of its faces stood in the hall as a pale square (1 Jan 2027). What somebody sets down in the cave itself is still drawn as a block */
 
   /* ---------- the cave's open cells, the cells beside them, and how far daylight reaches in ---------- */
   function prep() {
