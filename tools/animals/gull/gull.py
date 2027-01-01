@@ -45,6 +45,8 @@ def feathers():
     for i, (px, py, L, W) in enumerate([(610, 346, 27, 15), (598, 330, 30, 16.5), (584, 312, 33, 17), (572, 294, 34, 17), (560, 276, 33, 16.5), (552, 260, 30, 15.5)]): F.append(('tert', *at(px, py), 2 + i * .8, L, W, 1.0 + i * .28, i))
     for i in range(11): F.append(('great', *at(322 + i * 27 + j(5), 346 + 14 * np.sin(i / 10 * 3.1) - i * 2 + j(4)), 24 - i * 2 + j(5), 23 + j(2.5), 13.5 + j(1.2), 1.5 + .04 * (10 - i), i))
     for i in range(11): F.append(('med', *at(300 + i * 27 + j(5), 312 + 10 * np.sin(i / 10 * 3.1) - i * .6 + j(4)), 22 - i * 1.5 + j(5), 16 + j(1.5), 12 + j(1), 2.0 + .04 * (10 - i), i))
+    for r in range(-2, 0):   # under the shoulder's feathers: what shows between them and the wing is grey, not the white of the flank
+        for i in range(11): F.append(('less', *at(322 + i * 25 + (r % 2) * 12 + j(5), 188 - r * 21 + i * 4.2 + j(4)), 18 - i * .8 + j(5), 13 + j(1), 12 + j(1), 2.3, i))
     for r in range(3):
         for i in range(10): F.append(('less', *at(274 + i * 26 + r * 12 + j(6), 284 - r * 20 - i * 1.0 + j(5)), 22 - i * 1.4 + j(6), 11.5 + j(1.5), 9.6 + j(1), 2.4 + r * .2 + .03 * (9 - i), i))
     for r in range(8):
@@ -63,7 +65,7 @@ def dress(px, py, ax, r, r2):
         for nme, v in (('base', base), ('dark', dark), ('edge', edge)): q[nme] = mix(q[nme], np.asarray(v, np.float32), k)
         for nme, v in (('ew', ew), ('ea', ea), ('sa', sa)): q[nme] = q[nme] + (v - q[nme]) * k
     hard = lambda k: (k > .5 + .5 * (r2 - .5)).astype(float); tn = (.93 + .14 * r)[:, None]
-    back = hard(sm(330, 342, x) * sm(606, 592, x) * sm(.33, .23, t)); lay(w, back, GR * tn, GR * .9, GR * 1.12, .12, .5, .2)
+    back = hard(sm(330, 342, x) * sm(606, 592, x) * sm(.33, .23, t) + sm(338, 352, x) * sm(480, 440, x) * sm(.52, .42, t) * sm(.20, .26, t)); lay(w, back, GR * tn, GR * .9, GR * 1.12, .12, .5, .2)
     # the young one: dirty white, streaked brown on head, neck and sides, a dark mask round the eye, the back brown with pale hems
     st = sm(200, 240, x) * sm(640, 500, x); be = sm(.95, .55, t); k = st * (.35 + .65 * be) * (.30 + .70 * r); lay(s, k, mix(WH * .96, BR * 1.55, (.55 * r2)), BR * 1.1, WH, .30, .7, 1.1 * (.3 + .7 * r)); lay(s, np.exp(-((x - 268) / 20) ** 2 - ((y - 88) / 12) ** 2) * .8, BR * 1.05, BR * .7, BR * 1.5, .2, .3, .5)
     lay(s, back, BR * tn, BR * .6, PA * (.85 + .25 * r)[:, None], .16, .9, .7); lay(s, hard(sm(600, 620, x)) * (r2 > .72), WH * .93, BR * 1.1, WH, .2, .3, .9); return w, s
@@ -79,13 +81,13 @@ def body_feathers():
 white = lambda a, b=1.01: (np.array([.90, .90, .91]), lambda al, ac: sm(a - .02, a + .02, al + .05 * np.abs(ac)) * sm(b + .015, b - .015, al))
 def style(kind, k, r):
     d = lambda base, dark, edge, ew, ea, sa, **o: dict(base=C(*base), dark=C(*dark), edge=C(*edge), ew=ew, ea=ea, sa=sa, **o); t = .95 + .10 * r; T = lambda c, q=1.: tuple(np.asarray(c) * t * q)
-    grey = lambda q=1., e=1.16, ea=.55, **o: d(T(GR, q), GR * .86, GR * e, .09, ea, .22, **o); brown = lambda q=1., ew=.13, **o: d(T(BR, q), BR * .55, PA, ew, .92, .75, **o)
+    grey = lambda q=1., e=1.10, ea=.34, **o: d(T(GR, q), GR * .86, GR * e, .09, ea, .22, **o); brown = lambda q=1., ew=.13, **o: d(T(BR, q), BR * .55, PA, ew, .92, .75, **o)
     if kind == 'prim': return d(T(BL), BL * .8, BL * 1.5, .05, .3, .3, ter=white(.955)), d(T((.105, .090, .080)), (.07, .06, .055), (.40, .35, .30), .05, .5, .3)
     if kind == 'sec': return grey(1., ter=white(.88)), brown(.75)
-    if kind == 'tert': return grey(.97, ter=white(.865)), brown(.72, .10)
+    if kind == 'tert': return grey(.97, ter=white(.80)), brown(.72, .10)
     if kind == 'great': return grey(1.02), brown(1.0, .14)
     if kind in ('med', 'less'): return grey(1. + .04 * (k % 2)), brown(1.02, .17)
-    if kind == 'scap': return (grey(1., ter=white(.90)) if k == 5 else grey([.97, 1.02, 1.0][k % 3])), brown([.9, 1.05, .8][k % 3], .14)
+    if kind == 'scap': return (grey(1., ter=white(.955)) if k == 5 else grey([.97, 1.02, 1.0][k % 3])), brown([.9, 1.05, .8][k % 3], .14)
     if kind in ('white', 'flank'): c = d(WH, WH * .96, WH, .2, 0, .04); return c, d(WH * .95, BR * 1.3, WH, .2, .2, .55 * r)
     if kind == 'black': return grey(1.), brown(.8)
     if kind == 'bar': return grey(1.0), brown(1.05, .14)
