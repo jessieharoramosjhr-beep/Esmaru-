@@ -40,3 +40,10 @@ Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog re
 2027-01-01 01:56 UTC · Part 4 claimed. First pass f9c2ba4. Rechecking plants and animals against evidence for 1495. Studio opening for a fixed walk and close-ups, including the time cave and the lower tube. Row 100 owns the shared tube and dead, 99 the Pale. Integrate main after the survey.
 
 2027-01-01 01:59 UTC · Second survey. Fifteen cameras for the head, cave, fords, coast and tube. Native plant and animal sources in research/NW-RIVER.md. Next inspect placement and walk.
+
+### Survey at eye level, in order of impact
+1. The middle valley at 108,92 and 109,77 has a near-continuous exposed two-metre cut. Keep crossings and travel corridors, feather the edge with young sao and roots. The first Xbox survey aimed in a straight line from independently grounded starts on both sides. 45 of 60 legs finished within 60 cm, several collided with the steep cut or vegetation. Treat them as obstacles and check a route around them.
+2. Head at 131.5,139.5. Sky below the floor, up the jambs and through the crown. A bright horizontal band encircles the smooth interior. Keep the passage 19 m above datum. Both directions worked. Close the rock, break up the band, darken the wet foot and inspect the ferns.
+3. Lower tube, spring at 145,138 to 121,120. The walking floor is lower than the supplied centreline. Recheck where the tube descends. Use shallow roof roots only if there is a source above.
+
+2027-01-01 02:04 UTC · Studio Xbox survey, 5592 movement steps in 66 separate legs. Time cave centre works both ways. Visible daylight under the sill. Ranking and follow-ups in handoff.
