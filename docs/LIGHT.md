@@ -124,6 +124,13 @@ its own, noon at any hour and in any cave, so it shone beside the black hand. Pe
 
 **Gap:** a house built by the player has corners, and its light is as coarse as its squares (.2 in 5 cm at the worst place found).
 
+## Two mistakes in who gets the shade (1 Jan 2027, work sheet row 99)
+- **People on the old body stood in full sun in every shade, from 24 Dec 2026 on.** The shade is written into every shader whose last line is `gl_Position=uVP*...` (`031`). That day the old body got a condition in front of it, to
+  put away the parts that are covered, so the line no longer fitted and nobody noticed: a dead man shone at a cave mouth. `031` now reads past such a condition. **Whoever changes the line that sets `gl_Position` looks at the thing
+  once in the shade of a cliff by day.**
+- **A dark band with black patches, eight metres wide, lay on the sea along the whole south edge.** The table of the shade ends at the island's last row, and the rows of the fires lie right under it; the sea beyond the edge read those.
+  The reading now stops at the island's last row (`L116ZE`).
+
 ## The clouds (31 Dec 2026)
 Until today the sky had twenty-two smooth lenses about sixty metres up, just over the pines, and scraps of the cloud sea (039) that showed as three or four stripes from below.
 

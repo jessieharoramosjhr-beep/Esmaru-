@@ -1,49 +1,36 @@
 # The pale east shore and the south woods: handoff
 
-Parts 9 and 10 of [the map](place-map/README.md), work sheet row 99. Branch `claude/funny-franklin-6t8n4x`. Stopped on 1 January 2027, about 03:35 UTC, because Jessie said so: "tell all the agents to get to a good stopping point, and stop. Even if they're not finished, to just like put it on the tracker and we'll continue tomorrow."
+Parts 9 and 10 of [the map](place-map/README.md), work sheet row 99, branch `claude/funny-franklin-6t8n4x`. How far it is this minute stands in that row; here is what there is, how it works and what is left.
 
-## The state it is in
+## What there is
 
-The branch is built. The game starts from it without page errors, and the new modules report none (`MOUTH16`, `CAVEROCK16`, `HH.loose16`, `HH.paleMouths16`, `HH.southDead16`, `HH.dead16`: `.err` empty).
+| What | Where | Test | Research |
+|---|---|---|---|
+| Young lava, cinders in the ground and on ledges, cinders one can pick up | `038` (`gCv`, `stl`), `055zzzzzzzzd` (`stone8`, `stone9`) | `loose-things` | [PICON](research/PICON.md) |
+| Sweet tabaiba, verode, white broom, driftwood: their year, their uses, their collision | `055zzzzzzzzk7-dry-coast.js` | `dry-coast`, `plant-book` | [DRY-COAST](research/DRY-COAST.md) |
+| Laurel bark, shoots at the foot, light through leaves | `055zzzzz4`, `055zzzzz5` | `shore-plants`, `plant-uses` | [SHORE-AND-WOOD-PLANTS](research/SHORE-AND-WOOD-PLANTS.md) |
+| The mouths of the caves and the skin of the rock inside | `055zzs`, `055zzzzzk` (`CAVEROCK16.inward`) | `caves-look`, `caves-play` | [SEA-CAVE-MOUTHS](research/SEA-CAVE-MOUTHS.md) |
+| Pale Ones made by the character customization | `055zzzzzzze-pale-made.js` (`HH.paleMade16`) | `pale-mouths`, `pale-bodies` | [PALE-SKIN](research/PALE-SKIN.md) |
+| The Pale at the mouths and the dead they left | `055zzzzzzzzk8-pale-mouths.js` (`HH.paleMouths16`) | `pale-mouths` | [PALE-FEEDING](PALE-FEEDING.md) |
+| Skeletons in the two tubes and three chambers | `055zzzzzzzzx2-tube-dead-south.js` (`HH.southDead16`) | `pale-mouths`, part bones | [THE-DEAD-IN-THE-CAVES](research/THE-DEAD-IN-THE-CAVES.md) |
+| A little village by each mouth (new games) | `055zzzzzzzzk9-hamlets.js` (`HH.hamlet16`) | `cave-villages` | [CAVE-VILLAGES](research/CAVE-VILLAGES.md) |
+| The spring, work places, seats, goat pen and door heap in the Build Book | `055zzzzzzzzt3-yard-book.js` (`HH.yardBook16`) | `yard-book` | [WORK-PLACES](research/WORK-PLACES.md), [YARDS](research/YARDS.md), [SPRINGS](research/SPRINGS.md) |
 
-**No test has been run on this state: not the new ones, not the regressions, nothing on the controller.** So none of the code is on `main`. What is said to look right below was looked at in single pictures of the running game.
+`hamlet16` and `paleMouths16` work from the list of cave mouths, so a new cave gets its village and its people without further work.
 
-The branch also holds row 100's cave work as of `a4361b999`, which is not on `main` yet either.
+## Waits for Jessie
 
-## Built and seen
+The Originals lived in the caves and in the little villages by the mouths before the sickness, and the Pale at the mouths are mostly they. That is our reading, not Jessie's word.
 
-| What | Where | Seen |
-|---|---|---|
-| The mouths at 212,256 and 252,203 run into the cliff: no black frame, no hole | `055zzs`, `055zzzzzk` (`CAVEROCK16.inward`) | good at both |
-| Real cinders, black and rusted, among the painted ones | `055zzzzzzzzd` (`stone8`, `stone9`) | good at 222,236 |
-| Cinders lie on the ledges of the rock that stands among them | `038` (`gCv`) | better; one pale tongue of rock at 221,238 still ends sharply |
-| Laurel bark and the shoots at the foot | `055zzzzz5`, `055zzzzz4` | good close up |
-| The cave houses' stone walls and floors | `055zzzzzzzzk9` | good at 205,220 and 238,168 |
+## Mistakes worth knowing
 
-## Built, not looked at
+- A bush that stops a body took itself for a stone when it looked for its own footing: half of the tabaibas were never drawn and still stopped people. `shorePlants16.seating` is true while a footing is looked for; whatever adds collision to plants asks it.
+- One twig over its mouth kept a time cave closed for a whole game (`054i`, leaves now count as soil).
+- Photographed within a second of arriving, a cave looks full of holes: the far chambers are still being made. Give it ten seconds.
 
-- Skeletons in the two tubes and three chambers: `055zzzzzzzzx2-tube-dead-south.js`. 18 were laid, none without a place, 0.6 ms for the slowest step. Counted, never photographed.
-- The Pale Ones of the water: `person(d, { wet: 0..1 })` in `055zzzzzzze`. Row 100 wants to use it for the stream.
-- The tube's rock going grey toward the light (`055zzs`). In the last picture of 212,256 the wall is still big brown flakes with bright edges, so it does little there.
-- The three plants of the dry coast on their page in the build book.
+## Left
 
-## Known faults
-
-- `tests/dry-coast.cjs`, part place: "0 looked at from close by, 0 not on the ground". The close check never sees a plant as standing (`stands(p)`, `q.ok[i]`).
-- The Pale Ones at the mouths: one looked like a dark garment on stick legs at 252,203; some are cut off at the knees by the floor; the hair is grey and shiny like a cap. Castilian clothes for them are missing (they are on `claude/serene-gauss-3elky8`).
-- The ground under the eaves of the cave houses is black in the shade. Not compared with Lisuna's village yet; `055zzzzz9-village-light.js` is the place to look.
-- From the walk, still open: a grey stretched slab at about 180,258 and another at 205,232; pale planks at 277,195; hard-edged dark sand before the east mouth (253 to 262, 196 to 206); a straight-cut cliff edge behind 265,199; something cream behind the laurel at 138,222; tamarisks with leaves too big at 12 to 15 m; bright green balls at 180,258; sand and white slivers at the cave at 270,171.
-
-## Next, in this order
-
-1. Merge `origin/main` and, if it is out by then, row 100's work. In `055zzs` and `055zzzzzk` this branch's version of the land mouths wins; row 100 agreed. Their water Pale (`055zzzzzzzzz-water-pale.js`) need `055zzzzzzze` and `055zzzzzzzzk8` from here.
-2. Build, then one at a time in the background: `node tests/cave-villages.cjs`, `node tests/pale-mouths.cjs` (parts who, day, dead, night, pad, bones, keep, look), `node tests/dry-coast.cjs`. Look at `qa/`.
-3. `node tools/perf/shader-book.cjs` (`038`, `054k`, `055zzzzz5`, `055zzs`, `055zzzzzk`, `055zzzzzzze` changed), then the regressions of CLAUDE.md section 6 and the cave, plant and Pale tests.
-4. What passes goes to `main`, piece by piece: dry coast plants and cinders first, they need nothing of row 100's.
-5. Then the known faults above, bats and ferns for the tubes ([CAVE-LIFE.md](research/CAVE-LIFE.md)), after pictures beside the ones from before, the briefs, and the two parts to `done` on the map.
-
-Research so far: [PICON](research/PICON.md) · [DRY-COAST](research/DRY-COAST.md) · [CAVE-LIFE](research/CAVE-LIFE.md) · [CAVE-VILLAGES](research/CAVE-VILLAGES.md) · [PALE-SKIN](research/PALE-SKIN.md) · [SHORE-AND-WOOD-PLANTS](research/SHORE-AND-WOOD-PLANTS.md) · [SEA-CAVE-MOUTHS](research/SEA-CAVE-MOUTHS.md).
-
-## For Jessie to decide
-
-Row 97's new plants are in the build book on `main`; the three of the dry coast are in it on this branch. Not in it: the spring, the work places, the heaps at the doors, the seats round a fire, the pens. Should they go in too?
+- **The Pale at the mouths:** the hair is grey and shiny like a cap; some are cut off at the knees by the floor; clothes of the Castilians for them lie on `claude/serene-gauss-3elky8`; that they eat one another in play is made with row 100.
+- **The villages:** goat rings, and paths worn from the doors to the mouth.
+- **The tubes:** bats, ferns at the mouths and insects in the rock ([CAVE-LIFE](research/CAVE-LIFE.md)); the inner wall of the tube is still big brown flakes.
+- **Seen on the walk:** a grey stretched slab near 180,258 and another at 205,232; pale planks at 277,195; hard-edged dark sand before the east mouth (253 to 262, 196 to 206) and a straight-cut cliff edge behind 265,199; something cream behind the laurel at 138,222; tamarisks with leaves too big at 12 to 15 m; bright green balls at 180,258; sand and white slivers at the cave at 270,171.
