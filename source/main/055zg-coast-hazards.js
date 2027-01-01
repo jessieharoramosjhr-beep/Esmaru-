@@ -331,7 +331,9 @@ HZ.exitWas = false;
     const g = groundAt(x, z);
     let above = 9;
     try { above = terrainHeights[Math.floor(x) + Math.floor(z) * SX] - SEA; } catch (_) {}
-    const on = C113.exposed({ inWater: wet, onGround: P.onGround !== false, rock: g.rock, pebble: g.pebble, sand: g.sand, black: g.black, seaDist: dist, pierEnd: pierEnd(x, z), heightAboveSea: above });
+    /* a set runs up a ledge by the sea, four metres at the most, and not over somebody who stands inside a sea cave (1 Jan 2027: it asked for the height of the hill over her head and threw people out of the caves) */
+    const own = P.y - 1 - SEA, inside = own > 1 && above + SEA > P.y + 1.5; above = Math.min(above, own);
+    const on = own < 4 && !inside && C113.exposed({ inWater: wet, onGround: P.onGround !== false, rock: g.rock, pebble: g.pebble, sand: g.sand, black: g.black, seaDist: dist, pierEnd: pierEnd(x, z), heightAboveSea: above });
     const group = C113.swellGroup(typeof SEED !== 'undefined' ? SEED : 1);
     const sw = C113.swell(HZ.t, group, 8.2);
     if (sw.building && on) { HZ.wave = Math.max(HZ.wave, 2.2); once('wave', 7, function () { say('hzwave', 'A heavier set is building. Get off the ledge.'); }); }
