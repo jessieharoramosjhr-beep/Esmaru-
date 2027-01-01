@@ -22,6 +22,11 @@
 | [game/characters/animals/goat-paint.jpg](../../../game/characters/animals/goat-paint.jpg) | 3281191 |
 | [game/characters/animals/goat.bin](../../../game/characters/animals/goat.bin) | 2079376 |
 | [game/characters/animals/goat.json](../../../game/characters/animals/goat.json) | 3608 |
+| [game/characters/animals/gull-adult.jpg](../../../game/characters/animals/gull-adult.jpg) | 171079 |
+| [game/characters/animals/gull-relief.jpg](../../../game/characters/animals/gull-relief.jpg) | 303796 |
+| [game/characters/animals/gull-young.jpg](../../../game/characters/animals/gull-young.jpg) | 255762 |
+| [game/characters/animals/gull.bin](../../../game/characters/animals/gull.bin) | 665704 |
+| [game/characters/animals/gull.json](../../../game/characters/animals/gull.json) | 453 |
 | [game/characters/animals/horse-coat.astz](../../../game/characters/animals/horse-coat.astz) | 2810544 |
 | [game/characters/animals/horse-coat.jpg](../../../game/characters/animals/horse-coat.jpg) | 2009893 |
 | [game/characters/animals/horse-paint.astz](../../../game/characters/animals/horse-paint.astz) | 2747744 |

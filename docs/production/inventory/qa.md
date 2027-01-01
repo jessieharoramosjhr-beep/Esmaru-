@@ -521,6 +521,9 @@
 | [qa/going-home/voice-7-the-sand.jpg](../../../qa/going-home/voice-7-the-sand.jpg) | 97898 |
 | [qa/going-home/voice-8-the-bowl.jpg](../../../qa/going-home/voice-8-the-bowl.jpg) | 169286 |
 | [qa/going-home/voice-9-drinks.jpg](../../../qa/going-home/voice-9-drinks.jpg) | 112183 |
+| [qa/gulls/1-overhead.jpg](../../../qa/gulls/1-overhead.jpg) | 71173 |
+| [qa/gulls/2-close.jpg](../../../qa/gulls/2-close.jpg) | 131620 |
+| [qa/gulls/3-a-wingbeat.jpg](../../../qa/gulls/3-a-wingbeat.jpg) | 166669 |
 | [qa/hair-cuts/play.jpg](../../../qa/hair-cuts/play.jpg) | 702569 |
 | [qa/hair-grows/caps.jpg](../../../qa/hair-grows/caps.jpg) | 328063 |
 | [qa/hair-grows/days.jpg](../../../qa/hair-grows/days.jpg) | 316295 |
@@ -1130,8 +1133,8 @@
 | [qa/plant-feel/fern-one-pace.jpg](../../../qa/plant-feel/fern-one-pace.jpg) | 121406 |
 | [qa/plant-feel/fern-with-dew.jpg](../../../qa/plant-feel/fern-with-dew.jpg) | 95593 |
 | [qa/plant-feel/your-arm-after-the-cardon.jpg](../../../qa/plant-feel/your-arm-after-the-cardon.jpg) | 179381 |
-| [qa/plant-uses/sea-lettuce-picked.jpg](../../../qa/plant-uses/sea-lettuce-picked.jpg) | 173102 |
-| [qa/plant-uses/the-flower-that-stays.jpg](../../../qa/plant-uses/the-flower-that-stays.jpg) | 228154 |
+| [qa/plant-uses/sea-lettuce-picked.jpg](../../../qa/plant-uses/sea-lettuce-picked.jpg) | 170186 |
+| [qa/plant-uses/the-flower-that-stays.jpg](../../../qa/plant-uses/the-flower-that-stays.jpg) | 236353 |
 | [qa/plants/berry-bush.jpg](../../../qa/plants/berry-bush.jpg) | 301909 |
 | [qa/plants/black-beach.jpg](../../../qa/plants/black-beach.jpg) | 196010 |
 | [qa/plants/dragon-trees.jpg](../../../qa/plants/dragon-trees.jpg) | 285198 |
@@ -1249,7 +1252,7 @@
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
 | [qa/skirt-over-legs/halen-night.jpg](../../../qa/skirt-over-legs/halen-night.jpg) | 204980 |
 | [qa/skirt-over-legs/halen-plain.jpg](../../../qa/skirt-over-legs/halen-plain.jpg) | 138979 |
-| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 1255472 |
+| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 1442362 |
 | [qa/spoken-pages/0-1-lamp-ralena_home_01.png](../../../qa/spoken-pages/0-1-lamp-ralena_home_01.png) | 695439 |
 | [qa/spoken-pages/0-2-missing-ralena_home_03.png](../../../qa/spoken-pages/0-2-missing-ralena_home_03.png) | 688127 |
 | [qa/spoken-pages/0-3-answer-ralena_home_05.png](../../../qa/spoken-pages/0-3-answer-ralena_home_05.png) | 759174 |

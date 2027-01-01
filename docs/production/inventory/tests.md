@@ -105,6 +105,7 @@
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8652 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
+| [tests/gulls.cjs](../../../tests/gulls.cjs) | 8252 |
 | [tests/hair-cuts.cjs](../../../tests/hair-cuts.cjs) | 25801 |
 | [tests/hair-grows.cjs](../../../tests/hair-grows.cjs) | 5292 |
 | [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |

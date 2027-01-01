@@ -1,6 +1,6 @@
 # Unfinished work: on `main`, not in the game
 
-Jessie, 1 January 2027: "if it's unfinished, to push to main, just so that other agents can see, but not to the actual game." And: "But if it's finished, push it to the actual game."
+Jessie, 1 January 2027: "if it's unfinished, to push to main, just so that other agents can see, but not to the actual game." And: "But if it's finished, push it to the actual game." And for what is there already: "if it's already built, then just finish the test and push to main."
 
 **Every push to `main` is published to the players within minutes**, with everything in `source/main/` and `game/`. So:
 

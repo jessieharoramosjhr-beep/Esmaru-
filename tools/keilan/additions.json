@@ -266,6 +266,13 @@
       "made": "humen (dark) + karu (ear)",
       "from": "The dry coast and the caves (docs/research/DRY-COAST.md), 31 Dec 2026. Waits for Jessie's yes",
       "kind": "noun"
+    },
+    "venahula": {
+      "gloss": "the yellow-legged gull, the big white bird of the cliffs (\"sea call\")",
+      "status": "pending",
+      "made": "vena (sea) + hula (call), as in venanule, sea leaf",
+      "from": "The gulls over the island, 1 Jan 2027. Proposed by the agent of row 97; waits for Jessie's yes, nobody says it in the game yet",
+      "kind": "animal"
     }
   },
   "names": {
