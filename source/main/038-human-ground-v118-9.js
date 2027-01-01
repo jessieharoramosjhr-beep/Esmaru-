@@ -571,7 +571,7 @@ vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);floa
    the black is charcoal and even, fine as gravel, with lumps of two to four centimetres in it, a few blue grey, now and then a rusty one; the red is a dull dark maroon, knobbly lumps with black gaps, some mauve, few ochre. The two
    meet as a mixture, lump by lump. Until then it was one size of cell, brick orange, each with a pale edge: a roof of broken tiles. tx: the rock picture, read outside of any branch */
 vec3 g9picon(G9Q vec3 w,float nr,float red,vec4 tx){float big=g9f(w.xz*.23+5.),rd=clamp(red+(g9n(w.xz*.9)-.5)*.5,0.,1.);
- vec3 bed=mix(vec3(.030,.029,.029),vec3(.055,.025,.019),rd),mn=mix(bed,mix(vec3(.066,.064,.065),vec3(.165,.073,.053),rd),.60)*(.80+.40*big)*(.72+.56*tx.b);
+ vec3 bed=mix(vec3(.036,.035,.035),vec3(.055,.028,.022),rd),mn=mix(bed,mix(vec3(.066,.064,.065),vec3(.142,.070,.055),rd),.60)*(.80+.40*big)*(.72+.56*tx.b);
  float n1=1.-smoothstep(9.,24.,vD);vec3 c=mix(mn,bed*(.8+.4*tx.b),n1*.85);
  for(int k=0;k<3;k++){float s=k==0?56.:k==1?23.:8.3,on=k==0?1.-smoothstep(3.,8.,vD):k==1?1.-smoothstep(9.,24.,vD):1.-smoothstep(26.,50.,vD);if(on<.01)continue;
   G9Q vec2 p=w.xz*s+(k==0?11.3:k==1?4.7:0.),i=floor(p);vec2 f=fract(p);float bd=9.,id=0.,ie=0.;vec2 bv=vec2(0.);
@@ -580,8 +580,8 @@ vec3 g9picon(G9Q vec3 w,float nr,float red,vec4 tx){float big=g9f(w.xz*.23+5.),r
    float R=k==2?.27+1.1*q2:.36+.20*fract(q2*7.1),l=length(e)/R;l*=1.+.14*sin(e.x/R*4.+q*40.)+.10*sin(e.y/R*5.5+q2*50.);if(l<bd){bd=l;bv=d/R;id=fract(q*5.7+q2);ie=fract(q*17.9+q2*3.3);}}
   float in1=(1.-smoothstep(.90,1.04,bd))*on;if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));
    vec2 kn=vec2(g9n(w.xz*s*2.7+id*31.)-.5,g9n(w.xz*s*2.7+id*31.+17.)-.5);vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.5+kn.x*1.3,.24+h,bv.y+(tx.g-.5)*.5+kn.y*1.3));
-   vec3 r=ie<rd?mix(vec3(.105,.046,.034),vec3(.225,.100,.072),id*id*.9+.1):mix(vec3(.042,.041,.042),vec3(.098,.095,.094),id*id);
-   r=ie<rd?(id>.90?vec3(.215,.155,.148):id<.05?vec3(.235,.165,.095):r):(id>.93?vec3(.150,.153,.162):id<.045?vec3(.165,.086,.060):r);
+   vec3 r=ie<rd?mix(vec3(.098,.047,.038),vec3(.190,.092,.072),id*id*.9+.1):mix(vec3(.048,.047,.048),vec3(.104,.101,.100),id*id);
+   r=ie<rd?(id>.90?vec3(.190,.145,.142):id<.04?vec3(.190,.145,.095):r):(id>.93?vec3(.150,.153,.162):id<.045?vec3(.165,.086,.060):r);
    r*=(.66+.68*tx.b);if(nr>.05){float vs=g9n(w.xz*310.+id*40.);r*=mix(1.,.42,smoothstep(.62,.78,vs)*(1.-smoothstep(.9,3.2,vD)));}
    float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);r*=mix(.56+.44*h,.24+.76*lt,L116S)*(.34+.66*smoothstep(0.,.5,h));c=mix(c,r,in1);}
   else c*=mix(1.,.42,(1.-smoothstep(1.,1.45,bd))*on*(k==0?.5:1.));}

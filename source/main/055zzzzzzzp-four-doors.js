@@ -67,6 +67,8 @@ HH.fourDoors16 = (() => {
       for (let z = tz - 3; z <= tz + 3; z++) for (let x = tx - 3; x <= tx + 3; x++) for (let y = t.y + 1; y < Math.min(SY, t.y + t.h + 4); y++) if (inB(x, y, z)) { const b = get(x, y, z); if (b === LOG || b === LEAVES) { treeTrunkCells.delete(IDX(x, y, z)); setBlock(x, y, z, AIR); } } treeCanopies.splice(i, 1); }
     seatVale16(h); for (let v = -9; v <= 10; v++) for (let u = -8; u <= 8; u++) { const d = hyp(u, v); if (d > BERMR81 + .8 && !(Math.abs(u) <= 1 && v > 0 && v < 9)) continue; for (let y = h.y + 1; y <= h.y + 8 && y < SY; y++) if (!pcell.has(IDX(X0 + u, y, Z0 + v))) setBlock(X0 + u, y, Z0 + v, AIR); }
     for (const [x, y, z, b] of h.blocks) setBlock(x, y, z, b); for (const [x, y, z] of h.shut) setBlock(x, y, z, BID.beam);
+    /* the map of the land's height learns that the hill was dug away here. Of itself it only looks for soil, and a trodden floor is none: in the houses by the caves the hillside that had been there came up through the floor in black lumps (1 Jan 2027) */
+    for (let v = -9; v <= 10; v++) for (let u = -8; u <= 8; u++) { const x = X0 + u, z = Z0 + v; if (!inB(x, h.y, z)) continue; const i = x + z * SX, t = terrainHeights[i]; let y = t; if (hyp(u, v) > BERMR81 + .8 && !(Math.abs(u) <= 1 && v > 0 && v < 9)) continue; while (y > h.y && !world[IDX(x, y, z)]) y--; if (y < t) { terrainHeights[i] = y; GRD.h.set(i, y); } }
   }
   /* P: her way home without them, a point a metre, x, z, x, z ...; from: where the sand ends. Gives back where the way goes by each door */
   D.raise = (P, from) => {
