@@ -38,3 +38,5 @@ Next review the route from dry ground to each end of each crossing under player 
 Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog rebuilt from the GitHub tree plus staged changes (sparse checkout). No other place claimed.
 
 2027-01-01 01:56 UTC · Part 4 claimed. First pass f9c2ba4. Rechecking plants and animals against evidence for 1495. Studio opening for a fixed walk and close-ups, including the time cave and the lower tube. Row 100 owns the shared tube and dead, 99 the Pale. Integrate main after the survey.
+
+2027-01-01 01:59 UTC · Second survey. Fifteen cameras for the head, cave, fords, coast and tube. Native plant and animal sources in research/NW-RIVER.md. Next inspect placement and walk.
