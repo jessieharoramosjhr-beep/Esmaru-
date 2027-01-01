@@ -53,7 +53,8 @@ HH.yardBook16 = (() => {
   /* ---------- 3. where a pen and a spring may be ---------- */
   function ringAt(x, z, ga) { const g0 = groundY(x, z), L = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const r = hypot(i, j), X = x + i, Z = z + j; if (r > 2.95) continue; if (X < 2 || Z < 2 || X > SX - 3 || Z > SZ - 3) return null; const g = groundY(X, Z), on = get(X, g + 1, Z); if (g < SEA + 1 || abs(g - g0) > 1 || roadG[X + Z * SX] || lotAt[X + Z * SX] || on !== AIR && !(B[on] && B[on].bush) || pcell.has(IDX(X, g + 1, Z))) return null; if (r >= 1.9 && abs(turnOf(atan2(i, j) - ga)) > .42) L.push([X, g, Z]); } return L.length > 9 ? L : null; }
   function noSpring(x, z) { const X = floor(x), Z = floor(z), g = groundY(X, Z); if (g < SEA + 2 || world[IDX(X, g, Z)] === SAND) return 'Only salt water comes up here. Farther from the sea.'; for (const p of props) if (p.tid === 'well' && hypot(p.cx - x, p.cz - z) < 9) return 'There is water here already.'; return null; }
-  { const was = canPlaceProp; canPlaceProp = function (t, x, y, z, rot) { const r = was.apply(this, arguments); if (r || !t) return r; if (t.id === 'goro16') return ringAt(x, z, rot * PI / 2) ? null : 'No room for the ring: it wants six steps of even land with nothing on it'; if (t.id === 'spring16') return noSpring(x + 1, z + 1); return r; }; }
+  const ask = { x: NaN, z: NaN, r: -1, v: -1, no: null };   /* while one aims it is asked every picture: once for each place */
+  { const was = canPlaceProp; canPlaceProp = function (t, x, y, z, rot) { const r = was.apply(this, arguments); if (r || !t) return r; if (t.id === 'goro16') { if (ask.x !== x || ask.z !== z || ask.r !== rot || ask.v !== worldVer) { ask.x = x; ask.z = z; ask.r = rot; ask.v = worldVer; ask.no = ringAt(x, z, rot * PI / 2) ? null : 'No room for the ring: it wants six steps of even land with nothing on it'; } return ask.no; } if (t.id === 'spring16') return noSpring(x + 1, z + 1); return r; }; }
 
   /* ---------- 4. set down ---------- */
   const key = (x, z) => x + ',' + z, hand = (x, z) => ((x * 37 + z * 91) % 17 / 17 - .5) * .24;   /* nobody sets a stone to the line */
@@ -65,7 +66,7 @@ HH.yardBook16 = (() => {
   /* only what a hand lays down turns a little: what the village or a save sets stands as it did */
   let laying = false; { const was = gpPlace; gpPlace = function () { laying = gp.on && gp.kind === 'prop'; try { return was.apply(this, arguments); } finally { laying = false; } }; }
   const penOf = p => { if (!p || p.tid !== 'wattle82') return null; for (const q of M.pens) if (hypot(p.x + .5 - q.x, p.z + .5 - q.z) < 3.2) return q; return null; }; M.penOf = penOf;
-  function takePen(q) { for (const p of props.slice()) if (penOf(p) === q) removeProp(p, false); M.pens.splice(M.pens.indexOf(q), 1); if (!isCreative()) giveItem('cobble', 20, true); sfx.place && sfx.place(); K.again(); toast('yard', 'The pen is taken down.', 1800); }
+  function takePen(q) { for (const p of props.slice()) if (penOf(p) === q) removeProp(p, false); const i = M.pens.indexOf(q); if (i >= 0) M.pens.splice(i, 1); if (!isCreative()) giveItem('cobble', 20, true); sfx.place && sfx.place(); K.again(); toast('yard', 'The pen is taken down.', 1800); }
   { const was = removeProp; removeProp = function (p) { const s = p && p.tid === 'well' && M.springOf(p) !== null; const q = penOf(p), r = was.apply(this, arguments); if (p && p.tid === 'pots81' && HH.loose16 && HH.loose16.potter) HH.loose16.potter(p, true); if (s) M.springs.delete(key(p.x, p.z)); if (q && !props.some(o => penOf(o) === q)) { const i = M.pens.indexOf(q); if (i >= 0) M.pens.splice(i, 1); } return r; }; }
 
   /* ---------- 5. in the book ---------- */
