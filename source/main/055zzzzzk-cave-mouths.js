@@ -50,8 +50,8 @@ HH.mouths16 = (() => {
     for (let p = 0; p < 2; p++) for (let a = 0; a < 3; a++) { for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = [i, j, k][a], n = nn[a], q = I3(i, j, k); let s = 0; for (let d = -2; d < 3; d++) { const e = Math.max(0, Math.min(n - 1, c + d)); s += A[q + (e - c) * ax[a]] * W[d + 2]; } T[q] = s; } A.set(T); }
     /* the lava beds stand proud and are eaten back; the last metre sinks under the hillside */
     const F = T; for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = X0 + i * H, y = Y0 + j * H, z = Z0 + k * H, q = I3(i, j, k), r = Math.hypot(x - m.x, z - m.z), rough = (vn(x * .8, y * 1.5, z * .8) - .5) * .30 + (vn(x * 2.1 + 9, y * 2.6, z * 2.1) - .5) * .16, bed = (vn(4.2, y * .9 + vn(x * .12, 0, z * .12) * 3, 1.3) - .5) * .26;
-      const inn = -((x - m.x) * m.dx + (z - m.z) * m.dz); /* how far into the hill */
-      F[q] = A[q] + (rough + bed) * sm(0, .3, A[q]) * sm(1, .7, A[q]) * 1.6 + (m.sky ? 0 : m.sea ? -.36 * sm(1, 2.5, inn) * sm(m.f + 6.6, m.f + 4.8, y) : .05 * sm(-2, 0, inn) - .20 * sm(3.4, 5.4, inn) * sm(m.f + 7.5, m.f + 5, y) * (1 - sm(R + .2, R + 1.2, r))) - .34 * sm(R + 1.6, RO - .2, r); }
+      const inn = -((x - m.x) * m.dx + (z - m.z) * m.dz), lat = Math.abs((x - m.x) * m.dz - (z - m.z) * m.dx); /* how far into the hill, and how far beside the way in */
+      F[q] = A[q] + (rough + bed) * sm(0, .3, A[q]) * sm(1, .7, A[q]) * 1.6 + (m.sky ? 0 : m.sea ? -.36 * sm(1, 2.5, inn) * sm(m.f + 6.6, m.f + 4.8, y) : .05 * sm(-2, 0, inn) - .50 * sm(.9, 2.3, inn) * sm(m.f + 6.8, m.f + 5, y) * sm(m.f - 2.6, m.f - 1.4, y) * sm(6, 4.4, lat) * (1 - sm(R + .2, R + 1.2, r))) - .34 * sm(R + 1.6, RO - .2, r); }
     const vid = new Int32Array(F.length).fill(-1), P = [], iso = .5, S1 = 1 / H;
     const D = (i, j, k) => F[I3(Math.max(0, Math.min(nx - 1, i)), Math.max(0, Math.min(ny - 1, j)), Math.max(0, Math.min(nz - 1, k)))];
     const N = []; for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {

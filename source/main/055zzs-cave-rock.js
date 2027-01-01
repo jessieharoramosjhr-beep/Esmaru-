@@ -71,12 +71,15 @@ const CAVEROCK16 = (() => {
 
   /* the spring's shaft is two blocks wide: the blur would close it, so its throat is kept open */
   const throat = (px, py, pz) => { const s = CAVES16.spring; if (!s || py < s.y0 + 2) return 0; const dx = px - s.x, dz = pz - s.z, d = dx * dx + dz * dz; return d > 3.2 ? 0 : .17 * (1 - d / 3.2); };
+  /* At a mouth there are two skins: the cliff's own (055zzzzzk) and this one. They lay in the same place and cut through each other in rags, and this one hung out over the lip like a collar (1 Jan 2027). Now this one draws back into
+     the rock outside the lip, the cliff's draws back behind it inside, and they meet along one line a good metre in. rim16: how far in the two change places */
+  const rim = (px, py, pz) => { const L = CAVES16.mouths; for (let i = 0; i < L.length; i++) { const m = L[i], x = px - m.x - .5, z = pz - m.z - .5; if (x * x + z * z > 100) continue; const inn = -(x * m.dx + z * m.dz); if (inn > 1.7 || inn < -9 || Math.abs(x * m.dz - z * m.dx) > 7) continue; const t = (1.7 - inn) / 1.3; return t >= 1 ? .46 : .46 * t * t * (3 - 2 * t); } return 0; };
   /* what the rock adds to the blocks: slow bulges, lumps of an arm's length, smaller ones, and on the walls the shelves the lava left where it stood a while (they stand out a hand or two, soft below, sharper above) */
   function shape(px, py, pz) { const t = py * .86 + 1.9 * vn(px * .09, 3, pz * .09), u = t - Math.floor(t), shelf = u < .72 ? u / .72 : (1 - u) / .28;
     return .15 * (vn(px * .33, py * .33, pz * .33) - .5) + .17 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .10 * (vn(px * 1.55 + 3, py * 1.7, pz * 1.55 + 9) - .5) + .085 * (shelf * shelf - .33) * (.35 + .9 * vn(px * .17 + 40, py * .3, pz * .17)); }
   /* the same rock asked for at one point, while the game runs: 0 open, 1 solid, .5 its skin. Eight corners of the blurred blocks; nothing is made anew */
   const KW = [1, 2, 1]; const solidAt = (X, Y, Z) => { let s = 0; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) { const a = X + x, b = Y + y, c = Z + z; if (!inB(a, b, c) || !isOpenB(world[IDX(a, b, c)])) s += KW[x + 1] * KW[y + 1] * KW[z + 1]; } return s / 64; };
-  api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz); };
+  api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz) - rim(px, py, pz); };
   /* how high the skin of the floor lies under a point, looked for within an arm's length of y; null: no floor there */
   api.floorAt = (x, y, z) => { let a = y + .5, fa = api.field(x, a, z); if (fa > .5) return null; for (let b = a - .2; b > y - 1; b -= .2) { const fb = api.field(x, b, z); if (fb > .5) return b + .2 * (fb - .5) / (fb - fa || 1); fa = fb; } return null; };
 
@@ -101,7 +104,7 @@ const CAVEROCK16 = (() => {
       const a = Sb[i] + (Sb[i + sx] - Sb[i]) * fx, b = Sb[i + sz] + (Sb[i + sz + sx] - Sb[i + sz]) * fx, c = Sb[i + sy] + (Sb[i + sy + sx] - Sb[i + sy]) * fx, d = Sb[i + sy + sz] + (Sb[i + sy + sz + sx] - Sb[i + sy + sz]) * fx;
       const e = a + (b - a) * fz, f = c + (d - c) * fz; return e + (f - e) * fy; };
     /* the rock's own shape: slow bulges, smaller lumps, and the flow lines on the walls */
-    const F = (px, py, pz) => { const s = sbAt(px, py, pz); return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz); };
+    const F = (px, py, pz) => { const s = sbAt(px, py, pz); return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz) - rim(px, py, pz); };
     /* samples every half block over the chunk and one block round it */
     const h = .5, sx0 = x0 - 1, sz0 = z0 - 1, sy0 = y0, nx = (CH + 2) * 2 + 1, nz = nx, ny = (y1 - y0) * 2 + 1, si = (i, j, k) => i + nx * (k + nz * j);
     const Fv = new Float32Array(nx * ny * nz); for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) { yield; for (let i = 0; i < nx; i++) Fv[si(i, j, k)] = F(sx0 + i * h, sy0 + j * h, sz0 + k * h); }
