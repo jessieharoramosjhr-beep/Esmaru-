@@ -49,7 +49,7 @@ void main(){vec2 u=vU,q=u+vec2(gn(u,5.,1.),gn(u,5.,9.))*.014+vec2(gn(u,23.,3.),g
 
   /* the picture is changed while one of these shapes is drawn, and put back for the next */
   let mine = false; const swap = w => { if (w === mine) return; mine = w; gl.activeTexture(gl.TEXTURE0 + SURF16.unit.rock); gl.bindTexture(gl.TEXTURE_2D, w ? M.tex : SURF16.tex.rock); gl.activeTexture(gl.TEXTURE0); };
-  { const was = ib82Mesh; ib82Mesh = function () { const m = was.apply(this, arguments); if (F119.inFlush && SURF16.ok) { const w = !!m && (m.stone16 === 24 || m.stone16 === 4.5) && (M.tex || bake()); swap(!!w && !!M.tex); } return m; }; }
+  { const was = ib82Mesh; ib82Mesh = function () { const m = was.apply(this, arguments); if (F119.inFlush && SURF16.ok) { const w = !!m && (m.stone16 === 24 || m.stone16 === 25 || m.stone16 === 4.5) && (M.tex || bake()); swap(!!w && !!M.tex); } return m; }; }
   { const was = ib82Flush; ib82Flush = function () { try { return was.apply(this, arguments); } finally { if (mine) swap(false); } }; }
 
   const SKIN = `
@@ -66,6 +66,9 @@ vec3 bsSk16(SFQ vec3 o,SFQ float up,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+
  vec3 n1=n0+b*1.15+e*.55;
  float bd=smoothstep(.00,.14,y)*(1.-smoothstep(.26,.60,y));if(bd>.01){SFQ vec2 p=a.y>.5?o.xz:a.x>a.z?o.zy:o.xy;float D=1./gl_FragCoord.w,q1=sfS(p*.62+.3).b,q2=sfS(p*2.3+.7).b,pt=smoothstep(.02,.17,(q1-.5)*1.5+(q2-.5)*1.1+(bd-.62)*.34);vec2 k=brn16(p*92.);
   float on1=step(1.-pt,k.y*.92+.06)*step(.05,k.x),fr=smoothstep(4.5,1.6,D);vec3 bc=mix(vec3(.27,.25,.205),vec3(.46,.435,.375),k.y)*(.34+.72*k.x);c=mix(c,mix(c,vec3(.27,.25,.20)*(.6+.8*d.b),.62*pt),1.-fr);c=mix(c,bc,on1*fr);}
+ /* 25, the rock of the orchil: crusted white, grey and here and there yellow-green, in round patches with a sharp edge, wherever no wave comes */
+ if(uStone16>24.5){SFQ vec2 p=a.y>.5?o.xz:a.x>a.z?o.zy:o.xy;float q1=sfS(p*.71+.17).b,q2=sfS(p*2.9+.61).b,q3=sfS(p*1.3+.43).b,k=q1*.50+q2*.34+d.b*.16,hg=smoothstep(.55,1.5,up);float lc=smoothstep(.500,.525,k)*hg*(.45+.55*cv);
+  vec3 lk=mix(vec3(.285,.285,.262),vec3(.205,.212,.190),smoothstep(.44,.56,q3));lk=mix(lk,vec3(.250,.235,.118),smoothstep(.555,.60,q3)*.8);c=mix(c,lk*(.55+.9*d.b),lc*.80);}
  gSk=c;gSkO=mix(.42,1.,cv);n1=normalize(n1);return normalize(N+(n1-n0)*.95);}
 `;
   if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) { const r = old.apply(this, arguments), A = 'if(uStone16>20.5)n116=spSk16('; if (!r || !r.fs || r.fs.indexOf(A) < 0) return r; const m = /void\s+main\s*\(\s*\)\s*\{/.exec(r.fs); let f = r.fs.slice(0, m.index) + SKIN + r.fs.slice(m.index); f = f.replace(A, () => 'if(uStone16>23.5)n116=bsSk16(vMp,vL116W.y-' + (SEA + .88).toFixed(2) + ',vOn,n116,vC);else ' + A).replace('if(abs(uStone16-4.2)>.05)col=mix(', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col=mix(').replace('if(abs(uStone16-4.2)>.05)col*=', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col*='); M.patched = 'yes'; return Object.assign({}, r, { fs: f }); }; }

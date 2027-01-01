@@ -9,6 +9,7 @@
 | [docs/research/CASKS.md](../../research/CASKS.md) | 2980 |
 | [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 29521 |
 | [docs/research/CASTILIAN-FACES.md](../../research/CASTILIAN-FACES.md) | 43586 |
+| [docs/research/CAVE-VILLAGES.md](../../research/CAVE-VILLAGES.md) | 3500 |
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
 | [docs/research/DRAGON-TREE.md](../../research/DRAGON-TREE.md) | 5871 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
@@ -20,12 +21,15 @@
 | [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 8267 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
+| [docs/research/ORCHIL.md](../../research/ORCHIL.md) | 4246 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
-| [docs/research/SHORE-AND-WOOD-PLANTS.md](../../research/SHORE-AND-WOOD-PLANTS.md) | 13266 |
+| [docs/research/RIVER-TUBE.md](../../research/RIVER-TUBE.md) | 7115 |
+| [docs/research/SHORE-AND-WOOD-PLANTS.md](../../research/SHORE-AND-WOOD-PLANTS.md) | 13746 |
 | [docs/research/SHORE-ROCK.md](../../research/SHORE-ROCK.md) | 3120 |
 | [docs/research/SITTING.md](../../research/SITTING.md) | 2490 |
 | [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
-| [docs/research/THROWING.md](../../research/THROWING.md) | 3308 |
+| [docs/research/THE-DEAD-IN-THE-CAVES.md](../../research/THE-DEAD-IN-THE-CAVES.md) | 4661 |
+| [docs/research/THROWING.md](../../research/THROWING.md) | 4549 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
 | [docs/research/TURNSTONES.md](../../research/TURNSTONES.md) | 12475 |
 | [docs/research/VILLAGE-WORDS.md](../../research/VILLAGE-WORDS.md) | 7630 |
