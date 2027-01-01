@@ -166,6 +166,8 @@ const DRY16 = HH.dryCoast16 = (() => {
     QW = Math.ceil(SX / Q8); QH = Math.ceil(SZ / Q8); head = new Int16Array(QW * QH).fill(-1); for (let i = 0; i < CN; i++) { const q = floor(CX[i] / Q8) + floor(CZ[i] / Q8) * QW; CNX[i] = head[q]; head[q] = i; } M.n = CN;
   }
   G.adopt(ROWS, PL, M, sow);
+  /* one of them took root a step beside its place: what stops a body goes with it */
+  G.moved = (i, x, z) => { for (let j = 0; j < CN; j++) if (CI[j] === i) { CX[j] = x; CZ[j] = z; return; } };
   /* the bushes by her rock are set out after the first sowing: then it is sown once more, or they stood there in their old form until the first load (found by tests/plant-book.cjs, 1 Jan 2027) */
   G.after = () => { const B = HH.herShore16 && HH.herShore16.bush; return Array.isArray(B) && B[0] || null; };
 

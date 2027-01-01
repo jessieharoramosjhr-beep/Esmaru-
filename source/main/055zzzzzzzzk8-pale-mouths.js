@@ -219,6 +219,8 @@ HH.paleMouths16 = (() => {
   /* ---------- 8. saves: who died and when, whose people sits where, who lies there ---------- */
   HH.on('extSave:filter', d => { d.paleMouths16 = { gone: M.gone, who: M.who, lain: M.lain }; /* and the director does not carry them over: they are put back from the seed */ if (d.director69 && d.director69.foes) d.director69.foes = d.director69.foes.filter(f => !(f && (f.role === 'mouth17' || f.director69 && f.director69.role === 'mouth17' || f.watch === 'mouth17'))); return d; }, { id: 'paleMouths16/save', owner: 'claude1', order: 99457 });
   HH.on('extLoad:filter', (r, d) => { drop(); M.gone = {}; M.who = {}; M.lain = {}; lie0.clear(); const S0 = d && d.paleMouths16, g = S0 && S0.gone; if (S0) for (const n of ['who', 'lain']) for (const k in S0[n] || {}) if (Array.isArray(S0[n][k]) && typeof S0[n][k][n === 'who' ? 1 : 4] === 'string') M[n][k] = S0[n][k].slice(0, 6); if (g) for (const k in g) if (Array.isArray(g[k])) M.gone[k] = [+g[k][0] || 0, +g[k][1] | 0]; world0 = null; return r; }, { id: 'paleMouths16/load', owner: 'claude1', order: 99457 });
+  /* something flew out over them that had been asleep further in (HH.bats16): those close under its way look up [G] */
+  M.rouseAt = (x, y, z, far, why) => { for (const o of M.live.values()) { const t = o.mouth17; if (t && !o.dead && t.st === 'rest' && !(t.flew > performance.now()) && hypot(o.x - x, o.z - z) < far && abs(o.y - y) < 4) { t.flew = performance.now() + 60000; if (h(o.cdna.uid % 977, 3, 9) < .5) { t.st = 'wake'; t.wake = .9 + h(o.cdna.uid % 977, 4, 9); t.why = why; M.woke++; } } } };
   M.places = places; M.flood = flood; M.slot = slot; M.REST = REST; M.drop = drop; M.cell = cell; M.reset = () => { world0 = null; };
   return M;
 })();
