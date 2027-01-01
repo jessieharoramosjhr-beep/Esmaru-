@@ -61,12 +61,12 @@ HH.yardBook16 = (() => {
   function layPen(x, z, ga) { const L = ringAt(x, z, ga); if (!L) return null; const q = { x: x + .5, z: z + .5, r: 2.4, ga, n16: 0 }; M.pens.push(q); let p = null; for (const [X, g, Z] of L) { if (get(X, g + 1, Z) !== AIR) setBlock(X, g + 1, Z, AIR); p = was(X, g, Z) || p; } function was(X, g, Z) { return canPlaceProp(PROP_TYPES.wattle82, X, g + 1, Z, 0) === null ? add('wattle82', X, g + 1, Z, 0, {}) : null; } K.again(); return p; }
   const add = addProp; addProp = function (id, x, y, z, rot, extra) {
     try { if (id === 'goro16') return layPen(x, z, (rot & 3) * PI / 2); if (id === 'spring16') { M.springs.set(key(x, z), (rot & 3) * PI / 2); return add.call(this, 'well', x, y, z, rot, extra); } } catch (e) { bad('set', e); return null; }
-    const p = add.apply(this, arguments); if (p && laying && ALL.has(id)) { const f = id.startsWith('seat') ? fireBy(p.cx, p.cz) : null; p.visualYaw1 = f ? atan2(f.cx - p.cx, f.cz - p.cz) : (rot & 3) * PI / 2 + hand(x, z); K.again(); } return p; };
+    const p = add.apply(this, arguments); if (p && laying && ALL.has(id)) { const f = id.startsWith('seat') ? fireBy(p.cx, p.cz) : null; p.visualYaw1 = f ? atan2(f.cx - p.cx, f.cz - p.cz) : (rot & 3) * PI / 2 + hand(x, z); if (id === 'pots81' && HH.loose16 && HH.loose16.potter) HH.loose16.potter(p); K.again(); } return p; };
   /* only what a hand lays down turns a little: what the village or a save sets stands as it did */
   let laying = false; { const was = gpPlace; gpPlace = function () { laying = gp.on && gp.kind === 'prop'; try { return was.apply(this, arguments); } finally { laying = false; } }; }
   const penOf = p => { if (!p || p.tid !== 'wattle82') return null; for (const q of M.pens) if (hypot(p.x + .5 - q.x, p.z + .5 - q.z) < 3.2) return q; return null; }; M.penOf = penOf;
   function takePen(q) { for (const p of props.slice()) if (penOf(p) === q) removeProp(p, false); M.pens.splice(M.pens.indexOf(q), 1); if (!isCreative()) giveItem('cobble', 20, true); sfx.place && sfx.place(); K.again(); toast('yard', 'The pen is taken down.', 1800); }
-  { const was = removeProp; removeProp = function (p) { const s = p && p.tid === 'well' && M.springOf(p) !== null; const q = penOf(p), r = was.apply(this, arguments); if (s) M.springs.delete(key(p.x, p.z)); if (q && !props.some(o => penOf(o) === q)) { const i = M.pens.indexOf(q); if (i >= 0) M.pens.splice(i, 1); } return r; }; }
+  { const was = removeProp; removeProp = function (p) { const s = p && p.tid === 'well' && M.springOf(p) !== null; const q = penOf(p), r = was.apply(this, arguments); if (p && p.tid === 'pots81' && HH.loose16 && HH.loose16.potter) HH.loose16.potter(p, true); if (s) M.springs.delete(key(p.x, p.z)); if (q && !props.some(o => penOf(o) === q)) { const i = M.pens.indexOf(q); if (i >= 0) M.pens.splice(i, 1); } return r; }; }
 
   /* ---------- 5. in the book ---------- */
   const item = q => ({ key: 'r:' + q[0], t: PROP_TYPES[q[0]] });

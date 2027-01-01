@@ -166,7 +166,7 @@ const DRY16 = HH.dryCoast16 = (() => {
   G.adopt(ROWS, PL, M, sow);
 
   /* ---------- 5. what stops a body: the stems, and the thick of a tabaiba's branches; the rest gives way (055zzzzzzzzl) ---------- */
-  function hit(x, y, z, hw) { if (!CN) return false; const r = (hw || .3) * .8, x0 = max(0, floor((x - 1) / Q8)), x1 = min(QW - 1, floor((x + 1) / Q8)), z0 = max(0, floor((z - 1) / Q8)), z1 = min(QH - 1, floor((z + 1) / Q8)); for (let b = z0; b <= z1; b++) for (let a = x0; a <= x1; a++) for (let i = head[a + b * QW]; i >= 0; i = CNX[i]) { const dx = CX[i] - x, dz = CZ[i] - z, R = CR[i] + r; if (dx * dx + dz * dz < R * R && y < CY[i] + CH1[i] && y > CY[i] - 1.2) return true; } return false; }
+  function hit(x, y, z, hw) { if (!CN || G.seating) return false; const r = (hw || .3) * .8, x0 = max(0, floor((x - 1) / Q8)), x1 = min(QW - 1, floor((x + 1) / Q8)), z0 = max(0, floor((z - 1) / Q8)), z1 = min(QH - 1, floor((z + 1) / Q8)); for (let b = z0; b <= z1; b++) for (let a = x0; a <= x1; a++) for (let i = head[a + b * QW]; i >= 0; i = CNX[i]) { const dx = CX[i] - x, dz = CZ[i] - z, R = CR[i] + r; if (dx * dx + dz * dz < R * R && y < CY[i] + CH1[i] && y > CY[i] - 1.2) return true; } return false; }
   if (typeof plTrunkHit === 'function') { const was = plTrunkHit; plTrunkHit = function (x, y, z, hw) { return was.apply(this, arguments) || hit(x, y, z, hw); }; } M.hit = hit;
   /* for the lens and the light: every one of them once */
   M.each = fn => { for (let i = 0; i < CN; i++) fn(CX[i], CY[i], CZ[i], CR[i], CH1[i]); };
