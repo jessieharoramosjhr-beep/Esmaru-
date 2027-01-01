@@ -143,6 +143,8 @@ const LEAFMAIN16 = cloud => `void main(){
  float nl=dot(N,L),nc=dot(Nc,L),fr=clamp((nl+.14)/1.14,0.,1.),bk=clamp((.2-nl)/1.2,0.,1.);
  /* the far side of a crown sees the sun through many leaves, even where the cast shadow is too coarse to say so */
  sv*=mix(.38,1.,smoothstep(-.6,.35,nc+(op-.5)*.8));float ao=f.a*mix(.58,1.,op),up=clamp(N.y*.5+.5,0.,1.);
+ /* a thick leaf that lets no light through (uLs.x small: the dragon trees) is dark from beneath: its lit side is the other one. They stood pale against the wood behind them from every path below (1 Jan 2027) */
+ float un16=clamp(-dot(Nc,V)*1.3,0.,1.)*(1.-smoothstep(.24,.40,uLs.x));ao*=1.-.66*un16;fr*=1.-.80*un16;
  vec3 S0=uSkyCol*uSkyLevel*l116x(vMo.y),sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(1.28,1.33,1.40),(.35+.65*up)*(1.-sv)*clamp(SC.r,0.,1.)); /* in shade a leaf gets the open sky's light as the ground beside it does (031): it was given less, and small bushes went black (25 Dec) */
  float tw=on?max(dot(-V,L),0.):0.;vec3 E=S0*(sky*ao+SC*fr*sv*mix(.5,1.,f.a)),TR=S0*SC*bk*sv*f.b*uLs.x*(.55+1.25*tw*tw*tw)*(1.-.75*dk);
  vec3 A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.42,1.,ao),PT=on?l116pts(vL116W,N)*mix(.45,1.,ao):vec3(0.);
