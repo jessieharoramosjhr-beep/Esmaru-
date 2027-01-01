@@ -8,7 +8,7 @@
    village (055zzzzzzzzp). Nothing of a second kind.
    Research and links: docs/research/CAVE-VILLAGES.md. In short: [S] Tufia, on a headland of Gran Canaria's east coast, was caves and houses of stone laid dry, side by side; at Arguineguin four caves that were lived in lay
    beside a village of stone houses. [S] round huts with one opening, alone or together, on ground that looks out over the land. [S] roofs go first, then walls (docs/research/HOUSES-OUTSIDE.md).
-   [G] three to five houses to a place, close together, as near to the mouth as the land lets a house stand: under a cliff on its bench, otherwise on top of it. Mouths near each other share one village.
+   [G] three or four houses to a place, close together, as near to the mouth as the land lets a house stand: under a cliff on its bench, otherwise on top of it. Mouths near each other share one village.
    [G] who lived there: Originals, before the pale sickness. In the game's own words (the record in Lisuna's village, 011): "We marked the sick houses. At dusk, the missing stood outside their own doors." So most stand open to
    the sky, one has half its roof, and in every village of three or more one is still whole. No settlers' house: their ship has not come.
 
@@ -19,7 +19,7 @@
 HH.hamlet16 = (() => {
   const M = { on: !/[?&]hamlets=off\b/.test(location.search), houses: [], groups: [], err: null, looks: 0, ms: 0 }, K = HH.fourDoors16 && HH.fourDoors16.kit; if (!M.on || !K) { M.on = false; return M; }
   const hyp = Math.hypot, { floor, round, abs, max, min } = Math, C = MID81 + .5, FROM = 12, TO = 44, APART = 15.4, CLOSE = 23, VILLAGE = 32, SHARE = 46;
-  const NAME = { 0: 'The Kept House', 1: 'The Shuttered Cave House', 2: 'The Fallen Cave House' }, KIND = { 1: [2], 2: [2, 1], 3: [2, 0, 1], 4: [2, 1, 0, 2], 5: [2, 1, 0, 2, 2] };   /* how far gone each is, the nearest to the mouth first */
+  const NAME = { 0: 'The Kept House', 1: 'The Shuttered Cave House', 2: 'The Fallen Cave House' }, KIND = { 1: [2], 2: [2, 1], 3: [2, 0, 1], 4: [2, 1, 0, 2] };   /* how far gone each is, the nearest to the mouth first */
 
   /* ---------- 1. the mouths, and which of them share a village ---------- */
   function mouths() {
@@ -39,9 +39,9 @@ HH.hamlet16 = (() => {
       for (const p of props) if (abs(p.cx - x) < 9 && abs(p.cz - z) < 9 && hyp(p.cx - x, p.cz - z) < 9) { no = true; break; } if (no) continue; L.push({ c: c * .16 + d * .9 + loose * 9, x, z, y, d }); }
     return L.sort((a, b) => a.c - b.c);
   }
-  /* houses that stand together: from each of the best places the rest is filled in, the next one a house's breadth away from one that is there; the cheapest village of the most houses is taken */
+  /* houses that stand together: from each of the best places the rest is filled in, the next one a house's breadth away from one that is there; what strings them out costs; the cheapest village of the most houses is taken */
   function village(L, want) {
-    let best = null; for (let s = 0; s < L.length && s < 160; s += 8) { const V = [L[s]]; let cost = L[s].c; for (const q of L) { if (V.length >= want) break; let near = 1e9; for (const v of V) near = min(near, hyp(v.x - q.x, v.z - q.z)); if (near < APART || near > CLOSE) continue; V.push(q); cost += q.c; }
+    let best = null; for (let s = 0; s < L.length && s < 160; s += 8) { const V = [L[s]]; let cost = L[s].c; while (V.length < want) { let q = null, qc = 1e9; for (const o of L) { if (o.c >= qc) break; let near = 1e9, far = 0; for (const v of V) { const d = hyp(v.x - o.x, v.z - o.z); near = min(near, d); far = max(far, d); } if (near < APART || near > CLOSE) continue; const c = o.c + (near - APART) * .8 + max(0, far - 20) * 1.5; if (c < qc) { qc = c; q = o; } } if (!q) break; V.push(q); cost += qc; }
       const k = cost + (want - V.length) * 60; if (!best || k < best.k) best = { V, k }; } return best && best.V;
   }
   /* ---------- 3. one house ---------- */
@@ -51,7 +51,7 @@ HH.hamlet16 = (() => {
   }
   function raise() {
     M.houses = []; M.groups = []; if (!M.on || !VALE63.made) return; const t0 = performance.now(); let id = 3;
-    for (const g of mouths()) { const want = g.m.length > 1 ? 5 : 3; let V = village(spots(g, 0), want); if (!V || V.length < want) { const W = village(spots(g, 1), want); if (W && (!V || W.length > V.length)) V = W; } if (!V) { M.groups.push({ id: g.id, n: 0 }); continue; }
+    for (const g of mouths()) { const want = g.m.length > 1 ? 4 : 3; let V = village(spots(g, 0), want); if (!V || V.length < want) { const W = village(spots(g, 1), want); if (W && (!V || W.length > V.length)) V = W; } if (!V) { M.groups.push({ id: g.id, n: 0 }); continue; }
       V.sort((a, b) => a.d - b.d); const N = V.map((q, i) => house(q.x, q.z, q.y, KIND[V.length][i], g.id, id++)); for (const h of N) K.build(h); M.houses = M.houses.concat(N); M.groups.push({ id: g.id, n: N.length, mouths: g.m.map(m => m.id) }); }
     M.ms = round(performance.now() - t0);
   }
