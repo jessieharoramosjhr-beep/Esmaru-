@@ -30,7 +30,7 @@ const PLANT16 = {
   palm: { mv: [.05, 1, .1, .22], ls: [.75, .34, 20, .3], ln: .5, sp: .34, dry: '#C5AB75', bk: { s: [0, .16, .2, .64], a: '#5a5146', b: '#968c7b', r: .02 } },
   islpine: { g: 1.95, mv: [.9, 1.7, 0, .14], ls: [.5, .16, 26, .1], ln: .5, sp: .4, dry: '#B5A078', yg: '#A4B978', bk: { s: [1, 0, 0, 0], a: '#41342d', b: '#b09a89', r: .034, f: 1 } },
   dragon: { eg: 0, mv: [.3, 1.5, 0, .3], ls: [.45, .26, 24, .24], ln: .6, sp: .22, dry: '#B79A62', bk: { s: [0, .3, .7, 0], a: '#57514a', b: '#b0a799', r: .02 } },
-  laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
+  laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .012, m: .9, k: -1 } },
   heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#453a32', b: '#93857a', r: .02, m: .35 } },
   sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#4a423c', b: '#a59c90', r: .025 } },
   cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#6d7a58', b: '#99a37c', r: .003, k: 1 } },
@@ -207,9 +207,16 @@ void main(){
     float w=h+(f3.b-.5)*.30+(f1.g-.5)*.16,ck=1.-smoothstep(.03,.33,w),fl=smoothstep(.36,.64,f3.b*.46+f1.b*.30+f1.g*.24+(h-.5)*.34),ed=smoothstep(.36,.10,f1.r)*(.30+.35*nd)*smoothstep(.30,.60,f2.b+.2*f3.g);
     vec3 buff=mix(vec3(.225,.183,.150),vec3(.405,.352,.302),clamp(f1.g*.45+f2.g*.45*nd+f1.b*.3,0.,1.)),cin=mix(vec3(.190,.108,.068),vec3(.315,.190,.120),clamp(f2.g*.5+f1.b*.5,0.,1.));
     al=mix(cin,buff,fl)*mix(.78,1.16,bz);al=mix(al,cin*.62,ed);al=mix(al,vec3(.060,.039,.029)*(.7+.8*f2.b),ck*.90);cav=.66+.34*smoothstep(0.,.45,w);}
+   /* the laurel (uBr.w -1; 1 Jan 2027, docs/research/SHORE-AND-WOOD-PLANTS.md, "Laurel bark"). Read from photographs of Canary laurels: smooth, thin, ash grey, paler where the sun comes in; faint rings go round it; dark rusty
+      pores the size of a lentil stand all over it, a few centimetres apart; pale lichen in patches, here and there a brown scar; moss at the foot and on what is damp. It was moss from foot to crown, and looked like green plastic */
+   if(uBr.w<-.5){vec4 f1=texture2D(uBark16,vUv.xy*vec2(1.,5.)+.27),f2=texture2D(uBark16,vUv.xy*vec2(5.,6.)+.41),f3=texture2D(uBark16,vUv.xy*vec2(1.,.43)+.63);float rn=f1.b*.55+f3.b*.45;
+    al=mix(vec3(.168,.160,.146),vec3(.368,.352,.322),smoothstep(.22,.80,rn*.6+bz*.4))*(.86+.28*f2.b);al=mix(al,vec3(.265,.190,.128)*(.7+.6*f2.g),smoothstep(.66,.80,f3.g*.6+bl.g*.4)*.6);
+    al=mix(al,vec3(.455,.462,.410)*(.82+.34*f2.b),smoothstep(.53,.66,bl.b*.5+f3.b*.3+f1.g*.2)*.62);cav=.86+.14*smoothstep(0.,.5,h);
+    float ln=smoothstep(7.,2.,D);if(ln>.01){vec2 q=vUv.xy*vec2(8.,13.);q.y+=.3*sin(q.x*.785+sd);vec2 c=floor(q),f=q-c;vec2 k=vec2(mod(c.x,8.)+3.,c.y);float a=wh16(k+floor(sd)),b=wh16(k*1.7+5.3+floor(sd));vec2 e=(f-.28-.44*vec2(b,fract(a*7.3)))*vec2(1.,1.35);float R=.10+.13*fract(b*5.1),l=length(e)/R;
+     float on2=step(.30,a)*ln;al=mix(al,vec3(.078,.050,.036),(1.-smoothstep(.55,1.15,l))*on2*.86);al*=1.+.22*on2*(smoothstep(1.7,1.15,l)-smoothstep(1.15,.9,l));}}
    /* [S] the pine that sprouts again after fire: some stand black at the foot */
    float bn=uBr.z*step(.55,vMo.z)*smoothstep(3.6,.4,hy+2.2*(bz-.5));al=mix(al,vec3(.02,.018,.017)*(.6+h),bn*.86);
-   float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);al=mix(al,mix(vec3(.09,.12,.03),vec3(.26,.3,.13),bz*bz+.3*h),ms);
+   float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);if(uBr.w<-.5)ms=uBr.y*clamp(smoothstep(1.5,.05,hy+1.9*(bz-.5)+.5*(t0.b-.5))+.55*smoothstep(.35,.9,Ng.y+.5*(bz-.5)),0.,1.)*smoothstep(-.9,.3,dot(Ng,vec3(.5,.45,-.5))+.5*(bz-.5));al=mix(al,mix(vec3(.060,.078,.022),vec3(.20,.225,.085),bz*bz+.3*h),ms);
    al=mix(al,mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h)*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }al*=vTi.rgb;}

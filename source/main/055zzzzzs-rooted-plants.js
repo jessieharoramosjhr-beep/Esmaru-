@@ -56,7 +56,7 @@ HH.rooted16 = (() => {
   /* and nothing grows on the floor of a house somebody lives in: people walk there, and it is dark. One byte a cell, filled when a house is built or falls */
   const FLOOR = new Uint8Array(SX * SZ); let floorSig = '';
   function floors() {
-    const L = typeof VALE63 !== 'undefined' && VALE63.structures || []; let s = ''; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed && !h.broken81) s += h.x + ',' + h.z + ';'; } if (s === floorSig) return; floorSig = s; FLOOR.fill(0);
+    let L = typeof VALE63 !== 'undefined' && VALE63.structures || []; if (HH.hamlet16 && HH.hamlet16.houses.length) L = L.concat(HH.hamlet16.houses); /* and the kept ones of the villages round the cave mouths (1 Jan 2027): tufts stood round their hearths */ let s = ''; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed && !h.broken81) s += h.x + ',' + h.z + ';'; } if (s === floorSig) return; floorSig = s; FLOOR.fill(0);
     for (const h of L) if (h && h.style82 && !h.removed && !h.broken81) { const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; for (let z = Math.max(0, Math.floor(cz - 5)); z <= Math.min(SZ - 1, cz + 5); z++) for (let x = Math.max(0, Math.floor(cx - 5)); x <= Math.min(SX - 1, cx + 5); x++) if (Math.hypot(x + .5 - cx, z + .5 - cz) < 4.4) FLOOR[x + z * SX] = 1; }
   }
   let floorT = 0;
