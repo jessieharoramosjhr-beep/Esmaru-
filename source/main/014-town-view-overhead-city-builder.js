@@ -564,7 +564,10 @@ float fa=0.;vec3 fg=vec3(0.);if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.)
     it thins into the lowest sky, so the two meet softly (claudeA, 24 Dec 2026). */
  if(uCam.y>uSea+.05&&p.y<uSea){p=mix(uCam,p,(uCam.y-uSea)/(uCam.y-p.y));isk=0.;}
  float dist=length(p-uCam);if(isk>.5){el=exp(-max(0.,(p.y-uCam.y)/dist)*16.);p.y=min(p.y,uSea);isk=0.;}
- float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);float dn=max(h,hc*.6);
+ float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);
+ /* it lies in the hollow it is measured in (the village, 13 m over the sea). Lower down, where the slope is open to the sea, the breeze thins it: every evening the whole shore was drowned in it (1 Jan 2027) */
+ h*=mix(.16,1.,smoothstep(-9.,-1.,p.y-uFog.y));hc*=mix(.16,1.,smoothstep(-9.,-1.,uCam.y-uFog.y));
+ float dn=max(h,hc*.6);
  dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));
  /* from above you look through the layer and not along it. It was reckoned over the whole way down to the sea: at sundown, from any hill, shore and water lay under an orange soup (1 Jan 2027). pl: how much of the way runs in it */
  float tp=uFog.y+uFog.z,pl=1.;if(uCam.y>tp)pl=mix(1.,clamp(min(tp-p.y,uFog.z*1.2)/max(uCam.y-p.y,.1),0.,1.),smoothstep(0.,7.,uCam.y-tp));

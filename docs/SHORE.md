@@ -55,7 +55,7 @@ And: "if any of this work could apply to any other part of the shores, even if i
 
 ## The old lava and the beach stones (31 Dec 2026)
 
-**The old lava** (malpaís; two flows run down to this shore, `g119Flows`). Before, it was smooth red-brown with black blots.
+**The old lava** (malpaís; two flows run down to this shore, `g119Flows`). Before, it was smooth red-brown with black blots. **Made again on 1 Jan 2027:** from eye height the blocks, cut clean, smooth and red-brown, were read as fallen leaves. Edges are eaten ragged now, the colour is a matt grey brown, the faces are pitted and wear grey lichen (photos 617185364, 469893486, 577299691).
 - **[S]** Basalt flows of the rough kind (aa) wear a cover of loose, spiny, clinkery pieces that hides a dense inside; the ropy kind (pahoehoe) is smooth, billowed or ropy; one flow can go from ropy to rough, never the other way
   ([USGS](https://www.usgs.gov/news/volcano-watch-pahoehoe-and-aa-lava-flows), [National Park Service](https://www.nps.gov/articles/000/lava-flow-forms.htm); read in the search digest).
 - **[S]** On the islands grey lichen comes first. On the flow of Arafo (Tenerife, 1705) *Stereocaulon vesuvianum* is plentiful today, and a "white liquid" seen on it in 1776 was probably this lichen
