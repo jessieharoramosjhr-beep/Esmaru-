@@ -8,14 +8,17 @@
      its flight   worked out from its weight on the air, not played: it leans into a turn and the turn follows from the lean; it sinks slowly while it glides; a few deep beats win the height back; where
                   the wind climbs a slope it hangs and circles without a beat. The hand folds on the way up and bends up on the way down. It keeps its head level whatever the body does;
      where        along the cliffs and the surf, out over the water, seldom far inland. It goes round what stands in its way. By night and in a storm they are not in the air;
+     on foot      it comes down on a curve to bare rock or sand over the tide, never into grass, a trunk or another bird, and only where it can get away again. There it does little: looks, draws its neck in,
+                  sleeps on one leg with its bill in its back, preens, takes a few steps (a planted foot stays where it is), cries. When she comes it stretches, looks at her with one eye, walks off and flies, and
+                  its neighbours after it; creeping gets her nearer. People, animals, the tide, night and storm send it up too;
      voice        the island's own gull, from the bird that opens its bill.
    One system: wind (WEB16.W), storm and rain (WX), the shore (HH.shore16), the ground (terrainHeights), the clock (gameHour), the one soundscape. The feathers' light is the turnstone's (HH.turnstone16.glsl).
    Research, sources, what is guessed: docs/research/GULLS.md. The model: tools/animals/gull.
-   Cost: nothing is made in play. Twelve birds; each thinks five times a second, in turn. At most six draws. ?gulls=off turns it off. */
+   Cost: nothing is made in play. Twelve birds; each thinks five times a second, in turn. At most six draws, and one for the shadows of those near the ground. ?gulls=off turns it off. */
 HH.gull16 = (() => {
   const Q = typeof location !== 'undefined' ? location.search : '', M = { on: !/[?&]gulls=off/.test(Q), ready: false, err: null, draws: 0, tris: 0, ms: 0, stepMs: 0, calls: 0, beats: 0, hold: false, want: null }, TS = HH.turnstone16;
   if (!M.on || typeof LEADSKIN16 === 'undefined' || !IB.ext || !TS || !TS.glsl) return M;
-  const LS = LEADSKIN16, CAP = 12, IW = 36, { min, max, abs, sin, cos, floor, hypot, atan2, exp, tan, PI } = Math, TW = PI * 2, cl = (v, a, b) => v < a ? a : v > b ? b : v, sm = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, f32 = n => new Float32Array(n), wrap = a => a - TW * Math.round(a / TW);
+  const LS = LEADSKIN16, CAP = 12, ALL = CAP + 9 /* and room for the gulls of the stories */, IW = 36, { min, max, abs, sin, cos, floor, hypot, atan2, exp, tan, PI } = Math, TW = PI * 2, cl = (v, a, b) => v < a ? a : v > b ? b : v, sm = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, f32 = n => new Float32Array(n), wrap = a => a - TW * Math.round(a / TW);
   const bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 400); console.warn('gulls', w, e); } };
   let rs = 20270101; const rnd = () => { rs = Math.imul(rs ^ rs >>> 15, 2246822519) + 1831565813 | 0; return ((rs ^ rs >>> 13) >>> 0) / 4294967296; };
   const low = () => S.quality === 0 || !!S.phone1202;
@@ -23,9 +26,9 @@ HH.gull16 = (() => {
   const top = (x, z) => { const i = x | 0, k = z | 0; return i < 0 || k < 0 || i >= SX || k >= SZ ? SEA : max(SEA, terrainHeights[i + k * SX] + 1); };
 
   /* ---------- the birds ---------- */
-  const X = f32(CAP), Y = f32(CAP), Z = f32(CAP), A = f32(CAP), V = f32(CAP), B = f32(CAP), VY = f32(CAP), PI_ = f32(CAP), GX = f32(CAP), GZ = f32(CAP), HB = f32(CAP), YD = f32(CAP), LF = f32(CAP), TM = f32(CAP), PH = f32(CAP), AM = f32(CAP), GLD = f32(CAP), SD = f32(CAP), DR = f32(CAP), FAN = f32(CAP), SPR = f32(CAP), CA = f32(CAP), HY = f32(CAP), HT = f32(CAP), LK = f32(CAP), TH = f32(CAP), DIST = f32(CAP), LAG = f32(CAP), AT = f32(CAP), AV = new Int8Array(CAP), MD = new Uint8Array(CAP), NB = new Int8Array(CAP), CD = new Int8Array(CAP), OUT = new Uint8Array(CAP);
+  const X = f32(ALL), Y = f32(ALL), Z = f32(ALL), A = f32(ALL), V = f32(ALL), B = f32(ALL), VY = f32(ALL), PI_ = f32(ALL), GX = f32(ALL), GZ = f32(ALL), HB = f32(ALL), YD = f32(ALL), LF = f32(ALL), TM = f32(ALL), PH = f32(ALL), AM = f32(ALL), GLD = f32(ALL), SD = f32(ALL), DR = f32(ALL), FAN = f32(ALL), SPR = f32(ALL), CA = f32(ALL), HY = f32(ALL), HT = f32(ALL), LK = f32(ALL), TH = f32(ALL), DIST = f32(ALL), LAG = f32(ALL), AT = f32(ALL), AV = new Int8Array(ALL), MD = new Uint8Array(ALL), NB = new Int8Array(ALL), CD = new Int8Array(ALL), OUT = new Uint8Array(ALL);
   /* on the ground: AIR, coming DOWN on a curve, STANDing, about to go UP. HC the curve (from, its speed, to, its speed), FT the feet (12 a foot: where it is, where from, where to, how far), PO the pose it is in */
-  const AIR = 0, DOWN = 1, STAND = 2, UP = 3, SS = new Uint8Array(CAP), HC = f32(CAP * 12), HD = f32(CAP), HU_ = f32(CAP), PX = f32(CAP), PY = f32(CAP), PZ = f32(CAP), PA = f32(CAP), SIT = f32(CAP), WN = new Uint8Array(CAP), TRY = new Uint8Array(CAP), GW = f32(CAP), LD = f32(CAP), TO = f32(CAP), DN = f32(CAP), WV = f32(CAP), WG = f32(CAP), BT = f32(CAP), BU = f32(CAP), BH = new Uint8Array(CAP), SH = f32(CAP), FT = f32(CAP * 24), PO = f32(CAP * 12), SLX = f32(CAP), SLZ = f32(CAP), NV = f32(CAP), OP = f32(CAP).fill(1), LI = f32(CAP).fill(255);
+  const AIR = 0, DOWN = 1, STAND = 2, UP = 3, SS = new Uint8Array(ALL), HC = f32(ALL * 12), HD = f32(ALL), HU_ = f32(ALL), PX = f32(ALL), PY = f32(ALL), PZ = f32(ALL), PA = f32(ALL), SIT = f32(ALL), WN = new Uint8Array(ALL), TRY = new Uint8Array(ALL), GW = f32(ALL), LD = f32(ALL), TO = f32(ALL), DN = f32(ALL), WV = f32(ALL), WG = f32(ALL), BT = f32(ALL), BU = f32(ALL), BH = new Uint8Array(ALL), SH = f32(ALL), FT = f32(ALL * 24), PO = f32(ALL * 12), SLX = f32(ALL), SLZ = f32(ALL), NV = f32(ALL), OP = f32(ALL).fill(1), LI = f32(ALL).fill(255);
   const LOOK = 0, HUNCH = 1, PREEN = 2, STEP = 3, TUCK = 4, CRY = 5, PICK = 6, NAMES = ['look', 'hunch', 'preen', 'step', 'tuck', 'cry', 'pick'], NP = 12;
   const gnd = (x, z) => { const y = terrainPoint111(x, z); return y == null || !isFinite(y) ? -9 : y; }, siz = i => (J ? J.size : 2.8) * (.965 + .07 * (SD[i] * 7.3 % 1));
   /* a trunk, a palm, a cardón in the way: the same question as for everybody who walks (054, 055zzzzzzzzc2) */
@@ -157,6 +160,24 @@ HH.gull16 = (() => {
   }
   function call(one) { let b = one ?? -1, bd = b < 0 ? 75 : DIST[b]; if (b < 0) for (let i = 0; i < CAP; i++) if (!OUT[i] && DIST[i] < bd && rnd() < .7) { bd = DIST[i]; b = i; } if (b < 0) return; CA[b] = .62; M.calls++; try { const e = window.HearthSoundtrack?.engines?.island, dx = X[b] - camEx, dz = Z[b] - camEz, l = hypot(dx, dz) || 1; if (e && HU.pose !== 'studio') e.play('gull', { pan: cl((dx * cos(P.yaw) - dz * sin(P.yaw)) / l, -1, 1) * .8, distance: bd, gain: .7 }, { key: 'gull16-' + (b & 1), cooldown: 2500 }); } catch (_) {} }
   const act = (i, dt) => { const s = SS[i]; if (s === AIR) fly(i, dt); else if (s === DOWN) down(i, dt); else { if (s === STAND) { OP[i] = 1 - sm(.14, .62, LD[i]); AM[i] = max(0, AM[i] - dt * 7); stand(i, dt); } else { OP[i] = sm(.05, .19, HU_[i]); upGo(i, dt); } } };
+  /* ---------- the gulls of the stories: those at the dead on the ledge (055zzzzt) and over the place where Aulinai is (055zzzzzzz2). They say where a bird is and whether it flies or stands; this gives it a body. One in the
+     air turns and leans by the way it moves; one on the ground stands on its feet there, steps when it turns, and bends down to feed ---------- */
+  const GT = new Int32Array(ALL).fill(-9); let FR = 0, gk = 0, gt = 0, gdt = .016;
+  function guest(flies, m) {
+    if (!M.on || M.err || !M.ready || !born || IN.on || bmOn) return false; if (L116.refl) return true; const i = CAP + gk; if (i >= ALL) return false; gk++; const fresh = FR - GT[i] > 3, s = hypot(m[8], m[9], m[10]) || 1, dt = gdt, x = m[12], z = m[14]; GT[i] = FR;
+    let y = m[13]; if (!flies) { const h = gnd(x, z); y = abs(h - (y - .17 * s)) < .3 ? h : y - .17 * s; }
+    if (fresh) { SD[i] = (i * .618 + .13) % 1; DR[i] = i % 5 === 2 ? 1 : 0; X[i] = x; Y[i] = y; Z[i] = z; A[i] = atan2(m[8], m[10]); V[i] = 8; VY[i] = B[i] = AM[i] = HT[i] = HY[i] = CA[i] = WV[i] = NV[i] = 0; PH[i] = SD[i] * TW; GLD[i] = 2 * SD[i]; NB[i] = 3; SPR[i] = .95; FAN[i] = .3; OP[i] = flies ? 1 : 0; GW[i] = flies ? 0 : 1; LD[i] = 9; DN[i] = 0; SS[i] = flies ? AIR : STAND; BU[i] = 0; BT[i] = 9; if (!flies) { plant(i); lit(i); } }
+    const dx = (x - X[i]) / dt, dy = (y - Y[i]) / dt, dz = (z - Z[i]) / dt, v = hypot(dx, dz); X[i] = x; Y[i] = y; Z[i] = z;
+    if (flies) {
+      if (SS[i] !== AIR) { SS[i] = AIR; AM[i] = .9; PH[i] = PI * .6; NB[i] = 6; DN[i] = 1; } const a = v > .6 ? atan2(-dx, -dz) : A[i], t = cl(wrap(a - A[i]), -3 * dt, 3 * dt); A[i] = wrap(A[i] + t); V[i] += (v - V[i]) * min(1, dt * 3); VY[i] += (dy - VY[i]) * min(1, dt * 4); B[i] += (cl(atan2(V[i] * t / dt, 9.81), -.7, .7) - B[i]) * min(1, dt * 3);
+      if (NB[i] > 0) { PH[i] += TW * 2.7 * dt; if (PH[i] > TW) { PH[i] -= TW; if (--NB[i] <= 0) { if (VY[i] > .8 || V[i] < 6) NB[i] = 2; else GLD[i] = 1.2 + 3 * rnd(); } } } else if ((GLD[i] -= dt) < 0 || VY[i] > 1) { PH[i] = 0; NB[i] = 3 + floor(4 * rnd()); } AM[i] += ((NB[i] > 0 ? .8 : 0) - AM[i]) * min(1, dt * 6);
+      OP[i] = min(1, OP[i] + dt * 6); GW[i] = max(0, GW[i] - dt * 4); DN[i] = max(0, DN[i] - dt * 1.7); PI_[i] += (cl(atan2(VY[i], max(V[i], 4)) * .55, -.4, .5) + .06 - PI_[i]) * min(1, dt * 3); FAN[i] += (.35 + abs(B[i]) * .4 - FAN[i]) * min(1, dt * 2); LI[i] = 255; HT[i] *= 1 - min(1, dt * 3); return true;
+    }
+    if (SS[i] !== STAND) { SS[i] = STAND; LD[i] = 0; plant(i); lit(i); } LD[i] += dt; OP[i] = min(OP[i], 1 - sm(.14, .62, LD[i])); AM[i] = max(0, AM[i] - dt * 7); GW[i] = min(1, GW[i] + dt * 3); DN[i] = 1; B[i] = VY[i] = V[i] = 0; A[i] = wrap(A[i] + cl(wrap(atan2(m[8], m[10]) - A[i]), -1.6 * dt, 1.6 * dt));
+    /* bent down to it, and up again to look who comes */
+    const eats = m[9] / s > .2 || m[9] / s < -.2; BU[i] += dt; if (BH[i] === PICK ? BU[i] > 1.25 : eats) { BH[i] = eats ? PICK : LOOK; BU[i] = 0; } if ((LK[i] -= dt) < 0) { LK[i] = .5 + 1.6 * rnd(); HY[i] = (rnd() - .5) * 2.2; } HT[i] += cl(HY[i] - HT[i], -11 * dt, 11 * dt) * min(1, 30 * dt + .3); feet(i, dt); pose(i, dt); return true;
+  }
+  if (typeof c117Put === 'function') { const was = c117Put; c117Put = function (name, m) { if ((name === 'gull16' || name === 'gullSit16') && m && guest(name === 'gull16', m)) return; return was.apply(this, arguments); }; }
   let turn = 0; function tick(dt) {
     const t0 = performance.now(); if (!M.ready || IN.on || !running) return; if (born !== SEED + ':' + SX) birth(); if (M.still) return; dt = min(dt, .1); if (dt <= 0) return; M.t = ((M.t || 0) + dt) % 1000;
     const W = WEB16.W, g = typeof windNow === 'function' ? windNow() : .4; wind = 7.5 * g; const d = W.dirFrom || 0; wx = -sin(d) * wind * .55; wz = cos(d) * wind * .55; wind = hypot(wx, wz);
@@ -166,7 +187,7 @@ HH.gull16 = (() => {
   HH.on('tick:filter', (r, dt) => { try { tick(typeof dt === 'number' && dt < 1 ? dt : .016); } catch (e) { bad('tick', e); } return r; }, { id: 'tick@gull16', owner: 'claude1', order: 15471, stage: 'tick#25', direct: null });
 
   /* ---------- the model and its light: the turnstone's shader, with what is a gull's put in ---------- */
-  let J = null, vb = null, ibuf = null, inst = null, tx = [null, null, null], prog = null, hprog = null, qb = null, asked = false; const D = f32(CAP * IW), GRP = new Int16Array(6), OFF = new Int16Array(6), ORD = new Int16Array(CAP), GOF = new Int8Array(CAP), ext = IB.ext;
+  let J = null, vb = null, ibuf = null, inst = null, tx = [null, null, null], prog = null, hprog = null, qb = null, asked = false; const D = f32(ALL * IW), GRP = new Int16Array(6), OFF = new Int16Array(6), ORD = new Int16Array(ALL), GOF = new Int8Array(ALL), ext = IB.ext;
   const swap = (s, L) => { for (const [a, b] of L) { if (s.split(a).length !== 2) throw Error('the turnstone\'s shader has changed: ' + a.slice(0, 60)); s = s.replace(a, () => b); } return s; };
   const VS = () => swap(TS.glsl.VS(J), [['p*=k>9.5?1.:.965+.07*fract(i7.y*7.3);', `p*=${J.size.toFixed(3)}*(.965+.07*fract(i7.y*7.3));`],
     /* standing, the trunk slopes; in the air it lies level, and the wings with the wind, not with the trunk */ ['nx*sl+n.z*cl,nz);p=tr(p);n=td(n);', 'nx*sl+n.z*cl,nz);p=rx(p-SHO,.24*i6.x)+SHO;n=rx(n,.24*i6.x);p=tr(p);n=td(n);'],
@@ -196,7 +217,7 @@ HH.gull16 = (() => {
   }
   let SHN = 0;
   function fill(all) {
-    const lw = low(), n0 = lw ? 5 : 10, n1 = lw ? 18 : 36, far = lw ? 190 : 330; let n = 0; SHN = 0; GRP.fill(0); for (let i = 0; i < CAP; i++) { if (M.only != null && i !== M.only) continue; const d = DIST[i] = hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz); if (d > far || !all && !frusSphere(X[i], Y[i], Z[i], .8)) continue; const g = (d < n0 ? 0 : d < n1 ? 1 : 2) + (OP[i] > .02 ? 3 : 0); ORD[n] = i; GOF[n] = g; GRP[g]++; n++; }
+    const lw = low(), n0 = lw ? 5 : 10, n1 = lw ? 18 : 36, far = lw ? 190 : 330; let n = 0; SHN = 0; GRP.fill(0); for (let i = 0; i < ALL; i++) { if (i >= CAP && (GT[i] < 0 || FR - GT[i] > 1 && !M.still) || M.only != null && i !== M.only) continue; const d = DIST[i] = hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz); if (d > far || !all && !frusSphere(X[i], Y[i], Z[i], .8)) continue; const g = (d < n0 ? 0 : d < n1 ? 1 : 2) + (OP[i] > .02 ? 3 : 0); ORD[n] = i; GOF[n] = g; GRP[g]++; n++; }
     let o = 0; for (let g = 0; g < 6; g++) { OFF[g] = o; o += GRP[g]; GRP[g] = 0; } for (let j = 0; j < n; j++) { const g = GOF[j]; put((OFF[g] + GRP[g]++) * IW, ORD[j]); } if (n) { gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, n * IW)); } return n;
   }
   const PRO = ['i0', 'i1', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7'], KEEP = [null, null, null], L = { sc: null, lvl: 1, amb: .4, sunF: 1, bl: 0, fogNear: 0, fogFar: 0, fogCol: null, lab: null }, div = (a, v) => { for (let k = 0; k < 8; k++) { const l = a[PRO[k]]; if (l >= 0) ext.vertexAttribDivisorANGLE(l, v); } };
@@ -217,7 +238,7 @@ HH.gull16 = (() => {
     div(a, 0); for (let i = 2; i >= 0; i--) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, KEEP[i]); KEEP[i] = null; } gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE); if (bl) gl.enable(gl.BLEND); M.ms += (performance.now() - t0 - M.ms) * .05;
   }
   HH.on('drawAmbient:after', () => { try { draw(); } catch (e) { bad('draw', e); } finally { try { restoreProgE(); } catch (_) {} } }, { id: 'claude1/gull16', owner: 'claude1', order: 37 });
-  HH.on('render:before', () => { if (L116.refl) return; M.lastDraws = M.draws; M.lastTris = M.tris; M.draws = M.tris = 0; if (SKY.birds && SKY.birds.length) SKY.birds = []; if (!asked && running && !IN.on && TS) M.load(); }, { id: 'render@gull16', owner: 'claude1', order: 15 });
+  HH.on('render:before', () => { if (L116.refl) return; { const t = performance.now() * .001; M.frame(cl(t - gt, .004, .1)); gt = t; } M.lastDraws = M.draws; M.lastTris = M.tris; M.draws = M.tris = 0; if (SKY.birds && SKY.birds.length) SKY.birds = []; if (!asked && running && !IN.on && TS) M.load(); }, { id: 'render@gull16', owner: 'claude1', order: 15 });
 
   /* ---------- for tests and the makers' photo mode ---------- */
   M.list = () => { const r = []; for (let i = 0; i < CAP; i++) r.push({ i, x: +X[i].toFixed(2), y: +Y[i].toFixed(2), z: +Z[i].toFixed(2), yaw: +A[i].toFixed(3), v: +V[i].toFixed(2), vy: +VY[i].toFixed(2), bank: +B[i].toFixed(3), beat: +AM[i].toFixed(2), lift: +LF[i].toFixed(2), over: +(Y[i] - top(X[i], Z[i])).toFixed(2), d: +DIST[i].toFixed(1), mode: MD[i], s: ['air', 'down', 'stand', 'up'][SS[i]], does: SS[i] === STAND ? NAMES[BH[i]] : '', near: +NV[i].toFixed(2), sit: +SIT[i].toFixed(1), want: WN[i], away: OUT[i], young: +DR[i].toFixed(2), out: HH.shore16 && HH.shore16.full ? +HH.shore16.out(X[i], Z[i]).toFixed(1) : null }); return r; };
@@ -227,7 +248,7 @@ HH.gull16 = (() => {
     if (o.stand) { SS[i] = STAND; Y[i] = o.y ?? gnd(o.x, o.z); AM[i] = 0; LD[i] = o.since ?? 9; OP[i] = 1 - sm(.14, .62, LD[i]); GW[i] = 1; WV[i] = 0; BH[i] = max(0, NAMES.indexOf(o.stand)); BU[i] = o.at ?? 2; BT[i] = 9; NV[i] = o.near || 0; SIT[i] = 99; plant(i); lit(i); for (let k = 0; k < 20; k++) pose(i, .3); } return Y[i]; };
   /* a bird that is about to come down at a place, and one that leaves it */
   M.land = (i, x, z, from, yaw) => { if (!born) birth(); PX[i] = x; PZ[i] = z; PY[i] = gnd(x, z); const a = yaw || 0, d = from || 15; X[i] = x + sin(a) * d; Z[i] = z + cos(a) * d; Y[i] = PY[i] + 3; A[i] = a; V[i] = 8.5; VY[i] = -.4; B[i] = 0; OUT[i] = 0; SS[i] = AIR; GW[i] = DN[i] = TO[i] = 0; OP[i] = 1; WN[i] = 1; return comeDown(i); }; M.leave = leave; M.perchNear = perch; M.P = [PX, PY, PZ]; M.FT = FT; M.S = SS;
-  M.again = () => { asked = false; M.fresh = '.' + (performance.now() | 0); return M.load(); }; M.step = tick; M.birth = () => { born = ''; M.still = false; M.only = null; }; M.X = X; M.Y = Y; M.Z = Z;
+  M.frame = dt => { gdt = dt; FR++; M.guests = gk; gk = 0; }; M.again = () => { asked = false; M.fresh = '.' + (performance.now() | 0); return M.load(); }; M.step = tick; M.birth = () => { born = ''; M.still = false; M.only = null; }; M.X = X; M.Y = Y; M.Z = Z;
   return M;
 })();
 /* ===================== [GULLS 16] END ===================== */

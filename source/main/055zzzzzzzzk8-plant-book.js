@@ -43,7 +43,7 @@ HH.plantBook16 = (() => {
   for (const t of TREES) if (TSP[t[0]] && !EU3_BOOK[0][1].some(r => r[0] === t[0])) EU3_BOOK[0][1].push(t);
   const keyOf = it => { const m = /^low16:(\w+)$/.exec(typeof it === 'string' ? it : it && it.key || ''); return m && LOW[m[1]] ? m[1] : null; };
   B.low = LOW; B.shelves = SHELF;
-  { const was = bbSections113; bbSections113 = function (tab) { const r = was.apply(this, arguments); if (tab !== 'trees') return r; const own = SHELF.map(([title, L]) => ({ title, items: L.filter(k => F.sp.some(p => p.k === k)).map(k => ({ key: 'low16:' + k, low: k })) })); return r.slice(0, 1).concat(own, r.slice(1)); }; }
+  { const was = bbSections113; bbSections113 = function (tab) { const r = was.apply(this, arguments); if (tab !== 'trees') return r; const own = SHELF.map(([title, L]) => ({ title, items: L.filter(k => F.sp.some(p => p.k === k)).map(k => ({ key: 'low16:' + k, low: k })) })).filter(q => q.items.length); return r.slice(0, 1).concat(own, r.slice(1)); }; }
   { const was = bbName113; bbName113 = function (it) { const k = keyOf(it); return k ? LOW[k][0] : was.apply(this, arguments); }; }
   const fee = (k, n) => isCreative() ? 0 : LOW[k][3] * n, coins = n => n ? n + (n > 1 ? ' coins' : ' coin') : 'free';
   { const was = bbEntry113; bbEntry113 = function (it) { const k = keyOf(it); if (!k) return was.apply(this, arguments); return '<button class="bbE' + (BB113.sel === it.key ? ' on' : '') + '" data-bbsel="' + bbH113(it.key) + '"><img alt="" src="' + bbSketch113(it.key, 104, 74) + '"><span><b>' + bbH113(LOW[k][0]) + '</b><small>' + coins(fee(k, 1)) + ' each</small></span></button>'; }; }

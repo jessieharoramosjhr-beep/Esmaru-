@@ -1,0 +1,17 @@
+{
+ "label": "E S M A R U   /   1 JANUARY 2027   •   THE GULLS COME DOWN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Gulls stand on the rocks", "sections": [
+   ["How one stands", "Breast a little up, yellow legs under the middle of the body, grey wings folded over the back with a white crescent at their end, black wing ends crossed over the tail and reaching past it."],
+   ["What it does", "Mostly nothing. Neck drawn in, or bill tucked into the back on one leg. Now and then it looks about, puts its feathers in order, takes a few steps, or throws its head up and cries."],
+   ["Coming down", "One curve against the wind, slower and slower, body up, tail spread, feet forward, quick beats at the end."],
+   ["When she comes", "It stretches its neck and looks at her with one eye, walks a few steps away, then jumps up and goes, and those beside it after it. Creeping gets her nearer, running does not."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Gulls land, stand and take off", "sections": [
+   ["What is new", "HH.gull16 has four states: in the air, coming down, standing, going up. They choose bare rock or sand over the tide with an open way up, never grass, a trunk or another bird. At most six or seven stand at once."],
+   ["The world reaches them", "Tide, night, storm, people, animals and Lisuna each send them up."],
+   ["What it costs", "No new model and nothing made in play; up to three more draws for folded wings and one for the shadows. A real phone has not been measured."],
+   ["Still open", "Sitting on the water. The gulls of the missions are still the old simple shapes. Research: docs/research/GULLS.md."]]}
+ }
+}

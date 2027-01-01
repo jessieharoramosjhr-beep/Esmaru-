@@ -1,18 +1,14 @@
 {
- "label": "E S M A R U   /   1 JANUARY 2027   •   THE DRY EAST, THE CAVE MOUTHS AND THEIR VILLAGES",
+ "label": "E S M A R U   /   1 JANUARY 2027   •   THE CAVE MOUTHS AND THEIR VILLAGES",
  "footer": "Current direction   /   Earlier editions follow for reference",
  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
  "briefs": {
   "Esmaru-v1.10-Reference-Art-Brief.docx": {
-   "title": "The dry east, and what stands at the cave mouths",
+   "title": "What stands at the cave mouths",
    "sections": [
     [
      "The coast",
      "Young lava, black sand and cinders. Cinders (picón) are loose, angular and full of holes, black and rust red, and come to rest at about 34 degrees: they lie on ledges and never on a standing face. A few can be picked up, more of them along the edges of the painted ones. No golden sand."
-    ],
-    [
-     "Its plants",
-     "Sweet tabaiba, a knee-high to man-high dome of grey limbs with small leaves at the tips, bare in August. Verode, a candelabra of thick stems. White broom, white with flowers in winter. They stand apart from one another with bare ground between."
     ],
     [
      "The mouths",
@@ -59,31 +55,6 @@
     [
      "From the Build Book",
      "Fifteen things of the islanders can be set down one by one: the spring, ten work places, a stone seat and the leader's seat, a goat pen, the heap by a door. Seats turn to a fire close by and one sits on them. The quern grinds barley to gofio. A goat inside the pen stays inside. An islander without a work place of their own comes to a free one."
-    ],
-    [
-     "Plants of the dry coast",
-     "Sweet gum is tapped and dried, verode makes a poultice, broom and driftwood give sticks. A bush does not go bald, and driftwood that was used is gone."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Plant-Brief.pdf": {
-   "title": "Sweet tabaiba, verode, white broom",
-   "sections": [
-    [
-     "Where",
-     "On the dry coast of the east and south, on lava, cinders and stony ground, and not up in the damp wood. No bracken and no mocán by the sea."
-    ],
-    [
-     "Year",
-     "They follow the same weather as every other plant: tabaiba sheds in the dry months and is in leaf after the rain, the broom flowers in winter, wind moves the tips and not the limbs."
-    ],
-    [
-     "Use",
-     "Dried, sweet tabaiba's milk was chewed to strengthen the gums: tapped while the bush is in leaf it gives a lump to chew. Verode is poisonous to eat; its juice and bark were put on wounds, swellings and warts, and with plant fibre it makes a poultice. White broom was prized as firewood. Sources: docs/research/DRY-COAST.md."
-    ],
-    [
-     "A mistake worth knowing",
-     "A bush that stops a body must not count itself when it looks for its own footing: half of them had never been drawn."
     ]
    ]
   },
@@ -92,7 +63,7 @@
    "sections": [
     [
      "Modules",
-     "055zzzzzzzzk7 (the dry coast), 055zzzzzzzzk8-pale-mouths (the Pale at the mouths and their dead), 055zzzzzzze (Pale Ones made by the character customization), 055zzzzzzzzk9-hamlets (the villages), 055zzzzzzzzx2 (the skeletons of the southern tubes), 055zzzzzzzzt3 (the yard things in the Build Book), 055zzzzzzzzv2 (the bats of the tubes)."
+     "055zzzzzzzzk8-pale-mouths (the Pale at the mouths and their dead), 055zzzzzzze (Pale Ones made by the character customization), 055zzzzzzzzk9-hamlets (the villages), 055zzzzzzzzx2 (the skeletons of the southern tubes), 055zzzzzzzzt3 (the yard things in the Build Book), 055zzzzzzzzv2 (the bats of the tubes)."
     ],
     [
      "For every cave",
@@ -104,7 +75,11 @@
     ],
     [
      "Tests",
-     "cave-villages, pale-mouths, dry-coast, yard-book, bats."
+     "cave-villages, pale-mouths, yard-book, bats."
+    ],
+    [
+     "Not in the game yet",
+     "In source/unfinished: the plants of the dry coast (055zzzzzzzzk7), the fern of the cave mouths (055zzzzzzzzk7b) and the mend for the swell in the sea caves (055zg)."
     ]
    ]
   }

@@ -1,0 +1,46 @@
+{
+ "label": "E S M A R U   /   2027   •   THE PLANTS OF THE DRY COAST (apply when they go into the game)",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "Sweet tabaiba, verode, white broom",
+   "sections": [
+    [
+     "Where",
+     "On the dry coast of the east and south, on lava, cinders and stony ground, and not up in the damp wood. No bracken and no mocán by the sea."
+    ],
+    [
+     "Year",
+     "They follow the same weather as every other plant: tabaiba sheds in the dry months and is in leaf after the rain, the broom flowers in winter, wind moves the tips and not the limbs."
+    ],
+    [
+     "Use",
+     "Dried, sweet tabaiba's milk was chewed to strengthen the gums: tapped while the bush is in leaf it gives a lump to chew. Verode is poisonous to eat; its juice and bark were put on wounds, swellings and warts, and with plant fibre it makes a poultice. White broom was prized as firewood. Sources: docs/research/DRY-COAST.md."
+    ],
+    [
+     "A mistake worth knowing",
+     "A bush that stops a body must not count itself when it looks for its own footing: half of them had never been drawn."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The plants of the dry coast",
+   "sections": [
+    [
+     "Its plants",
+     "Sweet tabaiba, a knee-high to man-high dome of grey limbs with small leaves at the tips, bare in August. Verode, a candelabra of thick stems. White broom, white with flowers in winter. They stand apart from one another with bare ground between."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Plants of the dry coast",
+   "sections": [
+    [
+     "Plants of the dry coast",
+     "Sweet gum is tapped and dried, verode makes a poultice, broom and driftwood give sticks. A bush does not go bald, and driftwood that was used is gone."
+    ]
+   ]
+  }
+ }
+}
