@@ -21,6 +21,10 @@
     [
      "Little villages",
      "Three round stone houses of the islanders near a mouth, one whole, one with half its roof, one only walls with grass inside. The same hand as Lisuna's village, nothing of a second kind."
+    ],
+    [
+     "Bats in the tubes",
+     "The Canary long-eared bat: seven centimetres, brown-grey fur, paler below, ears nearly as long as the body and folded back under the wings in sleep. One to three together, never a swarm. They shiver awake in the light of a torch and fly slowly and fluttering."
     ]
    ]
   },
@@ -88,7 +92,7 @@
    "sections": [
     [
      "Modules",
-     "055zzzzzzzzk7 (the dry coast), 055zzzzzzzzk8-pale-mouths (the Pale at the mouths and their dead), 055zzzzzzze (Pale Ones made by the character customization), 055zzzzzzzzk9-hamlets (the villages), 055zzzzzzzzx2 (the skeletons of the southern tubes), 055zzzzzzzzt3 (the yard things in the Build Book)."
+     "055zzzzzzzzk7 (the dry coast), 055zzzzzzzzk8-pale-mouths (the Pale at the mouths and their dead), 055zzzzzzze (Pale Ones made by the character customization), 055zzzzzzzzk9-hamlets (the villages), 055zzzzzzzzx2 (the skeletons of the southern tubes), 055zzzzzzzzt3 (the yard things in the Build Book), 055zzzzzzzzv2 (the bats of the tubes)."
     ],
     [
      "For every cave",
@@ -100,7 +104,7 @@
     ],
     [
      "Tests",
-     "cave-villages, pale-mouths, dry-coast, yard-book."
+     "cave-villages, pale-mouths, dry-coast, yard-book, bats."
     ]
    ]
   }
