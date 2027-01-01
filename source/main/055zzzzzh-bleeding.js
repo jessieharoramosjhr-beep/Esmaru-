@@ -26,7 +26,7 @@ HH.bleed16 = (() => {
 
   /* ---------- what the blood falls on ---------- */
   const SOIL = 0, GRASS = 1, SAND = 2, STONE = 3, WOOD = 4, NAME = ['soil', 'grass', 'black sand', 'stone', 'wood'], LIFE = [7, 5, 2.5, 18, 22], DEEP = [4.6, 5.2, 7.5, 2.1, 1.9]; /* how thick it lies or soaks, in mm */
-  const gy = (x, z, y0) => { let y = null; try { y = surfY(x, z); } catch (_) {} if (y == null || !(y === y)) { try { y = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { y = y0; } } return y; };
+  const gy = (x, z, y0) => { let y = null; const R16 = HH.rooted16; if (R16) { y = R16.at(x, z); if (y === y && (y0 === undefined || y0 === null || Math.abs(y - y0) < .9)) return y; y = null; } /* the ground as it is drawn: laid by the blocks alone, a pool on a slope was half under it and ended in a straight cut (1 Jan 2027) */ try { y = surfY(x, z); } catch (_) {} if (y == null || !(y === y)) { try { y = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { y = y0; } } return y; };
   /* the land is built of blocks and drawn smoothed. Over a slope the corner of the top block stands clear of the ground that is seen: a drop there is in the
      air. And a drop that came in under gently rising ground has met the ground, not the side of a block. A real step, or anything built, is a wall */
   const over = (x, y, z, px, pz) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); if (solidAt(X, Y + 1, Z)) return false; const g = surfY(x, z); if (g == null || g < Y - .5) return false; if (g < y) return true; if (px === undefined) return false; const b = surfY(px, pz); return b != null && g - b < .45; };
