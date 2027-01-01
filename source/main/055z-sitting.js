@@ -29,8 +29,9 @@ function sit129FindSeat() {
       bd = d;
       const yaw = p.ryaw116 ?? p.visualYaw1 ?? (p.rot || 0) * Math.PI / 2;
       /* sit a little back from the seat's centre, toward the backrest */
-      best = { kind: p.tid, top: (p.y || 0) + kind.top - (P.y || 0), back: kind.back, yaw: p.tid === 'chair' ? yaw : P.yaw,
-        x: cx + Math.sin(yaw) * (kind.back ? .06 : 0), z: cz + Math.cos(yaw) * (kind.back ? .06 : 0) };
+      const turn = yaw + (kind.face || 0);   /* a stone seat looks the way its front does (055zzzzzzzzt3) */
+      best = { kind: p.tid, top: (kind.at ? kind.at(p) : (p.y || 0) + kind.top) - (P.y || 0), back: kind.back, yaw: p.tid === 'chair' || kind.face ? turn : P.yaw,
+        x: cx + Math.sin(turn) * (kind.back ? .06 : 0), z: cz + Math.cos(turn) * (kind.back ? .06 : 0) };
     }
   }
   return best;

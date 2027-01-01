@@ -810,7 +810,7 @@ function tcRender112() {
 /* once the game is running: anything that reshaped the ground after the island was made (a levelled plot, a path) may have
    filled a cave. Plain earth and rock is cleared again; a cave with anything built in it is left closed. */
 function tcCheck112() {
-  if (TC112.checked === SEED) return; TC112.checked = SEED; const soil = new Set([DIRT, STONE, GRASS, SAND]);
+  if (TC112.checked === SEED) return; TC112.checked = SEED; const soil = new Set([DIRT, STONE, GRASS, SAND, LEAVES]); /* leaves: one twig of a tree over the mouth left the whole cave closed (1 Jan 2027, island 513465036) */
   for (const c of TC112.caves) { const cells = [];
     for (let k = 0; k <= c.len; k++) for (let s = -1; s <= 1; s++) { const [a, b] = tcCell112(c.x, c.z, c.d, k, s); for (let y = c.g + 1; y <= c.g + 3; y++) { const w = world[IDX(a, y, b)]; if (w !== AIR) cells.push([a, y, b, w]); } }
     if (!cells.length) continue;
