@@ -20,7 +20,11 @@ A tube has three rooms one after the other, and nothing lives in all three. [G] 
 
 - **Bats.** The Canary long-eared bat, *Plecotus teneriffae*, lives on Tenerife, La Palma and El Hierro and nowhere else, from about 150 to 2,300 m. It rests almost only underground, in tubes and galleries, alone or in very small groups, and eats moths. [S, summary] [MITECO](https://www.miteco.gob.es/es/biodiversidad/temas/conservacion-de-especies-amenazadas/Murcie_orejudo_canario_tcm30-195151.pdf), [ULPGC](https://mdc.ulpgc.es/files/original/d59e41622bf471bbae967967a3a2d17ce0521205.pdf), [EUNIS](https://eunis.eea.europa.eu/species/1524), [Wikipedia](https://en.wikipedia.org/wiki/Canary_long-eared_bat).
   - The look, from photographs (iNaturalist 618388926 and 173305847): brown-grey fur, a pale belly, ears nearly as long as the body. At rest the ears are folded back under the wings and only their inner lobe stands out, like a small horn.
-  - So: two or three in a tube, never a swarm. [G]
+  - Forearm 40.1 to 46 mm, about 9 g; the fur long and thick, greyish or brown, the belly usually paler than the back. [S, summary] [ULPGC](https://mdc.ulpgc.es/files/original/d59e41622bf471bbae967967a3a2d17ce0521205.pdf). Ears up to 40 mm. [S, summary] [Web Tenerife](https://www.webtenerife.co.uk/tenerife/the-island/flora-fauna/animal/orejudo-canario/)
+  - Lava tubes and water galleries are the roosts it uses most. Only 19 were known in 2006; the largest group had 39 grown ones and 22 young. [S, summary] [MITECO](https://www.miteco.gob.es/es/biodiversidad/temas/conservacion-de-especies-amenazadas/Murcie_orejudo_canario_tcm30-195151.pdf)
+  - Its nearest kin in Europe, *Plecotus auritus*, flies slowly and fluttering, low and close to the plants, with glides and standing still in the air, and is nimble where there is little room. [S, summary] [University of Bristol](https://www.bio.bris.ac.uk/research/bats/britishbats/batpages/brownlongeared.htm). Bats with large ears tend to be slow. [S, summary] [Scientific Reports 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4846812)
+  - So: two to four places in the tubes, one to three at each, never a swarm. [G] Wings 26 to 27 cm from tip to tip (from the forearm), 9 to 11 strokes a second, 2 to 4 m a second. [G]
+  - Built as `HH.bats16` (`055zzzzzzzzv2-bats.js`): they hang with the ears folded back, breathe, shiver awake in the light of a torch or at a loud step, and fly: by day deeper in, by night out. Out over the Pale at the mouth, some of these look up. At dusk two or three hunt low before the mouth. [G]
 - **The blind ones.** The Cueva del Viento on Tenerife and the tubes beside it have about 190 kinds of animals, among them many found nowhere else, without eyes or colour. [S, summary] [MDPI](https://mdpi.com/1424-2818/13/6/226), [Xataka](https://xataka.com/magnet/tenerife-hay-mundo-que-lleva-27-000-anos-aislado-dentro-esta-cueva-viven-190-especies).
   - *Loboptera subterranea*, a cockroach without eyes, pale yellow-brown, 16 to 21 mm. [S, summary] [MITECO](https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/loboptera_subterranea_tcm30-198178.pdf)
   - They are built for the river tube (`HH.tube16`, work sheet 100) and come to these tubes with it.
@@ -40,5 +44,5 @@ Where the Pale rest, bats and doves do not. [G] Nine people asleep in a mouth ma
 ## Gaps
 
 - No source was found that names the ferns at the mouth of any one tube, or how far in they stand.
-- No source for how long-eared bats answer to people with fire. [G] They fly, once, past the head and out.
+- No source for how long-eared bats answer to people with fire, when they leave in the evening, how fast they beat their wings, or how they hang in the Canary tubes (asked on 1 Jan 2027).
 - Rock doves in lava tubes: the Canary register lists the bird ([Biodiversidad Canarias](https://www.biodiversidadcanarias.es/centinela/especie/V00022?lang=en)), not the place.
