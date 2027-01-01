@@ -18,7 +18,7 @@
    Frame rules: nothing here runs in play. Off: ?hamlets=off. Test: tests/cave-villages.cjs */
 HH.hamlet16 = (() => {
   const M = { on: !/[?&]hamlets=off\b/.test(location.search), houses: [], groups: [], err: null, looks: 0, ms: 0 }, K = HH.fourDoors16 && HH.fourDoors16.kit; if (!M.on || !K) { M.on = false; return M; }
-  const hyp = Math.hypot, { floor, round, abs, max, min } = Math, C = MID81 + .5, FROM = 12, TO = 44, APART = 15.4, CLOSE = 23, VILLAGE = 32, SHARE = 46;
+  const hyp = Math.hypot, { floor, round, abs, max, min } = Math, C = MID81 + .5, FROM = 12, TO = 44, WIDE = 64, APART = 15.4, CLOSE = 23, VILLAGE = 32, SHARE = 46, LEAST = 3;   /* WIDE: how far off when there is no room nearer; two houses are no village */
   const NAME = { 0: 'The Kept House', 1: 'The Shuttered Cave House', 2: 'The Fallen Cave House' }, KIND = { 1: [2], 2: [2, 1], 3: [2, 0, 1], 4: [2, 1, 0, 2] };   /* how far gone each is, the nearest to the mouth first */
 
   /* ---------- 1. the mouths, and which of them share a village ---------- */
@@ -28,10 +28,10 @@ HH.hamlet16 = (() => {
   }
   /* ---------- 2. where a house can stand ---------- */
   const H = (x, z) => terrainHeights[x + z * SX];
-  function spots(g, loose) {
-    const L = []; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const m of g.m) { x0 = min(x0, m.x - TO); x1 = max(x1, m.x + TO); z0 = min(z0, m.z - TO); z1 = max(z1, m.z + TO); } const S = VALE63.structures.filter(h => h && !h.removed).concat(HH.fourDoors16.H, M.houses), hole = mouths().flatMap(q => q.m);
+  function spots(g, loose, to = TO) {
+    const L = []; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const m of g.m) { x0 = min(x0, m.x - to); x1 = max(x1, m.x + to); z0 = min(z0, m.z - to); z1 = max(z1, m.z + to); } const S = VALE63.structures.filter(h => h && !h.removed).concat(HH.fourDoors16.H, M.houses), hole = mouths().flatMap(q => q.m);
     for (let z = max(14, floor(z0)); z <= min(SZ - 15, z1); z++) for (let x = max(14, floor(x0)); x <= min(SX - 15, x1); x++) {
-      let d = 1e9; for (const m of g.m) d = min(d, hyp(x + .5 - m.x, z + .5 - m.z)); if (d < FROM || d > TO) continue;
+      let d = 1e9; for (const m of g.m) d = min(d, hyp(x + .5 - m.x, z + .5 - m.z)); if (d < FROM || d > to) continue;
       /* the door opens on ground one can come up to: the lane runs out level with the land */
       const y = H(x, z + 8); if (y < SEA + 2 || abs(H(x, z + 10) - y) > 1 || abs(H(x, z + 9) - y) > 1) continue;
       let no = false; for (const q of hole) if (hyp(q.x - x - .5, q.z - z - .5) < FROM) { no = true; break; } if (no) continue; for (const h of S) if (hyp(h.x + C - x - .5, h.z + C - z - .5) < (h.hamlet16 ? APART : VILLAGE)) { no = true; break; } if (no) continue;
@@ -51,7 +51,7 @@ HH.hamlet16 = (() => {
   }
   function raise() {
     M.houses = []; M.groups = []; if (!M.on || !VALE63.made) return; const t0 = performance.now(); let id = 3;
-    for (const g of mouths()) { const want = g.m.length > 1 ? 4 : 3; let V = village(spots(g, 0), want); if (!V || V.length < want) { const W = village(spots(g, 1), want); if (W && (!V || W.length > V.length)) V = W; } if (!V) { M.groups.push({ id: g.id, n: 0 }); continue; }
+    for (const g of mouths()) { const want = g.m.length > 1 ? 4 : 3; let V = village(spots(g, 0), want); if (!V || V.length < want) { const W = village(spots(g, 1), want); if (W && (!V || W.length > V.length)) V = W; } if (!V || V.length < LEAST) { const W = village(spots(g, 1, WIDE), LEAST); if (W && W.length >= LEAST) V = W; } if (!V || V.length < LEAST) { M.groups.push({ id: g.id, n: 0 }); continue; }
       V.sort((a, b) => a.d - b.d); const N = V.map((q, i) => house(q.x, q.z, q.y, KIND[V.length][i], g.id, id++)); for (const h of N) K.build(h); M.houses = M.houses.concat(N); M.groups.push({ id: g.id, n: N.length, mouths: g.m.map(m => m.id) }); }
     M.ms = round(performance.now() - t0);
   }

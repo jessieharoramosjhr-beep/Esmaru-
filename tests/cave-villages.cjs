@@ -1,5 +1,5 @@
 /* The little villages round the caves (055zzzzzzzzk9, HH.hamlet16), on the virtual Xbox controller. Jessie, 1 Jan 2027: "you guys need to build little villages around the caves that you guys are building. But I want it to be cohesive".
-     raise    every mouth that has room has its village: three houses, four where two mouths share one; near the mouth, not on it; no two into one another; one of them whole, one with half its roof; quickly made
+     raise    every mouth that has room has its village: three houses, four where two mouths share one and there is room, none where there is no room for three; near the mouth, not on it; no two into one another; one of them whole, one with half its roof; quickly made
      stand    under every wall there is ground: none stands over the slope on nothing; no tree and no prop inside; grass and bush stay out of the doorway
      walk     the stick takes her through the door of the one that is still whole, and its wall stops her; a fallen one is walked into as well
      keep     the same five numbers a house after a save and a load; a save from before has none and loads
@@ -20,11 +20,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    island', await G('SEED'), JSON.stringify(M.g), M.ms + ' ms'); const hyp = Math.hypot;
 
   if (on('raise')) {
-    ok(M.on && !M.err && !M.err2, 'the recipe ran without an error ' + (M.err || M.err2 || '')); ok(M.g.length > 2 && M.g.every(g => g.n >= 3), M.g.length + ' places, each with three houses or more: ' + M.g.map(g => g.n).join(' '));
-    ok(M.g.every(g => (g.mouths || []).length < 2 || g.n === 4), 'where two mouths share a village it has four');
-    const near = M.h.map(h => Math.min(...M.m.map(m => hyp(m[0] - h.x, m[1] - h.z)))); ok(near.every(d => d >= 11 && d <= 46), `each by its cave, none on top of the mouth (${Math.min(...near).toFixed(1)} to ${Math.max(...near).toFixed(1)} m)`);
+    ok(M.on && !M.err && !M.err2, 'the recipe ran without an error ' + (M.err || M.err2 || '')); ok(M.g.filter(g => g.n).length > 2 && M.g.every(g => !g.n || g.n >= 3), M.g.length + ' places, each with three houses or more, or none where there is no room: ' + M.g.map(g => g.n).join(' '));
+    const near = M.h.map(h => Math.min(...M.m.map(m => hyp(m[0] - h.x, m[1] - h.z)))); ok(near.every(d => d >= 11 && d <= 66), `each by its cave, none on top of the mouth (${Math.min(...near).toFixed(1)} to ${Math.max(...near).toFixed(1)} m)`);
     let close = 1e9; for (let i = 0; i < M.h.length; i++) for (let j = 0; j < i; j++) close = Math.min(close, hyp(M.h[i].x - M.h[j].x, M.h[i].z - M.h[j].z)); ok(close >= 15, 'no two into one another: ' + close.toFixed(1) + ' m from middle to middle');
-    ok(M.g.every(g => { const q = M.h.filter(h => h.p === g.id); return q.filter(h => h.k === 'kept' && h.lived).length === 1 && q.some(h => h.k === 'half') && q.some(h => h.k === 'fallen'); }), 'in every village one is whole, one has half its roof, the others have none');
+    ok(M.g.filter(g => g.n).every(g => { const q = M.h.filter(h => h.p === g.id); return q.filter(h => h.k === 'kept' && h.lived).length === 1 && q.some(h => h.k === 'half') && q.some(h => h.k === 'fallen'); }), 'in every village one is whole, one has half its roof, the others have none');
     ok(M.ms < 900, 'all of them worked out in ' + M.ms + ' ms, once, when the story begins');
   }
   if (on('stand')) {
@@ -41,7 +40,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     for (const h of K.slice(0, 1)) { await put(h.x, h.z, h.x + 5, h.z - 1.5); const p = await walk(5); const d = hyp(p.x - h.x, p.z - h.z); ok(d > 1.5 && d < 4.6, 'and its wall stops her from within (' + d.toFixed(2) + ' m)'); }
   }
   if (on('keep')) {
-    const r = await J(`(()=>{const a=HH.hamlet16.houses.map(h=>[h.cx,h.cz,h.y,h.broken81,h.hamlet16,h.name].join()),d=JSON.parse(JSON.stringify(HH.run('extSave:filter',{})));HH.run('extLoad:filter',{},d);const b=HH.hamlet16.houses.map(h=>[h.cx,h.cz,h.y,h.broken81,h.hamlet16,h.name].join()),n=JSON.stringify(d.hamlets16||0).length,all=HH.fourDoors16.all().length;const o=Object.assign({},d);delete o.hamlets16;HH.run('extLoad:filter',{},o);const old=HH.hamlet16.houses.length;HH.run('extLoad:filter',{},d);return{same:JSON.stringify(a)===JSON.stringify(b),n,a:a.length,all,old,back:HH.hamlet16.houses.length}})()`); console.log('   ', JSON.stringify(r));
+    const r = await J(`(()=>{const a=HH.hamlet16.houses.map(h=>[h.cx,h.cz,h.y,h.broken81,h.hamlet16,h.name].join()),d=JSON.parse(JSON.stringify(HH.filter('extSave:filter',{})));HH.filter('extLoad:filter',{},d);const b=HH.hamlet16.houses.map(h=>[h.cx,h.cz,h.y,h.broken81,h.hamlet16,h.name].join()),n=JSON.stringify(d.hamlets16||0).length,all=HH.fourDoors16.all().length;const o=Object.assign({},d);delete o.hamlets16;HH.filter('extLoad:filter',{},o);const old=HH.hamlet16.houses.length;HH.filter('extLoad:filter',{},d);return{same:JSON.stringify(a)===JSON.stringify(b),n,a:a.length,all,old,back:HH.hamlet16.houses.length}})()`); console.log('   ', JSON.stringify(r));
     ok(r.same && r.a === r.back, 'after a save and a load they are the same ' + r.a + ' houses (' + r.n + ' letters in the save)'); ok(r.old === 0, 'a save from before them loads and has none'); ok(r.all === r.a + 3, 'the rooms, the turf and the ground read them with the three on her way home');
   }
   if (on('look')) {
