@@ -21,7 +21,7 @@
 | [docs/CAVES.md](../../CAVES.md) | 6742 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
-| [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
+| [docs/CLIFFS.md](../../CLIFFS.md) | 5393 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 62631 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 12151 |
@@ -93,7 +93,7 @@
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 55590 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
-| [docs/RIVER-TUBE-HANDOFF.md](../../RIVER-TUBE-HANDOFF.md) | 4196 |
+| [docs/RIVER-TUBE-HANDOFF.md](../../RIVER-TUBE-HANDOFF.md) | 6983 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19798 |
@@ -123,4 +123,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 166437 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 170910 |

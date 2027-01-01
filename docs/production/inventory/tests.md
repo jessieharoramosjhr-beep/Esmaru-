@@ -49,7 +49,7 @@
 | [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14728 |
 | [tests/clear-of-the-roots.cjs](../../../tests/clear-of-the-roots.cjs) | 5013 |
 | [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 10673 |
-| [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
+| [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 10651 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
 | [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 33850 |
 | [tests/closet.cjs](../../../tests/closet.cjs) | 8048 |
@@ -185,7 +185,7 @@
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 10004 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
-| [tests/one-light.cjs](../../../tests/one-light.cjs) | 15545 |
+| [tests/one-light.cjs](../../../tests/one-light.cjs) | 15726 |
 | [tests/one-name.cjs](../../../tests/one-name.cjs) | 1446 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5873 |
 | [tests/one-trail.cjs](../../../tests/one-trail.cjs) | 5221 |
@@ -197,7 +197,7 @@
 | [tests/open-run.cjs](../../../tests/open-run.cjs) | 4311 |
 | [tests/opening-hair.cjs](../../../tests/opening-hair.cjs) | 6753 |
 | [tests/opening-music.cjs](../../../tests/opening-music.cjs) | 9171 |
-| [tests/orchil.cjs](../../../tests/orchil.cjs) | 8481 |
+| [tests/orchil.cjs](../../../tests/orchil.cjs) | 8717 |
 | [tests/own-clock.cjs](../../../tests/own-clock.cjs) | 5756 |
 | [tests/own-measures.cjs](../../../tests/own-measures.cjs) | 9430 |
 | [tests/own-sleeve.cjs](../../../tests/own-sleeve.cjs) | 9543 |
@@ -293,7 +293,7 @@
 | [tests/supper-voices.cjs](../../../tests/supper-voices.cjs) | 534 |
 | [tests/supplied-bodies.cjs](../../../tests/supplied-bodies.cjs) | 9060 |
 | [tests/sward.cjs](../../../tests/sward.cjs) | 9309 |
-| [tests/the-bones.cjs](../../../tests/the-bones.cjs) | 12348 |
+| [tests/the-bones.cjs](../../../tests/the-bones.cjs) | 12622 |
 | [tests/the-company.cjs](../../../tests/the-company.cjs) | 14200 |
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11428 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |

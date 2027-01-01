@@ -43,6 +43,10 @@ Tags: **[S]** sourced, **[G]** a game inference from sourced facts. Pages were r
 - The rock paint's own shading (`rkCliff`, 038) was lightened: with real hollows in the rock, painted hollows on top of them turned shaded cliffs black at noon.
 - Bare block faces that the old mesher drew where leaves or a trunk touch a bank are dropped (about 1,800 on the test island), and a tree buried by a levelled
   plot is stood on the new ground (5 on the test island).
+- **Pale blades and arrow heads on the sea cliffs (1 Jan 2027).** Of those bare faces 357 had been left standing on the test island, wherever a tree stood at or over the
+  edge of a drop: smooth upright strips with the grain of wood, some hanging free over the sea. The side of a block under a tree is drawn down to the slope in front of
+  it, and its upper edge can end up below its lower one; `boxed` looked for the block by the lowest corner and found the wrong one. It now goes by the bottom edge (the
+  end of the picture with the larger `v`), and a face that stands on its head is dropped at once.
 - Anything that adds loose triangles to a chunk must do it after `055zzs` and `054k` have culled it, because both read the mesh four points at a time.
   `r.q16` holds the length of the part that is still made of four-point faces.
 
