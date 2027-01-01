@@ -34,7 +34,7 @@ const ONELIGHT16 = (() => {
     if (room > .001) { roof /= room; leaf /= room; } if (roof > .001) { let n = 0; const u = Math.floor(x), v = Math.floor(z); for (let i = 0; i < 8; i++) n += Math.abs(over(u + RX[i], v + RZ[i], at, e)); o.roof = roof * (.4 + .075 * n); f = Math.min(f, Math.sqrt(Math.max(0, 1 - o.roof))); }
     f *= 1 - .38 * leaf; const R = HH.rooms16; if (R && R.within) { const k = R.within(x, y, z); if (k < .995) { o.k = k; o.warm = R.warm || 0; f = k * (1 - (1 - f) * sm((k - .55) / .45)); } }
     /* under the hill the day comes in by a hole or a mouth and runs along the rock (055zzs bakes how far): whoever stands in the hall by the river, or a few steps inside a cave, has as much of it on them as the walls they stand by [G] */
-    if (f < .9 && y < (terrainHeights[Math.floor(x) + Math.floor(z) * SX] || 0) - 2 && typeof CAVEROCK16 !== 'undefined' && CAVEROCK16.dayAt) f = Math.max(f, Math.min(.9, 1.35 * Math.sqrt(CAVEROCK16.dayAt(x, y + 1, z)) - .12)); /* by its root, as the eye takes it: the rock round her is drawn so too, and the hand before it was black (1 Jan 2027) */
+    if (f < .9 && y < (terrainHeights[Math.floor(x) + Math.floor(z) * SX] || 0) - 2 && typeof CAVEROCK16 !== 'undefined' && CAVEROCK16.dayAt) f = Math.max(f, Math.min(.9, 2.3 * Math.sqrt(CAVEROCK16.dayAt(x, y + 1, z)) - .22)); /* by its root, as the eye takes it: the rock round her is drawn so too, and the hand before it was black (1 Jan 2027) */
     o.f = f; return o; };
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */
   const OWN = { f: 1, k: 1, warm: 0, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
