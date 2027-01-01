@@ -78,6 +78,8 @@ const CAVEROCK16 = (() => {
   const KW = [1, 2, 1]; const solidAt = (X, Y, Z) => { let s = 0; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) { const a = X + x, b = Y + y, c = Z + z; if (!inB(a, b, c) || !isOpenB(world[IDX(a, b, c)])) s += KW[x + 1] * KW[y + 1] * KW[z + 1]; } return s / 64; };
   api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz); };
   /* how high the skin of the floor lies under a point, looked for within an arm's length of y; null: no floor there */
+  /* how much of the day reaches a place in a cave, 0 to 1: the rock has it baked in (skyAt below), and whatever stands on it asks here. What the plain count of open blocks overhead says is nought two steps from a hole */
+  api.dayAt = (x, y, z) => { if (!api.on || !api.sky) return 0; const d = api.sky.get(IDX(Math.floor(x), Math.floor(y), Math.floor(z))); return d === undefined ? 0 : Math.exp(-d / 4.5); };
   api.floorAt = (x, y, z) => { let a = y + .5, fa = api.field(x, a, z); if (fa > .5) return null; for (let b = a - .2; b > y - 1; b -= .2) { const fb = api.field(x, b, z); if (fb > .5) return b + .2 * (fb - .5) / (fb - fa || 1); fa = fb; } return null; };
 
   /* ---------- one chunk's rock: blur the blocks, fit a surface, bake the drips ---------- */
@@ -182,7 +184,8 @@ const CAVEROCK16 = (() => {
   function lightsNow() { let n = 0; const L = typeof L116 !== 'undefined' ? L116 : null;
     let on = false; try { on = !!(L && L.np > 0 && typeof l116Enabled === 'function' && l116Enabled()); } catch (_) {}
     if (on) { let nk = 1; try { nk = 1 - smooth(.1, .45, L.st.s) * .75; } catch (_) {} const g = 1 / Math.max(.2, nk);   /* the lights are dimmed by day outdoors; under the rock they burn full */
-      for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = L.pl[i * 4 + k]; PC[n * 4] = L.pc[i * 4] * g; PC[n * 4 + 1] = L.pc[i * 4 + 1] * g; PC[n * 4 + 2] = L.pc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
+      const D = HH.deep16 && HH.deep16.raw, own = D && D.on, lp = own ? D.pl : L.pl, lc = own ? D.pc : L.pc;   /* in the deep the lamps are turned up for everything that is not rock (055zzzzzzzzu) */
+      for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = lp[i * 4 + k]; PC[n * 4] = lc[i * 4] * g; PC[n * 4 + 1] = lc[i * 4 + 1] * g; PC[n * 4 + 2] = lc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
     else { try { const hd = typeof held === 'function' ? held() : null; if (hd && /torch|lantern/.test(hd.id || '') && !(typeof TORCH16 !== 'undefined' && TORCH16.dark())) { const t = performance.now() / 1000, fl = .82 + .12 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + .06 * Math.sin(t * 23);
         PL[0] = P.x - Math.sin(P.yaw) * .4; PL[1] = P.y + 1.45; PL[2] = P.z - Math.cos(P.yaw) * .4; PL[3] = 7.5; PC[0] = 1.25 * fl; PC[1] = .69 * fl; PC[2] = .3 * fl; PC[3] = 1; n = 1; } } catch (_) {} }
     api.lights = n; return n; }

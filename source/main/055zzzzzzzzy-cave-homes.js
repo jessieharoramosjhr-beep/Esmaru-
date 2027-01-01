@@ -31,24 +31,26 @@ HH.caveHomes16 = (() => {
   }
 
   /* ---------- the kit's two kinds ---------- */
+  /* at the back the floor turns up into the rock: a wall runs into it, it does not climb it */ const flat = g => { const f = (x, z) => min(g(x, z), .26); f.of = g.of; f.rock = g.rock; return f; };
   const of = g => g.of._ch, top = q => ROW.reduce((a, b) => a + b, 0) + CAP;
   /* how high the wall still stands at a: where it has fallen in, not evenly */
   const high = (q, a, sd) => q.kind !== 2 ? 9 : .18 + 1.0 * vn82(a * 1.6 + 7, sd, 3) * (abs(a - q.gap) < 1.1 ? .55 : 1.15);
   K.kinds.cavehome16 = {
     cave: 1, far: 46, rad: 3.2, bare: [], lies: [], seen: SEEN,
-    build(s, g, sd, fine) {
-      const q = of(g), r0 = q.r, R0 = a => r0 * (1 + .045 * sin(a * 3 + sd) + .03 * sin(a * 5 + q.i * 2)), P = (a, o) => [sin(a) * (R0(a) + o), cos(a) * (R0(a) + o)], ga = q.gap - q.half, gb = q.gap + q.half;
+    build(s, g0, sd, fine) {
+      const g = flat(g0), q = of(g), r0 = q.r, R0 = a => r0 * (1 + .045 * sin(a * 3 + sd) + .03 * sin(a * 5 + q.i * 2)), P = (a, o) => [sin(a) * (R0(a) + o), cos(a) * (R0(a) + o)], ga = q.gap - q.half, gb = q.gap + q.half;
       const lay = (a, y, o, w, h, d, k, t, op) => { const [x, z] = P(a, o), [u, v] = P(a, 0); K.rock(s, x, g(u, v) * .5 + g(x, z) * .5 + y, z, w, h, d, k, t, Object.assign({ yaw: a + (rnd(k, 8, sd) - .5) * .18, seg: 8, ring: 5, sq: .46, rough: .19 }, op)); };
-      const face = e => { let y = 0; for (let r = 0; r < ROW.length; r++) { const H = ROW[r]; [[q.a0, ga], [gb, q.a1]].forEach(([a, b], side) => { const len = (b - a) * r0, m = max(1, Math.round(len / (r ? .33 : .43))), W = []; let sum = 0; for (let i = 0; i < m; i++) { const v = .60 + rnd(sd + side * 5, r * 9 + i, e + 3) * .8; W.push(v); sum += v; }
-        let l = a; for (let i = 0; i < m; i++) { const w = W[i] / sum * (b - a), k = sd * 13 + side * 401 + r * 29 + i * 3 + (e > 0 ? 7 : 0), dn = r ? 0 : .15, am = l + w / 2; l += w; if (y + H * .6 > high(q, am, sd)) continue; lay(am, y + H / 2 - dn / 2 + (rnd(k, 104) - .5) * .022, e * (.150 - r * .015) + (rnd(k, 105) - .5) * .045, w * r0 * 1.03, H * (1.05 + (rnd(k, 103) - .5) * .20) + dn, .29 + rnd(k, 106) * .06, k, .60 + rnd(k, 107) * .42); } }); y += H; } };
+      const held = (U, a, w) => { /* something lies under its middle and under both its ends */ let n = 0; for (const t of [-.3, 0, .3]) for (const [p, q_] of U) if (a + w * t >= p && a + w * t <= q_) { n++; break; } return n > 2; }, TOPS = [];
+      const face = e => { let y = 0, U = null; for (let r = 0; r < ROW.length; r++) { const H = ROW[r]; let NEXT = []; [[q.a0, ga], [gb, q.a1]].forEach(([a, b], side) => { const len = (b - a) * r0, m = max(1, Math.round(len / (r ? .33 : .43))), W = []; let sum = 0; for (let i = 0; i < m; i++) { const v = .60 + rnd(sd + side * 5, r * 9 + i, e + 3) * .8; W.push(v); sum += v; }
+        let l = a; if (!side) NEXT = []; for (let i = 0; i < m; i++) { const w = W[i] / sum * (b - a), k = sd * 13 + side * 401 + r * 29 + i * 3 + (e > 0 ? 7 : 0), dn = r ? 0 : .15, am = l + w / 2; l += w; if (y + H * .6 > high(q, am, sd) || U && !held(U, am, w)) continue; NEXT.push([am - w * .56, am + w * .56]); lay(am, y + H / 2 - dn / 2 + (rnd(k, 104) - .5) * .022, e * (.150 - r * .015) + (rnd(k, 105) - .5) * .045, w * r0 * 1.03, H * (1.05 + (rnd(k, 103) - .5) * .20) + dn, .29 + rnd(k, 106) * .06, k, .60 + rnd(k, 107) * .42); } }); y += H; U = NEXT; } if (e > 0) TOPS.push(...U); };
       face(1);
       /* flat stones over both faces, and a tall one on its end on each side of the way in */
-      [[q.a0, ga], [gb, q.a1]].forEach(([a, b], side) => { const y = top(q) - CAP, m = max(1, Math.round((b - a) * r0 / .39)); for (let i = 0; i < m; i++) { const w = (b - a) / m, k = sd * 17 + side * 211 + i * 5, am = a + w * (i + .5 + (rnd(k, 1) - .5) * .14); if (y > high(q, am, sd)) continue; lay(am, y + CAP / 2 - .012 + (rnd(k, 2) - .5) * .03, (rnd(k, 3) - .5) * .05, w * r0 * (.98 + rnd(k, 4) * .10), CAP * (.85 + rnd(k, 5) * .5), .39 + rnd(k, 6) * .11, k, .64 + rnd(k, 7) * .42, { sq: .42 }); } });
+      [[q.a0, ga], [gb, q.a1]].forEach(([a, b], side) => { const y = top(q) - CAP, m = max(1, Math.round((b - a) * r0 / .39)); for (let i = 0; i < m; i++) { const w = (b - a) / m, k = sd * 17 + side * 211 + i * 5, am = a + w * (i + .5 + (rnd(k, 1) - .5) * .14); if (y > high(q, am, sd) || !held(TOPS, am, w)) continue; lay(am, y + CAP / 2 - .012 + (rnd(k, 2) - .5) * .03, (rnd(k, 3) - .5) * .05, w * r0 * (.98 + rnd(k, 4) * .10), CAP * (.85 + rnd(k, 5) * .5), .39 + rnd(k, 6) * .11, k, .64 + rnd(k, 7) * .42, { sq: .42 }); } });
       for (const [a, k] of [[ga - .03, 3], [gb + .03, 4]]) if (q.kind !== 2 || k === 3) lay(a, .36 + k * .012, 0, .21, 1.04 + k * .03, .43, sd * 19 + k, .72, { seg: 10, ring: 8, sq: .42 });
       fine();
       face(-1);
-      /* the floor: earth carried in and trodden hard */
-      if (q.kind !== 2) { const N = 26, V = 8, Q = []; for (let j = 0; j <= V; j++) for (let i = 0; i <= N; i++) { const a = i / N * TW, f = j / V, e = (r0 - .12) * (.94 + .12 * vn82(cos(a) * 2 + sd, 3, sin(a) * 2)), [x, z] = [sin(a) * e * f, cos(a) * e * f]; Q.push([x, g(x, z) + .020 + .012 * vn82(x * 5, sd, z * 5) - .05 * sm(.86, 1, f), z]); } push(s, b => sheet(b, Q, N, V, k => EARTH(.62 + vn82(Q[k][0] * 3, 5, Q[k][2] * 3) * .30 + vn82(Q[k][0] * 17, 9, Q[k][2] * 17) * .12))); }
+      /* the floor: earth carried in and trodden hard, black and grey with what was swept out of a hearth, crumbs of shell in it; it runs out towards the wall and over the sill until the rock is all there is (the stuff of the heap by a door, mdSk16: its green says how near the edge is) */
+      if (q.kind !== 2) { const N = 30, V = 9, Q = [], E = []; for (let j = 0; j <= V; j++) for (let i = 0; i <= N; i++) { const a = i / N * TW, f = j / V, o = sm(.55, .05, abs(a > PI ? a - TW - q.gap : a - q.gap)) * .55, e = (r0 - .10 + o) * (.94 + .12 * vn82(cos(a) * 2 + sd, 3, sin(a) * 2)), [x, z] = [sin(a) * e * f, cos(a) * e * f]; Q.push([x, g(x, z) + .016 + .012 * vn82(x * 5, sd, z * 5) - .012 * sm(.9, 1, f), z]); E.push(cl(.06 + .94 * f ** 3.2 + (vn82(x * 2.6, sd + 4, z * 2.6) - .5) * .35 * f, .02, 1)); } push(s, b => sheet(b, Q, N, V, k => { const v = E[k] / 1.43; return [v, v, v * 1.3]; })); }
       /* where the rock behind begins, seen from the middle */
       const back = x => { let z = 0; while (z > -3 && g.rock(x, .55, z) < .5) z -= .06; return z; }, zb = max(back(-.5), back(0), back(.5));
       if (q.kind !== 2) bed(s, g, sd, q, zb); if (q.kind === 1) roof(s, g, sd, q);
@@ -56,8 +58,8 @@ HH.caveHomes16 = (() => {
       for (let i = 0; i < 22; i++) { const e = i & 1 ? 1 : -1, r = 1 + floor(rnd(sd, i, 111) * 3), y = ROW.slice(0, r).reduce((a, b) => a + b, 0), w = .045 + rnd(sd, i, 113) * .05, a = q.a0 + (q.a1 - q.a0) * rnd(sd, i, 112); if (a > ga - .05 && a < gb + .05 || y > high(q, a, sd)) continue; lay(a, y, e * (.285 - r * .015), w * 1.3, w * .75, w, i * 11 + sd, .8, { seg: 5, ring: 3 }); }
       const many = q.kind === 2 ? 46 : 12; for (let i = 0; i < many; i++) { const a = q.a0 + (q.a1 - q.a0) * rnd(sd, i, 121), big = q.kind === 2 && i < 26, o = big ? (rnd(sd, i, 122) - .35) * 1.3 : (rnd(sd, i, 122) < .7 ? 1 : -1) * (.33 + rnd(sd, i, 123) * .3), w = big ? .17 + rnd(sd, i, 124) * .20 : .04 + rnd(sd, i, 124) ** 2 * .12; if (!big && a > ga - .1 && a < gb + .1) continue; lay(a, w * .24, o, w * 1.3, w * .8, w, i * 7 + sd, .70 + rnd(i, 5) * .2, { seg: big ? 8 : 6, ring: big ? 5 : 4, yaw: i }); }
     },
-    solid(g) {
-      const q = of(g), r = q.r, L = [], ga = q.gap - q.half, gb = q.gap + q.half, H = top(q), deg = 180 / PI;
+    solid(g0) {
+      const g = flat(g0), q = of(g), r = q.r, L = [], ga = q.gap - q.half, gb = q.gap + q.half, H = top(q), deg = 180 / PI;
       for (const [a, b] of [[q.a0, ga], [gb, q.a1]]) { const m = max(1, Math.ceil((b - a) / .42)); for (let i = 0; i < m; i++) { const w = (b - a) / m, am = a + w * (i + .5), x = sin(am) * r, z = cos(am) * r, h = min(H, high(q, am, g.of.id % 97 + 3) + .05), y = g(x, z); L.push({ k: 'box', s: [w * r + .06, h + .2, .44], p: [x, y + h / 2 - .1, z], r: [am * deg, 0, 0] }); } }
       if (q.kind === 1) { const B = beam(q); for (const e of [-1, 1]) L.push({ k: 'rod', s: [.045, B.y + .2], p: [e * B.x, g(e * B.x, B.z) + B.y / 2, B.z] }); const l = B.len, a = atan2(B.up, 1); L.push({ k: 'box', s: [B.x * 2, .07, l], p: [0, g(0, B.z) + B.y + .05 + sin(a) * l / 2, B.z - cos(a) * l / 2], r: [0, a * deg, 0] }); }
       return L;
@@ -65,13 +67,17 @@ HH.caveHomes16 = (() => {
   };
   const beam = q => ({ x: q.r * .80, z: q.r * .06, y: 1.34, up: .34, len: q.r * 1.12 });
 
-  /* a bed: dry grass heaped against the rock, with a skin over it, hair up, pressed down where somebody lay */
+  /* a bed: dry grass heaped up against the rock until it lies level, a hollow in it where somebody slept, and a goatskin over it with the hair up. The heap follows the floor; single stems lie over one another every way, and some have been carried off it by feet */
   function bed(s, g, sd, q, zb) {
-    const X = q.i & 1 ? .12 : -.12, L = min(.92, q.r * .56), D = .42, Z = zb + D + .10, hill = (x, z) => .155 * sqrt(max(0, 1 - (x / L) ** 2 - (z / D) ** 2)) * (1 - .35 * Math.exp(-((x / .55) ** 2 + (z / .2) ** 2))); q.bed = [X, Z, L, D]; const y0 = g(X, Z);
-    T.lmp(s, { x: X, y: y0 + .03, z: Z, rx: L, ry: .115, rz: D, seg: 20, ring: 7, sq: .9, rough: .10, seed: sd + 4, col: p => HAY(.34 + vn82(p[0] * 22, p[1] * 30, p[2] * 9) * .30) });
-    for (let i = 0; i < 190; i++) { const a = rnd(i, 31, sd) * TW, r = .55 + .52 * sqrt(rnd(i, 32, sd)), x = cos(a) * L * r, z = sin(a) * D * r, c = HAY(.40 + rnd(i, 33) * .55), b = a + (rnd(i, 34) - .5) * 1.6; T.bld(s, { p: [X + x, g(X + x, Z + z) + .012 + max(hill(x, z), 0) + rnd(i, 35) * .02, Z + z], d: nrm82([cos(b) * L, .06 + rnd(i, 36) * .30, sin(b)]), len: .09 + rnd(i, 37) * .17, w: .0032, droop: .7, seg: 3, cf: () => c }); }
-    push(s, b => skin(b, (u, v, d) => { const x = v * 1.34 + .06, z = u * 1.02 + .02 * sin(v * 8), h = hill(x, z), f = g(X + x, Z + z); return [X + x, max(h > .01 ? y0 + h + .022 : f + .014, f + .012) + .006 + abs(d) * .8, Z + z]; },
-      (u, v, t) => mix(COAT((q.i === 1 ? .66 : 1.0) * (.84 + vn82(u * 14 + sd, v * 14, 2) * .32)), COAT((q.i === 1 ? 1.5 : 2.2) * (.86 + vn82(u * 14, v * 14 + sd, 3) * .28)), sm(.05, .36, abs(u) + abs(v) * .2)), (u, v, t) => FLESH(.62 + vn82(u * 13, v * 13, 4) * .25)));
+    const X = q.i & 1 ? .12 : -.12, L = min(.95, q.r * .58), D = .46, Z = zb + D + .02, g0 = g(X, Z), Y = g0 + .15; q.bed = [X, Z, L, D];
+    const out = (x, z) => 1 - hypot(x / L, z / D) / (.93 + .14 * vn82(atan2(x / L, z / D) * 2.2, sd, 5)), lie = (x, z) => Math.exp(-((x / (L * .62)) ** 2 + (z / .19) ** 2)),
+      hay = (x, z) => { const f = g(X + x, Z + z), e = out(x, z); if (e <= 0) return f; const n = (vn82(x * 7 + sd, 2, z * 7) - .5) * .045 + (vn82(x * 21, 3, z * 21 + sd) - .5) * .018; return f + (max(Y - f, .06) * (1 - .36 * lie(x, z)) + n) * sm(0, .34, e) ** .7; };
+    { const N = 40, V = 11, Q = []; for (let j = 0; j <= V; j++) for (let i = 0; i <= N; i++) { const a = -i / N * TW, f = (j / V) ** .85 * 1.06, x = sin(a) * L * f, z = cos(a) * D * f; Q.push([X + x, hay(x, z) - (j === V ? .02 : 0), Z + z]); } push(s, b => sheet(b, Q, N, V, k => HAY(.20 + vn82(Q[k][0] * 19, 7, Q[k][2] * 19) * .34))); }
+    /* the stems: most of them on the heap, lying nearly flat, a few standing off it, some strewn round it */
+    for (let i = 0; i < 560; i++) { const far = i > 500, a = rnd(i, 31, sd) * TW, r = far ? 1.05 + rnd(i, 32, sd) ** 2 * .9 : sqrt(rnd(i, 32, sd)) * .99, x = cos(a) * L * r, z = sin(a) * D * r; if (Z + z < zb - .05) continue; const b = rnd(i, 34, sd) * TW, l = .10 + rnd(i, 37) * .22, dx = cos(b) * l, dz = sin(b) * l, y0 = hay(x, z), y1 = max(hay(x + dx, z + dz), hay(x + dx * .5, z + dz * .5)), up = far ? 0 : rnd(i, 36) ** 5 * .12, c = HAY(.42 + rnd(i, 33) ** 1.4 * .75), d = [dx, y1 - y0 + .008 + up, dz], n = hypot(d[0], d[1], d[2]); T.bld(s, { p: [X + x, y0 + .007 + rnd(i, 35) * .012, Z + z], d: [d[0] / n, d[1] / n, d[2] / n], len: n, w: .0026 + rnd(i, 38) * .0018, droop: far ? .02 : .05, seg: 2, upN: .8, cf: () => c }); }
+    /* the skin lies on the heap and hangs over its front on to the floor */
+    const DARK = q.i === 1 ? .62 : 1; push(s, b => skin(b, (u, v, d) => { const x = v * 1.36 + .05, z = u * 1.06 + .05 + .02 * sin(v * 8); return [X + x, max(hay(x, z), hay(x + .05, z + .05), hay(x - .05, z - .05), g(X + x, Z + z)) + .020 + abs(d) * .55, Z + z]; },
+      (u, v, t) => mix(COAT(DARK * (.84 + vn82(u * 14 + sd, v * 14, 2) * .32)), COAT(DARK * 2.2 * (.86 + vn82(u * 14, v * 14 + sd, 3) * .28)), sm(.05, .36, abs(u) + abs(v) * .2)), (u, v, t) => FLESH(.62 + vn82(u * 13, v * 13, 4) * .25)));
   }
   /* skins over the bed: two forked posts, a pole across, lighter ones from it up to the rock, and goatskins like slates, the upper over the lower */
   function roof(s, g, sd, q) {
@@ -104,8 +110,8 @@ HH.caveHomes16 = (() => {
 
   /* ---------- what lies about in them ---------- */
   function lay() {
-    const L = HH.loose16; M.things = 0; if (!L || !L.on || !L.add) return; const put = (p, kn, x, z, o) => { const w = p._wk16; if (!w || !w.g) return; const c = cos(w.a), n = sin(w.a), X = p.cx + c * x + n * z, Z = p.cz - n * x + c * z, y = p.y + w.g(x, z) + .02; if (C().field(X, y + .25, Z) > .45) return; const i = L.add(kn, X, Z, { ...o, y, key: 'chm' + p.id + kn + (x * 10 | 0) + ',' + (z * 10 | 0) }); if (i >= 0) { M.things++; if (L.wake) L.wake(i); } };
-    for (const p of M.homes) { const q = p._ch, e = q.gap > 0 ? -1 : 1, r = q.r; if (q.kind === 2) { put(p, 'pot', .2, -.1, { yaw: 1, fill: 0 }); continue; } put(p, 'jar', e * r * .52, r * .42, { fill: .9, water: 1, yaw: q.i }); if (q.i !== 1) put(p, 'jar', e * r * .22, r * .60, { fill: .4, water: 1, yaw: q.i + 2 }); put(p, 'bowl', -e * r * .50, r * .10, { yaw: q.i * 2 }); if (q.i !== 2) put(p, 'pot', -e * r * .58, r * .42, { fill: 0, yaw: q.i }); }
+    const L = HH.loose16; M.things = 0; if (!L || !L.on || !L.add) return; const put = (p, kn, x, z, o) => { const w = p._wk16; if (!w || !w.g) return; const c = cos(w.a), n = sin(w.a), X = p.cx + c * x + n * z, Z = p.cz - n * x + c * z; /* stood on the floor and left alone: dropped from two fingers up a full jar fell over on the slope and broke before anybody had seen it */ const y = floorOf(X, Z, p.y + w.g(x, z)); if (y === null || C().field(X, y + .25, Z) > .45) return; const i = L.add(kn, X, Z, { ...o, y, key: 'chm' + p.id + kn + (x * 10 | 0) + ',' + (z * 10 | 0) }); if (i >= 0) M.things++; };
+    for (const p of M.homes) { const q = p._ch, e = q.gap > 0 ? -1 : 1, r = q.r; if (q.kind === 2) { put(p, 'pot', .2, -.1, { yaw: 1, fill: 0 }); continue; } const by = (kn, a, R, o) => { const d = r - .36 - R; put(p, kn, sin(a) * d, cos(a) * d, o); };   /* along the inside of the wall, each as far from it as it is wide */ by('jar', q.gap + e * (q.half + .50), .21, { fill: .9, water: 1, yaw: q.i }); if (q.i !== 1) by('jar', q.gap + e * (q.half + .98), .21, { fill: .4, water: 1, yaw: q.i + 2 }); by('bowl', q.gap - e * (q.half + .95), .12, { yaw: q.i * 2 }); if (q.i !== 2) by('pot', q.gap - e * (q.half + .48), .17, { fill: 0, yaw: q.i }); }
     if (M.fire) { put(M.fire, 'bowl', .78, -.36, {}); for (let i = 0; i < 5; i++) put(M.fire, 'bone', -.5 - .16 * i, -.55 + (i % 3) * .17, { yaw: i * 1.7 }); for (let i = 0; i < 6; i++) put(M.fire, 'stone' + i % 4, cos(i * 2.4) * (.95 + i * .12), sin(i * 2.4) * (.95 + i * .1), { s: .8 + (i % 3) * .6 }); }
   }
 
