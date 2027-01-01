@@ -11,6 +11,14 @@ Art direction for the twelve native organisms and six crops is the field atlas `
 ## Six plants of the shore and the wood behind it (31 Dec 2026)
 Sea lettuce, salado, sea lavender and jara (`055zzzzzzzzk2-shore-plants`), tamarisk and faya (`055zzzzzzzzk3-shore-trees`), what they are good for (`055zzzzzzzzk5-plant-uses`) and how each tree looks when it is dead (`055zzzzzzzzk6-dead-trees`). Each goes through its year, drinks the rain, bends in the wind and is crushed by a foot like the flowers of the village. **Pines, tree heath and laurel no longer stand near the sea, on any shore.** Sources, months and gaps: [SHORE-AND-WOOD-PLANTS](research/SHORE-AND-WOOD-PLANTS.md). Trunks of wild palms and cardones stop a body where their bark and stems are (`055zzzzzzzzc2-wild-trunks`, FOOT: palm .35, cardón .55 of the drawn foot).
 
+## The plants in the Build Book (1 Jan 2027, `055zzzzzzzzk8-plant-book`)
+Page **Trees & Plants**: tarajal and faya among the island's trees, a shelf of shore and pine wood (sea lettuce, salado, sea lavender, jara), a shelf of the village's ten flowers, and the mallow and nettle that come behind a house.
+- **Made a new plant? One line puts it in the book.** A low plant (a kind of `HH.flowers16.sp`): a line in `LOW` and its key in `SHELF`. A tree (a kind of `TSP`): a line in `TREES`, and its grown mesh in `GROWN`.
+- **Its picture is the plant itself**, drawn once by the leaf shader in a light of its own, so it is the same by night. Nothing to draw by hand. The island's old trees have theirs this way too: they stood there as white squares.
+- **Planted by hand** one, four or nine at a time, round one another as plants stand. Where each can live is asked of the ground: sea lettuce and sea lavender within 40 m of the sea, jara not within 12 m of it, village flowers on earth and not in sand [G, the metres; where each grows is S in the research pages]. What finds no place is not paid for.
+- **After that it is one of the plants of `055zzzzzzzzk2`**: half size at first, grown after four days [G], then the year, wind, feet, picking. Kept in the save as `sown16`, 280 at most. It can be dug up again.
+- Test: `node tests/plant-book.cjs`.
+
 ## Names, checked against the atlas
 
 | Atlas | Game id | Mesh |
