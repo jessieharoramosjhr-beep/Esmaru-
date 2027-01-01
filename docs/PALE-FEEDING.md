@@ -5,6 +5,15 @@ This extends the game's existing consumption ledger (`eatCorpse71`, `feedLiving7
 **What they eat (Jessie, 29 Dec 2026): "They do not want animal meat, they will only eat humans."** Said about Halen Reed, who tried many times to feed his brother Joss animals ([HALEN.md](HALEN.md#his-brother)). It holds for every Pale: an animal, alive, dead or cooked, is never an offering, and none of them hunts the herd.
 Checked in the sources the same evening: nothing makes a Pale eat an animal; the feeding below knows people's remains and living people only.
 
+**They eat each other when nobody else is left (Jessie, 1 Jan 2027, a yes to the proposal).** The Pale are still people, so one of them feeds another. It is a last resort in lean times and not the usual thing, so that they still hold together. Not built yet: row 100 of the [work sheet](unfinished-work.md) builds it on the hunger (`PALE16`) and the feeding below.
+
+**Who lies there follows who lives there (Jessie, 1 Jan 2027).** "make sure that, the ones that are there are reflective of the population, and if there's nobody, like, most of the time they won't eat the originals, so like they won't start to see, like, settlers start to get eaten until settlers actually come." Then: "that cannibal system [...] where they eat each other if there's no food, I want that to reflect. So it should show pale ones wearing the specific clothing." And what it comes down to: "at the beginning of the game, there is no settlers. So most of the bodies that you see at the beginning are going to be other pale ones that they started to eat."
+
+- **From the start until the first settlers' ship has landed:** most bodies in and around the caves are Pale Ones whom other Pale Ones have eaten, in what they wore when they lived. They were Originals, so that is the grass skirt, the hide, the wrap. No settler and no Castilian clothes among the bodies, the old bones or the Pale Ones themselves. The living Originals are seldom taken.
+- **Once settlers have landed:** settlers are among the eaten, and later among the Pale, in shirt, shift and hose, in step with how many of them live on the island. Not all at once: those who lay there before stay who they were.
+- **A person the story names is the exception** (Íñigo de Varela, one of the six Castilians left on the beach fifty years before Mateo: [SECOND-SHIP.md](SECOND-SHIP.md)).
+- **One count for everybody:** `HH.paleMade16.crowd()` (`055zzzzzzze`, row 99 of the work sheet, on its branch until it is on main) gives the proportions and holds Castilians at nought until a ship has landed. Ask it instead of throwing a people yourself.
+
 ## Playing the loop
 
 With a knife equipped, interact with an adult person's remains and choose **Prepare the remains for a Pale**. Preparation takes time, uses the filmed tool-hand motion, and can be cancelled by moving or fighting. Partial preparation remains on the body; finishing makes it ready. The existing carry/set-down flow retains that state.
