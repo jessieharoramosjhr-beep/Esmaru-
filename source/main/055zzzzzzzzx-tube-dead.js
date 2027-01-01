@@ -18,13 +18,13 @@ HH.tubeDead16 = (() => {
   const M = { on: !/[?&]tubedead=off/.test(location.search) && !!HH.dead16, err: null, gen: -1, n: 0, laid: [] }; if (!M.on) return M;
   const bad = (w, e) => { if (!M.err) M.err = w + ' ' + String(e && e.stack || e).slice(0, 400); }, { sin, cos, hypot, atan2 } = Math, h = (a, b, c) => hash81(a, b, c), F = (x, y, z) => CAVEROCK16.floorAt(x, y, z);
   /* the floor of the cave near height f, where a body would lie still: no more than a hand's slope within r, no wall in the way; null if not */
-  const fl = (x, f, z) => F(x, f + 1.1, z) ?? F(x, f + .6, z) ?? F(x, f + 1.7, z) ?? F(x, f + 2.3, z), lie = (x, f, z, r, k2) => { const y = fl(x, f, z); if (y == null) return null; for (let k = 0; k < 6; k++) { const a = k * 1.0472, v = F(x + cos(a) * r, y + .5, z + sin(a) * r); if (v == null || Math.abs(v - y) > (.20 * (r / .55) + .06) * k2) return null; } return y; };
+  const fl = (x, f, z) => F(x, f + 1.1, z) ?? F(x, f + .6, z) ?? F(x, f + 1.7, z) ?? F(x, f + 2.3, z) ?? F(x, f + .1, z) ?? F(x, f - .4, z), lie = (x, f, z, r, k2) => { const y = fl(x, f, z); if (y == null) return null; for (let k = 0; k < 6; k++) { const a = k * 1.0472, v = F(x + cos(a) * r, y + .5, z + sin(a) * r); if (v == null || Math.abs(v - y) > (.20 * (r / .55) + .06) * k2) return null; } return y; };
   const lay = o => { o.cave = 'tube'; M.laid.push(HH.dead16.lay(o)); M.n++; };
   function bank(b, kind, q) { const at = (t, s) => [b.x + b.dx * t + b.px * s, b.z + b.dz * t + b.pz * s], along = atan2(b.dx, b.dz), sd = 700 + b.i * 13;
     /* the bank is rock and silt, not a table: the spot itself, then ever farther round it, until there is a level place of a metre */
     const put = (t, s, yaw, o) => { for (let q = 0, w = o.slope ? 1 : 0; q < 22 || !w++ && !(q = 0); q++) { const a = q * 2.4, r = .17 * Math.sqrt(q) * (q ? 1.25 : 0), [x, z] = at(t + cos(a) * r * 1.5, s + sin(a) * r), y = lie(x, b.f, z, o.pose === 'heap' ? .32 : o.pose === 'sit' ? .26 : .55, o.slope || (w ? 2.2 : 1)); if (y === null) continue; lay({ x, y, z, yaw, seed: sd + M.n, k: .94 + h(b.i, M.n, 3) * .1, ...o }); return true; } M.no++; return false; };
     if (kind === 'eaten') { put(.3, -.1, along + .4, { pose: 'back', state: 'fresh', flesh: .62, mess: .42, fall: .7 }); put(-1.9, .2, along - 1.1, { pose: 'side', state: 'fresh', flesh: .28, mess: .7, fall: 1 }); }
-    else if (kind === 'water') put(0, .95 - b.wide * .5, atan2(-b.px, -b.pz) + .3, { pose: 'back', state: 'river', mess: .12, sink: .035, slope: 5 }); /* head and chest on the silt, the legs under water */
+    else if (kind === 'water') put(0, 1.25 - b.wide * .5, atan2(-b.px, -b.pz) + .3, { pose: 'back', state: 'river', mess: .12, sink: .035, slope: 5 }); /* head and chest on the silt, the legs under water */
     else if (kind === 'heap') { put(.6, .7, along, { pose: 'heap', state: 'soil', people: 3, sink: .03 }); put(-1.3, .2, along + 1.4, { pose: 'back', state: 'soil', mess: .1, sink: .05 }); }
     else if (kind === 'sat') put(0, .9, atan2(-b.px, -b.pz), { pose: 'sit', state: 'dry', mess: .04 });
     else put(.1, 0, along + .5, { pose: 'side', state: 'soil', mess: .18, sink: .075 }); }

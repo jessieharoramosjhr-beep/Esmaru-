@@ -31,7 +31,7 @@ vec3 bnSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,
  float up=N.y*.5+.5,pore=smoothstep(.36,.22,c.z)*nr,crack=smoothstep(.075,.0,abs(b.z-.5))*smoothstep(.5,.62,a.z)*nr;vec3 al;float gl=.10;
  if(kd<.5){/* dry: pale, chalky on top, yellow-brown where it lay on the ground, cracked along the grain */al=mix(vec3(.245,.205,.145),vec3(.430,.385,.305),smoothstep(.30,.68,a.z*.6+b.z*.4));al=mix(al,vec3(.150,.108,.068),max(smoothstep(.62,.30,up+(a.z-.5)*.5)*.65,smoothstep(.57,.72,a.z)*.55));al*=1.-.55*crack-.28*pore;gl=.06;}
  else if(kd<1.5){/* soil: it takes the colour of the silt it lay in; crumbs of it stay in every hollow */al=mix(vec3(.098,.066,.042),vec3(.262,.196,.128),smoothstep(.26,.72,a.z*.55+b.z*.45));al=mix(al,vec3(.345,.285,.205),smoothstep(.60,.74,b.z)*.45);float cr=smoothstep(.42,.62,hol*1.1+(c.z-.5)*.5+(1.-up)*.30+(a.z-.5)*.4);al=mix(al,vec3(.062,.046,.033)*(.7+.6*c.z),cr*.85);al*=1.-.45*crack-.3*pore;gl=.05;}
- else if(kd<2.5){/* river: black-brown, rust in patches, the outer layer flaking off over paler bone */al=mix(vec3(.034,.024,.017),vec3(.105,.064,.036),smoothstep(.28,.70,b.z*.6+a.z*.4));al=mix(al,vec3(.205,.076,.022)*(.6+.8*b.z),smoothstep(.55,.70,a.z+(c.z-.5)*.15)*.80);float f=smoothstep(.655,.675,b.z*.75+a.x*.25);al=mix(al,vec3(.235,.180,.112)*(.7+.5*c.z),f*.75);al*=1.-.3*pore;gl=.42*(1.-f*.8);}
+ else if(kd<2.5){/* river: black-brown, rust in patches, the outer layer flaking off over paler bone */al=mix(vec3(.074,.052,.035),vec3(.205,.138,.082),smoothstep(.28,.70,b.z*.6+a.z*.4));al=mix(al,vec3(.290,.118,.040)*(.6+.8*b.z),smoothstep(.50,.66,a.z+(c.z-.5)*.15)*.80);float f=smoothstep(.655,.675,b.z*.75+a.x*.25);al=mix(al,vec3(.300,.232,.150)*(.7+.5*c.z),f*.75);al*=1.-.3*pore;gl=.20*(1.-f*.8);}
  else{/* fresh: ivory, greasy, pink where the vessels went in */al=mix(vec3(.330,.272,.190),vec3(.450,.400,.310),smoothstep(.3,.7,a.z*.5+b.z*.5));al=mix(al,vec3(.285,.165,.120),smoothstep(.58,.76,a.z)*.32);al*=1.-.3*pore;gl=.34;}
  if(tooth>.5){vec3 e=mix(vec3(.470,.420,.310),vec3(.260,.180,.095),smoothstep(.35,.7,b.z)*.7);al=mix(e,al,kd>1.5&&kd<2.5?.55:.18);gl=max(gl,.45);}
  al*=1.-.80*smoothstep(.15,.95,hol);float h1=0.;
@@ -72,7 +72,7 @@ vec3 bnSh16(vec3 w,vec3 n,vec3 V){vec3 s=vec3(0.);for(int i=0;i<3;i++){vec4 p=uL
     back: { root: [-PI / 2, 0], hip: [[.10, .16, .55], [.16, .10, .62]], knee: [.22, .12], sh: [[.05, .38, .2], [.0, .22, .1]], el: [.35, .9], pron: [1.2, .5], spine: [0, 0, 0], neck: [.10, .1, .5], foot: -.55 },
     side: { root: [-PI / 2, PI / 2 * .93], hip: [[1.75, .0, .0], [1.45, .06, .0]], knee: [2.15, 1.95], sh: [[.9, .1, 0], [1.25, .0, 0]], el: [2.05, 1.8], pron: [1.0, .8], spine: [.75, .1, .05], neck: [.45, .1, .0], foot: -.35 },
     front: { root: [PI / 2, 0], hip: [[-.02, .20, .3], [.35, .42, .5]], knee: [.10, .75], sh: [[.1, 1.7, .2], [-.1, .35, -.2]], el: [1.1, .4], pron: [1.4, 1.2], spine: [-.1, .06, 0], neck: [-.15, .15, 1.0], foot: -1.0 },
-    sit: { root: [-.55, 0], hip: [[1.05, .22, .45], [1.30, .12, .30]], knee: [.25, .95], sh: [[.12, .16, .2], [.20, .12, .1]], el: [.45, .7], pron: [1.0, .8], spine: [.55, .12, 0], neck: [.95, .35, .3], foot: -.5 } };
+    /* who sat down by a wall: the trunk has slid along it, and the head lies in the lap or beside it */ sit: { root: [-.98, 0], hip: [[1.05, .22, .45], [1.30, .12, .30]], knee: [.25, .95], sh: [[.12, .16, .2], [.20, .12, .1]], el: [.45, .7], pron: [1.0, .8], spine: [.50, .62, .15], neck: [1.15, .55, .3], foot: -.5 } };
   /* each entry: name, side (1 left, -1 right), place, turn, scale x y z, how loosely it is held */
   function body(o, out) { const Q = POSES[o.pose] || POSES.back, k = (o.k || 1) * .001, K = o.k || 1, sd = o.seed | 0, j = (i, a) => (h(i, sd, 611) - .5) * 2 * a, put = (n, s, p, R, g, sc) => { out.push({ n, s, p, R, g, k: K * (sc || 1) }); }, c = o.fall ?? 1;
     const R0 = mul(mul(ry(o.yaw || 0), rx(Q.root[0])), ry(Q.root[1])), P0 = [o.x, o.y + .11 * K, o.z], F = (R, p, x, y, z) => at(p, R, x * k, y * k, z * k);
@@ -163,7 +163,7 @@ vec3 fresh=mix(vec3(.30,.085,.062),vec3(.46,.20,.145),rim),old=mix(vec3(.50,.41,
   function draw() { M.drawn = 0; M.tick++; if (!M.ready || !M.on) return; if (WORK.length) work(); const L = M.sites; for (let i = 0; i < L.length; i++) { const o = L[i]; if (!o.D) { if (!o.busy && (o.x - camEx) ** 2 + (o.z - camEz) ** 2 < 900 && abs(o.y - camEy) < 14) { o.busy = 1; WORK.push([o, make(o)]); } continue; } show(o, 26); } }
   { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (running && !IN.on) try { draw(); } catch (e) { bad('draw', e); } return r; }; }
   { const was = drawBPOverlay; drawBPOverlay = function () { try { if (BEDS.length && !bmOn && !(typeof L116 !== 'undefined' && L116.refl)) beds(mVP); BEDS.length = 0; } catch (e) { bad('bed', e); } return was.apply(this, arguments); }; }
-  Object.assign(M, { bedShader: p => { bp = p; }, B, NAMES, POSES, make, ground, KINDS, now: o => { for (const _ of make(o)); return o; } });
+  Object.assign(M, { rows: k => { unpackR(k); return RR; }, B, NAMES, POSES, make, ground, KINDS, now: o => { for (const _ of make(o)); return o; } });
   return M;
 })();
 /* ===================== [BONES 16] END ===================== */
