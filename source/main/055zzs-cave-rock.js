@@ -236,7 +236,7 @@ float kind=texture2D(uRock,p.xz*.013+.61).g;vec3 mc=kind>.56?vec3(.50,.50,.45):k
 float crust=roof*smoothstep(.62,.9,h)*smoothstep(.5,.75,q.g);c=mix(c,vec3(.42,.40,.36),crust*.55*(1.-vSK.y));
 float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat);
 vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(.70,.42,.50);
-for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d),k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;vec3 l=d/r,lc=uPC[i].rgb;lc=mix(vec3(dot(lc,vec3(.35,.5,.15))),lc,.66)*k*2.5/(1.+.15*r*r);
+for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d),k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;vec3 l=d/r,lc=uPC[i].rgb;lc=mix(vec3(dot(lc,vec3(.35,.5,.15))),lc,1.)*k*2.5/(1.+.15*r*r);
 float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,18.)*.10*smo+pow(nh,140.)*1.6*wet*(1.-under)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
 if(under>.01){float ca=texture2D(uRock,p.xz*.33+uT*.021).g+texture2D(uRock,p.zx*.41-uT*.017).g;L*=.75+1.5*pow(clamp(1.-abs(ca-1.02)*3.4,0.,1.),3.);}
 L*=exp(-ex);bo*=exp(-ex);vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+bo*ao+sky*2.2+vec3(uAmb)*ao)+sp;

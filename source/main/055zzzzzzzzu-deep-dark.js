@@ -31,6 +31,8 @@ HH.deep16 = (() => {
   const UW = [.0035, .0085, .0075]; { const was = setFogU; setFogU = function (p, n, f, c) { if (M.k > .5) return P.headWater ? was.call(this, p, .3, 7.5, UW) : was.call(this, p, 7, 34, BLACK); return was.apply(this, arguments); }; } const BLACK = [.004, .0035, .0035];
   /* fires and lamps of the village above do not shine through sixteen metres of rock */
   HH.on('light116:lights', list => { if (M.k > .5 && list && list.length) { let n = 0; for (let i = 0; i < list.length; i++) { const l = list[i], X = floor(l.x), Z = floor(l.z); if (inB(X, 1, Z) && l.y < terrainHeights[X + Z * SX] - 1) list[n++] = l; } list.length = n; } return list; }, { id: 'claude1/deep16-lights', owner: 'claude1', order: 99490 });
+  /* the eye gets used to a flame: after a minute in the dark it no longer looks orange. For everything at once, so that hands, bones and rock stand in one light */
+  { const was = l116Lights; l116Lights = function () { const r = was.apply(this, arguments), k = M.k * .36; if (k > .01) { const C = L116.pc, n = L116.np; for (let i = 0; i < n; i++) { const o = i * 4, g = C[o] * .35 + C[o + 1] * .5 + C[o + 2] * .15; C[o] += (g - C[o]) * k; C[o + 1] += (g - C[o + 1]) * k; C[o + 2] += (g - C[o + 2]) * k; } } return r; }; }
   { let was = -1; HH.on('tick:after', () => { const w = M.k > .5 ? 1 : 0; if (w !== was) { was = w; const u = document.getElementById('under'); if (u) u.style.opacity = w ? '0' : ''; } }, { id: 'claude1/deep16-veil', owner: 'claude1', order: 160930 }); }
   { const was = render; render = function () { if (!(typeof L116 !== 'undefined' && L116.refl)) look(); return was.apply(this, arguments); }; }
 
@@ -96,7 +98,7 @@ void main(){vec3 V=uCam-vP;float D=length(V);V/=D;vec2 f=vF.xy;float fall=vF.w;v
 if(fall>.01){/* falling: white where it is torn, clear where it is whole */
 float side=dot(vP.xz,vec2(-f.y,f.x));float a=texture2D(uRock,vec2(side*.9+vP.x*.2,vA*.10-uT*.62)).g,b=texture2D(uRock,vec2(side*2.3+.3,vA*.22-uT*1.35)).g,c=texture2D(uRock,vec2(side*.5,vA*.05-uT*.9)).b;float torn=smoothstep(.42,.80,a*.55+b*.45+.22*c*fall);
 for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-vP;float r=length(d),q=clamp(1.-r/(uPL[i].w*2.6),0.,1.);L+=uPC[i].rgb*q*2.1/(1.+.28*r*r);}
-float al=fall*(.05+.80*torn*torn);vec3 col=sqrt(L*.16+uDay*.1)*(.18+.82*torn*torn);float fo=smoothstep(34.,12.,D);gl_FragColor=vec4(col*al*fo,al*fo);return;}
+float al=fall*(.01+.55*torn*torn);vec3 col=sqrt(L*.34+uDay*.1)*(.30+.90*torn);float fo=smoothstep(34.,12.,D);gl_FragColor=vec4(col*al*fo,al*fo);return;}
 vec2 run=vP.xz-f*uT*.34;vec2 n=sl(run,.13)*.9+sl(run*mat2(.8,.6,-.6,.8)-f*uT*.21,.41)*.55+sl(vP.xz*mat2(.6,-.8,.8,.6)+uT*.05,.95)*.22;n*=mix(1.7,1.,vF.z);
 for(int i=0;i<6;i++){vec2 d=vP.xz-uRg[i].xy;float r=length(d),t=uRg[i].z,w=uRg[i].w;if(w>.0){float x=(r-t*.55)*17.;n+=d/max(r,.03)*sin(x)*exp(-x*x*.05)*w*.10/(1.+r*1.5);}}
 vec3 N=normalize(vec3(-n.x*1.15,1.,-n.y*1.15));float under=uUnd;if(under>.5)N=-N;float nv=max(dot(N,V),.02);float F=.025+.975*pow(1.-nv,4.4);
