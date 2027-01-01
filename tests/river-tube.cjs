@@ -5,9 +5,9 @@
      jars     a full jar she kicks with X goes over by its own weight
      light    under the hole it is day at noon and dark at night; deep in the tube it is dark at noon
      look     pictures by torch and by day (qa/river-tube): look at them beside docs/research/RIVER-TUBE.md
-   Run from the repository root: SEED=905357006 node tests/river-tube.cjs   (PART=homes|walk|jars|light|look for one) */
+   Run from the repository root: SEED=905357006 node tests/river-tube.cjs   (PART=homes,light … for some of: homes walk jars light look) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.MUTE = process.env.MUTE ?? '1'; process.argv[2] = 'First Light';
-const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'river-tube'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART === p; fs.mkdirSync(OUT, { recursive: true });
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'river-tube'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART.split(',').includes(p); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + (e.stack || e.message).slice(0, 400); } }, s), J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
@@ -30,11 +30,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const homes = await J(`HH.caveHomes16.homes.map(p=>({x:p.cx,z:p.cz,y:p.y,r:p._ch.r,kind:p._ch.kind,a:p.visualYaw1,gap:p._ch.gap,half:p._ch.half,a0:p._ch.a0,a1:p._ch.a1}))`), fire = await J(`HH.caveHomes16.fire&&({x:HH.caveHomes16.fire.cx,z:HH.caveHomes16.fire.cz,y:HH.caveHomes16.fire.y})`);
   const at = (h, a, r) => { const c = Math.cos(h.a), n = Math.sin(h.a), X = Math.sin(a) * r, Z = Math.cos(a) * r; return [h.x + c * X + n * Z, h.z - n * X + c * Z]; };
 
+  /* what the button offers her down here: nothing that stands on the hillside above */
+  const offers = []; for (const h of homes) { await go(...at(h, h.gap, h.r * .2), h.x, h.z); await paint(4); offers.push(await J(`actionsFor().map(a=>a.n)`)); } console.log('    offers', JSON.stringify(offers));
   if (on('homes')) {
     console.log('   ', JSON.stringify(homes.map(h => [+h.x.toFixed(1), +h.z.toFixed(1), h.kind]))); ok(homes.length >= 3 && homes.filter(h => h.kind !== 2).length >= 2, homes.length + ' homes stand in the hall, and their hearth ' + (fire ? 'is there' : 'is MISSING')); ok(!!fire, 'they share one hearth');
-    ok(homes.every(h => h.a1 < 2.89 && h.a0 > -2.89), 'every wall runs into the rock on both sides');
+    const ends = await J(`HH.caveHomes16.homes.filter(p=>p._ch.kind!==2).map(p=>['a0','a1'].map(k=>{const a=p._ch[k],r=p._ch.r*1.15,A=p.visualYaw1,c=Math.cos(A),n=Math.sin(A),X=Math.sin(a)*r,Z=Math.cos(a)*r;return +CAVEROCK16.field(p.cx+c*X+n*Z,p.y+.4,p.cz-n*X+c*Z).toFixed(2)}))`);
+    ok(ends.every(e => e.every(v => v > .5)), 'every wall runs into the rock on both sides ' + JSON.stringify(ends));
     /* no stone without something under it: the stones of each home as they are built */
-    const hang = await J(`HH.caveHomes16.homes.map(p=>{const g=p._wk16.g,s={q:[]};HH.work16.kinds.cavehome16.build(s,g,p._wk16.sd??(p.id%97),()=>{});const L=[];for(const q of s.q){const o=q[1];if(o&&o.rx!==undefined&&o.ry!==undefined&&o.ry>.03&&o.rx<.6)L.push(o)}let n=0;for(const o of L){const lo=o.y-o.ry;if(lo-g(o.x,o.z)<.09)continue;let held=false;for(const u of L)if(u!==o&&Math.hypot(u.x-o.x,u.z-o.z)<(Math.max(u.rx,u.rz)+Math.max(o.rx,o.rz))*.9&&Math.abs(u.y+u.ry-lo)<.14)held=true;if(!held)n++}return[L.length,n]})`);
+    const hang = await J(`HH.caveHomes16.homes.map(p=>{const g=p._wk16.g,s={q:[],v(){}};HH.work16.kinds.cavehome16.build(s,g,p._wk16.sd??(p.id%97),()=>{});const L=[];for(const q of s.q){const o=q[1];if(o&&o.rx!==undefined&&o.ry!==undefined&&o.ry>.03&&o.rx<.6)L.push(o)}let n=0;for(const o of L){const lo=o.y-o.ry;if(lo-g(o.x,o.z)<.09)continue;let held=false;for(const u of L)if(u!==o&&Math.hypot(u.x-o.x,u.z-o.z)<(Math.max(u.rx,u.rz)+Math.max(o.rx,o.rz))*.9&&Math.abs(u.y+u.ry-lo)<.14)held=true;if(!held)n++}return[L.length,n]})`);
     console.log('    stones', JSON.stringify(hang)); ok(Array.isArray(hang) && hang.every(h => h[0] > 40 && h[1] <= 2), 'no stone of a wall hangs in the air');
     const T = await J(`(()=>{const T=HH.loose16.things,K=HH.loose16.KIND,o=[];for(let i=0;i<T.ST.length;i++){if(!T.ST[i])continue;const n=K[T.KD[i]].n,y=T.Y[i];for(const h of HH.caveHomes16.homes.concat(HH.caveHomes16.fire))if(h&&Math.hypot(T.X[i]-h.cx,T.Z[i]-h.cz)<2.4&&Math.abs(y-h.y)<1.5){const f=CAVEROCK16.floorAt(T.X[i],y,T.Z[i]);o.push([n,T.ST[i],f===null?9:+(y-f).toFixed(2),+(T.X[i]).toFixed(1),+(T.Z[i]).toFixed(1)]);break}}return o})()`);
     console.log('    things', JSON.stringify(T.map(t => t.slice(0, 3)))); const J2 = T.filter(t => t[0] === 'jar'); ok(J2.length >= 3 && J2.every(t => t[1] === 1), J2.length + ' jars stand still'); ok(T.every(t => t[2] > -.15 && t[2] < .5), 'everything stands on the floor'); ok(!T.some(t => /shard|sherd/.test(t[0])), 'nothing lies broken before she has been there');
@@ -56,15 +59,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   if (on('light')) {
     const k = async (x, z, y, t) => { await G(`(()=>{tod=${t};timeFrozen=true;window.__torch=0;TORCH16.snuff&&TORCH16.snuff();return 1})()`); await go(x, z, x + 1, z, y); for (let i = 0; i < 10; i++) { await paint(1); await page.waitForTimeout(90); } return J(`({k:+HH.deep16.k.toFixed(2),on:HH.deep16.day.on,lvl:+HH.deep16.day.lvl.toFixed(2),sun:+HH.deep16.day.sun.toFixed(2),n:L116.np,e:HH.deep16.err})`); };
-    const D = await J('(()=>{const d=HH.deep16.day;return{x:d.x,z:d.z,r:d.r,y0:d.y0,y1:d.y1}})()'), noon = await k(H.hall.x, H.hall.z, undefined, .5), night = await k(H.hall.x, H.hall.z, undefined, .02), R9 = await J('CAVES16.river.path?CAVES16.river.path[10]:null').catch(() => null);
+    const D = await J('(()=>{const d=HH.deep16.day;return{x:d.x,z:d.z,r:d.r,y0:d.y0,y1:d.y1}})()'), noon = await k(H.hall.x, H.hall.z, undefined, .3), night = await k(H.hall.x, H.hall.z, undefined, .8), R9 = await J('CAVES16.river.path?CAVES16.river.path[10]:null').catch(() => null);
     console.log('    hole', JSON.stringify(D), 'noon', JSON.stringify(noon), 'night', JSON.stringify(night)); if (H.hall.hole) { ok(noon.on && noon.n > 0 && noon.lvl > .5, 'at noon the day comes in through the hole'); ok(night.lvl < .2, 'at night it does not'); } ok(!noon.e && !night.e, 'no errors in the dark ' + (noon.e || night.e || ''));
   }
 
   if (on('look')) {
     await G('window.__torch=1'); const see = async (name, x, z, tx, tz, t, torch, pitch) => { await G(`(()=>{tod=${t};timeFrozen=true;window.__torch=${torch ? 1 : 0};if(!${torch ? 1 : 0})TORCH16.snuff&&TORCH16.snuff();return 1})()`); await go(x, z, tx, tz); await G(`P.pitch=${pitch ?? -.12}`); await page.waitForTimeout(500); for (let i = 0; i < 6; i++) { await paint(1); await page.waitForTimeout(80); } await shot(name, 3); };
-    const [hx, hz] = [H.hall.x + H.hall.px * 0, H.hall.z]; await see('1-the-hall-by-torch', hx - H.hall.px * 1.5, hz - H.hall.pz * 1.5, homes[1].x, homes[1].z, .5, true); await see('2-the-hall-at-noon', hx - H.hall.px * 1.5, hz - H.hall.pz * 1.5, homes[0].x, homes[0].z, .5, false);
-    for (const [i, h] of homes.entries()) { const [x, z] = at(h, h.gap, h.r + .9); await see('3-home-' + (i + 1), x, z, h.x, h.z, .5, true, -.30); } if (fire) await see('4-the-hearth', fire.x + H.hall.dx * 1.7, fire.z + H.hall.dz * 1.7, fire.x, fire.z, .5, true, -.5);
-    if (H.hall.hole) await see('5-under-the-hole', H.hall.x, H.hall.z, H.hall.hole.x + .5, H.hall.hole.z + .5, .5, false, .45);
+    const [hx, hz] = [H.hall.x + H.hall.px * 0, H.hall.z]; await see('1-the-hall-by-torch', hx - H.hall.px * 1.5, hz - H.hall.pz * 1.5, homes[1].x, homes[1].z, .3, true); await see('2-the-hall-at-noon', hx - H.hall.px * 1.5, hz - H.hall.pz * 1.5, homes[0].x, homes[0].z, .3, false);
+    for (const [i, h] of homes.entries()) { const [x, z] = at(h, h.gap, h.r + .9); await see('3-home-' + (i + 1), x, z, h.x, h.z, .3, true, -.30); } if (fire) await see('4-the-hearth', fire.x + H.hall.dx * 1.7, fire.z + H.hall.dz * 1.7, fire.x, fire.z, .3, true, -.5);
+    if (H.hall.hole) await see('5-under-the-hole', H.hall.x, H.hall.z, H.hall.hole.x + .5, H.hall.hole.z + .5, .3, false, .45);
   }
   const E = await J(`({homes:HH.caveHomes16.err,work:HH.work16.err,deep:HH.deep16.err,loose:HH.loose16.err,rock:CAVEROCK16.err,life:HH.tubeLife16&&HH.tubeLife16.err})`); console.log('   ', JSON.stringify(E)); ok(Object.values(E).every(e => !e), 'no errors in the cave\'s modules');
 

@@ -33,6 +33,8 @@ const ONELIGHT16 = (() => {
     for (let i = 0; i < 4; i++) { const u = a + (i & 1), v = b + (i >> 1), w = (i & 1 ? p : 1 - p) * (i >> 1 ? q : 1 - q); if (w < .001) continue; const c = over(u, v, at, e), g = c < 0 ? 1 + c : 1; room += w * g; if (c > 0) roof += w * c; if (u >= 0 && v >= 0 && u < SX && v < SZ) { const j = u + v * SX; if (topAny[j] >= e && topAny[j] > topOpq[j]) leaf += w * (c > 0 ? 1 - c : g) * sm((topAny[j] + 1 - at) / .8); } }
     if (room > .001) { roof /= room; leaf /= room; } if (roof > .001) { let n = 0; const u = Math.floor(x), v = Math.floor(z); for (let i = 0; i < 8; i++) n += Math.abs(over(u + RX[i], v + RZ[i], at, e)); o.roof = roof * (.4 + .075 * n); f = Math.min(f, Math.sqrt(Math.max(0, 1 - o.roof))); }
     f *= 1 - .38 * leaf; const R = HH.rooms16; if (R && R.within) { const k = R.within(x, y, z); if (k < .995) { o.k = k; o.warm = R.warm || 0; f = k * (1 - (1 - f) * sm((k - .55) / .45)); } }
+    /* under the hill the day comes in by a hole or a mouth and runs along the rock (055zzs bakes how far): whoever stands in the hall by the river, or a few steps inside a cave, has as much of it on them as the walls they stand by [G] */
+    if (f < .9 && y < (terrainHeights[Math.floor(x) + Math.floor(z) * SX] || 0) - 2 && typeof CAVEROCK16 !== 'undefined' && CAVEROCK16.dayAt) f = Math.max(f, Math.min(.9, 1.5 * CAVEROCK16.dayAt(x, y + 1, z)));
     o.f = f; return o; };
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */
   const OWN = { f: 1, k: 1, warm: 0, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
