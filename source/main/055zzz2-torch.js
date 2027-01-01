@@ -27,7 +27,7 @@ const TORCH16 = (() => {
   if (P.torch16 == null) P.torch16 = 0;
   let lit = false;
   const holding = () => { try { const h = held(); return !!(h && h.id === ID); } catch (_) { return false; } };
-  const isLit = () => lit && holding() && P.brand16 > 0;
+  const isLit = () => lit && holding() && P.brand16 > 0, inHand = () => holding() && !CB.holster && !(typeof SW119 !== 'undefined' && SW119.swim);
   function light(from) {
     if (!holding()) return; if (!(P.torch16 > 0)) P.torch16 = LIFE;
     try { CB.holster = false; } catch (_) {}
@@ -91,14 +91,14 @@ const TORCH16 = (() => {
   }, { id: 'lead/torch16:pose', owner: 'lead', order: 99481 });
 
   /* where the flame sits: the left hand, higher when raised (FIRE16 draws it there) */
-  const FL = { side: -1, y: 1.25 };
-  function flame() { FL.side = isLit() ? -1 : 1; FL.y = ST.raised && isLit() ? 2.15 : 1.25; return FL; }
+  const FL = { side: -1, y: 1.25, at: null };   /* at: where the wood of it ends, when it is drawn (055zzzzzzzzg, since 1 Jan 2027; before that it was a flame without a torch) */
+  function flame() { FL.at = isLit() && HH.tools16 && HH.tools16.torchAt ? HH.tools16.torchAt() : null; FL.side = isLit() ? -1 : 1; FL.y = ST.raised && isLit() ? 2.15 : 1.25; return FL; }
 
   HH.on('extSave:filter', function (d) { try { d.torch16 = { fuel: +(lit ? P.brand16 : P.torch16 || 0).toFixed(1) }; } catch (_) {} return d; }, { id: 'lead/torch16:save', owner: 'lead', order: 99480 });
   HH.on('extLoad:after', function (d) { try { lit = false; P.torch16 = d && d.torch16 ? +d.torch16.fuel || 0 : 0; } catch (_) {} }, { id: 'lead/torch16:load', owner: 'lead', order: 99480 });
   HH.on('startGame:before', function () { lit = false; P.torch16 = 0; ST.raised = false; }, { id: 'lead/torch16:reset', owner: 'lead', order: 99480 });
 
-  return { ID, ST, light, snuff, rt, raise, flame, holding, isLit, dark: () => holding() && !isLit(),
+  return { ID, ST, light, snuff, rt, raise, flame, holding, inHand, isLit, dark: () => holding() && !isLit(),
     state: () => ({ lit: isLit(), fuel: +(lit ? P.brand16 : P.torch16 || 0).toFixed(1), raised: ST.raised, n: inv[ID] | 0, made: ST.lit, out: ST.out, snuffed: ST.snuffed, arson: ST.arson }) };
 })();
 window.TORCH16 = TORCH16;

@@ -93,6 +93,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
     club: { yc: 0, r: [[-.08, .0172], [.28, .0214]], y0: -.08, y1: .28, mat: 4, col: [.42, .29, .15], bind: [-.045, .005, .0194, [.78, .68, .48]], skip: [[.038, .36, .038, .1, 0], [.045, .05, .045, -.02, 0]] },
     staff: { yc: 0, r: [[-.5, .0146], [1, .0142]], y0: -.5, y1: 1, mat: 4, col: [.42, .29, .15], bind: [-.075, -.025, .017, [.78, .68, .48]], skip: [[.03, 1.5, .03, .25, 0], [.038, .05, .038, -.05, 0]] },
     pole: { yc: 0, r: [[-.5, .0187], [-.3, .0165], [.95, .0151]], y0: -.36, y1: .95, mat: 4, col: [.46, .33, .18], skip: [[.032, .65, .032, .3, 0], [.041, .045, .041, -.02, 0]] },
+    torch: { yc: 0, r: [[-.15, .0180], [.2, .0180]], y0: -.15, y1: .2, mat: 4, col: [.35, .2, .11], skip: [] }, /* splits of pine heart tied together (055zzzzzzzzg) */
     bow: { yc: 0, r: [[-.055, .0166], [.055, .0166]], y0: -.055, y1: .055, mat: 5, col: [.3, .2, .12], skip: [] } /* a leather wrap round the riser */
   };
   const rAt = (g, y) => { if (g.bind && y >= g.bind[0] && y <= g.bind[1]) return g.bind[2]; const R = g.r; if (y <= R[0][0]) return R[0][1]; for (let i = 1; i < R.length; i++) if (y <= R[i][0]) { const k = (y - R[i - 1][0]) / (R[i][0] - R[i - 1][0]); return R[i - 1][1] + (R[i][1] - R[i - 1][1]) * k; } return R[R.length - 1][1]; };
@@ -616,7 +617,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
     const his = his16(), J = { his, side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || (his && his.J.hands && his.J.hands.sk) || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
       Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
-    J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; const w16 = g && pz.k === 'grip' && pz.ty !== 'bow' && HH.tools16 && HH.tools16.has ? cbWeapon() : null; J.tool16 = !!w16 && HH.tools16.has(w16); build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); } const held16 = J.tool16 && HH.tools16.view(G, w16, job.vb, Lt);
+    J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; const w16 = g && pz.k === 'grip' && pz.ty !== 'bow' && HH.tools16 && HH.tools16.has ? pz.ty === 'torch' ? held() : cbWeapon() : null; J.tool16 = !!w16 && HH.tools16.has(w16); build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); } const held16 = J.tool16 && HH.tools16.view(G, w16, job.vb, Lt);
     if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }
       H.dbg = { side, pose: pz.key, Gp: G.p, O: fr.O, L: fr.L, F: fr.F, D: fr.D, ad, nv, mn, mx, hmn: mn, hmx: mx, sunV: Lt.sunV, sunC: Lt.sunC, sky: Lt.sky, vis: H.vis }; }
     if (J.grip) { H.skip = held16 ? 1 : J.grip.skip; H.qa = { t: now, ty: pz.ty, side, ...J.qa, ang: Array.from(st.a).map(x => +x.toFixed(3)) }; }
@@ -702,13 +703,17 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     if (!H.on || H.failed || S.hands1214 === false) return; const now = performance.now() / 1000;
     if (H.act && now - H.act.t0 > H.act.dur) H.act = null;
     const mining = (inp.mine || actionMineBurst > 0) && tgt && !tgt.none && !tgt.prop && !CB.lock && !cbWeapon() && !cbBow();
-    const cargo = ACT.cur?.unloading18;
-    if (!cargo && !H.act && !mining) return;
+    const cargo = ACT.cur?.unloading18, torch = !cargo && HH.tools16 && HH.tools16.on && !HH.tools16.err && typeof TORCH16 !== 'undefined' && TORCH16.inHand();
+    if (!cargo && !H.act && !mining && !torch) return;
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); const q16 = HH.oneLight16 && HH.oneLight16.on ? HH.oneLight16.own() : null; gl.uniform1f(progE.u.uAmb, q16 ? amb * q16.k : amb);
     try { gl.uniform1f(progE.u.uSunF, q16 ? q16.f : sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
     setFogU(progE, 200, 400, fogCol);
     const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15], bob = Math.sin(P.bob || 0) * .01; let p, r, k, el = [.1, -.22, -.22], key;
+    /* the torch, in her left hand, out to the side so that she is not blinded by it; LT lifts it over her head (055zzz2) */
+    if (torch) { const t = now, up = H.tUp = (H.tUp || 0) + ((TORCH16.ST.raised ? 1 : 0) - (H.tUp || 0)) * (1 - Math.exp(-6 * Math.min(.1, Math.max(0, now - (H.tT || now))))), run = Math.min(1, Math.hypot(P.vx || 0, P.vz || 0) / 4), b = Math.sin((P.bob || 0) + .9), sw = H.sway || [0, 0]; H.tT = now;
+      const q = [-.215 + .02 * up + sw[0] * .3 + .004 * Math.sin((P.bob || 0) * .5) * run, -.225 + .185 * up + .012 * b * run + .0024 * Math.sin(t * 1.3) + sw[1] * .25, .475 + .03 * up], e = [-.24 + .10 * up + .012 * Math.sin(t * 1.05) + .03 * b * run - sw[1] * .8, .15 + sw[0] * .8, .16 + .01 * Math.sin(t * .8)], g = { p: q, R: vmEuler(e[0], e[1], e[2]) };
+      vmHand105(g, -1, skin, vb, { k: 'grip', key: 'grip:torch', ty: 'torch', g: GRIPS.torch }); vmArm(g.p, -1, [-.10, -.22, -.24], skin, sleeve, cuff, vb); if (!H.act && !mining) return; }
     if (cargo || (H.act && H.act.k === 'reach')) {
       const q = cargo ? (ACT.cur.t % 2) * .5 : (now - H.act.t0) / H.act.dur;
       key = cargo ? 'handoff' : 'reach';
