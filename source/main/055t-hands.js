@@ -368,7 +368,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = q16 ? HH.oneLight16.sun(q16.f, H.vis) : sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
       bl = q16 ? q16.bl : bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
     /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
-    const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
+    const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day), tor = typeof TORCH16 !== 'undefined' && TORCH16.isLit() && !vb.origin ? (.62 + .05 * Math.sin(now * 11) * Math.sin(now * 4.3 + 1)) * (1 - .7 * day) : 0;   /* and the torch in her own hand, a forearm away from it */
     const E = [sk.sc[0] * sk.lvl * sunF, sk.sc[1] * sk.lvl * sunF, sk.sc[2] * sk.lvl * sunF], w16 = q16 ? q16.warm : 0, T16 = q16 && typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on ? TLIGHT16.M : null;
     const night = T16 ? T16.dim : 0; if (night > 0) grey(E, night);   /* by night an eye makes out little colour, and nothing round her is painted blue any more (031, 055zzzzzy): hand and pole were */
     if (w16 > 0) { E[0] += w16; E[1] += w16 * .60; E[2] += w16 * .33; }   /* in a room, what the clay sends back of its fire */
@@ -379,7 +379,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const fl = q16 ? amb * q16.k * (.72 + .28 * H.vis) * (.75 + .25 * sm(.40, .85, sk.lvl)) : 0, ex = T16 ? Math.max(1, T16.ex / 1.25) : 1, bE = blE * ex;
     return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0] * ex, E[1] * k * sc[1] * ex, E[2] * k * sc[2] * ex],
       sky: [Math.max(E[0] * kS * .9, .82 * fl) * ex, Math.max(E[1] * kS * .98, .90 * fl) * ex, Math.max(E[2] * kS * 1.1, 1.06 * fl) * ex], gnd: [Math.max(E[0] * .15 * 1.04, .43 * fl) * ex, Math.max(E[1] * .15 * 1.0, .42 * fl) * ex, Math.max(E[2] * .15 * .8, .38 * fl) * ex],
-      bl: [bE, bE * .74, bE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
+      bl: [bE + tor, bE * .74 + tor * .66, bE * .44 + tor * .36], blV: tor > bE ? [.05, .97, .22] : [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
   }
 
   /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
@@ -713,7 +713,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     /* the torch, in her left hand, out to the side so that she is not blinded by it; LT lifts it over her head (055zzz2) */
     if (torch) { const t = now, up = H.tUp = (H.tUp || 0) + ((TORCH16.ST.raised ? 1 : 0) - (H.tUp || 0)) * (1 - Math.exp(-6 * Math.min(.1, Math.max(0, now - (H.tT || now))))), run = Math.min(1, Math.hypot(P.vx || 0, P.vz || 0) / 4), b = Math.sin((P.bob || 0) + .9), sw = H.sway || [0, 0]; H.tT = now;
       const q = [-.215 + .02 * up + sw[0] * .3 + .004 * Math.sin((P.bob || 0) * .5) * run, -.225 + .185 * up + .012 * b * run + .0024 * Math.sin(t * 1.3) + sw[1] * .25, .475 + .03 * up], e = [-.24 + .10 * up + .012 * Math.sin(t * 1.05) + .03 * b * run - sw[1] * .8, .15 + sw[0] * .8, .16 + .01 * Math.sin(t * .8)], g = { p: q, R: vmEuler(e[0], e[1], e[2]) };
-      vmHand105(g, -1, skin, vb, { k: 'grip', key: 'grip:torch', ty: 'torch', g: GRIPS.torch }); vmArm(g.p, -1, [-.10, -.22, -.24], skin, sleeve, cuff, vb); if (!H.act && !mining) return; }
+      vmHand105(g, -1, skin, vb, { k: 'grip', key: 'grip:torch', ty: 'torch', g: GRIPS.torch }); vmArm(g.p, -1, [-.10, -.22, -.24], skin, sleeve, cuff, vb); if (!H.act && !mining) { if (TORCH16.isLit()) { flush(); FL16.hand(mVP); } return; } }
     if (cargo || (H.act && H.act.k === 'reach')) {
       const q = cargo ? (ACT.cur.t % 2) * .5 : (now - H.act.t0) / H.act.dur;
       key = cargo ? 'handoff' : 'reach';
