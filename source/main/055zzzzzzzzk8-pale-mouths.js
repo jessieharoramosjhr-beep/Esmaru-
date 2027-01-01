@@ -174,6 +174,7 @@ HH.paleMouths16 = (() => {
     try { if (typeof PALE_FEEDING !== 'undefined' && PALE_FEEDING.active.has(e)) { t.w = max(0, t.w - dt * 1.4); t.st = 'rest'; return PALE_FEEDING.control(e, d, dx, dz, dt, lit, day) || think(this, arguments, t, e, d, dx, dz, dt, lit, day); } return think(this, arguments, t, e, d, dx, dz, dt, lit, day); } catch (x) { bad('brain', x); return brain.apply(this, arguments); }
   };
   function think(me, args, t, e, d, dx, dz, dt, lit, day) {
+    /* not there to be seen yet: time stands still for them */ if (d < 30 && HH.paleMade16 && HH.paleMade16.unseen && HH.paleMade16.unseen(e)) { e.hostile = false; still(e); return; }
     const m = M.mouths[t.m], night = phNight(), pal = friend(e), mind = t.mind ?? (t.mind = mindOf(e)), from = hypot(e.x - m.x, e.z - m.z); e.fade = 0; t.t -= dt; if (t.mad > 0) t.mad -= dt;
     if ((e.prov > 0 || e.hurt > 0) && t.st !== 'hunt') { t.mad = 14; t.st = 'wake'; t.wake = min(t.wake || .3, .3); rouse(m, e, 9, 'hurt'); }
     if (pal && !(t.mad > 0)) { if (t.st === 'hunt' || t.st === 'wake' || t.st === 'edge') t.st = 'watch'; }

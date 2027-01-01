@@ -8,6 +8,7 @@
      caves   nothing hollow beside the passage of a sea cave is left open, its floor is black sand, and no grey block stands in it
    Run from the repository root: node tests/dry-coast.cjs   (PART=place|year|use|stop|words|caves) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006'; process.argv[2] = 'First Light';
+/* the Pale who sleep at the cave mouths (055zzzzzzzzk8) stay away here: the verode grows before their doors, and who is set down among them with a hatchet to pick it is hunted, as it should be, and then nothing else can be tried */ process.env.QS = process.env.QS || '?palemouths=off';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dry-coast'), ASKED = (process.env.PART || 'all').split(','), on = p => ASKED[0] === 'all' || ASKED.includes(p); fs.mkdirSync(OUT, { recursive: true });
 setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 700000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

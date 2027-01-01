@@ -201,6 +201,8 @@ const PALEMADE16 = (() => {
   /* and not in an old body while the new clothes are still being cut (until 1 Jan 2027 that was how it went for everybody: `dressed`, 055zzz7d; the dead at the mouths lay there in the old one for minutes). Who was seen from
      afar already stays as they are until the change can be made; who is first met close by is not seen until they are whole. Jessie, 31 Dec 2026: "I don't want any of the pale ones having any of the old models" */
   const MET = new WeakMap(); api.hid = 0;
+  /* who is being made and for that while is not drawn, though they stand before her: they must not hunt her either (1 Jan 2027: seen from the torch's side there was only the shadow of one) */
+  api.unseen = e => { const q = e && e.cdna && MET.get(e.cdna); return !!q && q.t > 0 && performance.now() - q.t < 20000; };
   { const d0 = drawHumanMesh; drawHumanMesh = function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts) {
     if (dn && dn.cann && dn.face16 && usable() && !(opts && (opts.armsOnly63 || opts.legsOnly1411 || opts.viewmodel63)) && MD.files() >= 0) try {
       const d = Math.hypot(x - camEx, z - camEz), G = window.GARB16; let q = MET.get(dn); if (!q) MET.set(dn, q = { far: false, t: 0 });
