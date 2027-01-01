@@ -100,7 +100,7 @@ const PEOPLE16 = (() => {
      way, never someone nearer than the newcomer, and never her family while they sit at supper. */
   const room = () => low() ? 7 : 14, reach = () => low() ? 26 : 46; let looked = 0, eyeX = 1e9, eyeZ = 0, want = null, wantD = 0, busy = 0, kept = 0, table = false;
   const wear = n => { if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); };
-  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
+  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && !e.own && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
   function weigh(dn, x, z, dead) {
     const d = dn ? Math.hypot(x - camEx, z - camEz) : 1e9; if (d > reach()) return; const f = PEOPLEHAIR16.fileOf(dn); if (!f || !OWN.has(f)) return; const e = api.sets.get(f);
     if (e && e.state) { if (d < e.d) e.d = d; if (e.state === 1) e.used = performance.now(); } else if (!dead && d < wantD) { want = f; wantD = d; }
@@ -110,7 +110,9 @@ const PEOPLE16 = (() => {
     const now = performance.now(); want = null; wantD = 1e9; busy = 0; for (const e of api.sets.values()) { e.d = now - e.drawn < 700 ? e.at : 1e9; if (e.state === 2) busy++; }   /* whoever was drawn a moment ago counts, listed below or not */
     if (typeof ents !== 'undefined') for (const e of ents) if (e && e.type === 'villager' && e.v) weigh(e.v.dna, e.x, e.z, e.dead);
     if (typeof C117 !== 'undefined' && C117.cast) for (const a of C117.cast) weigh(a.dna, a.x, a.z);
+    if (api.near16) api.near16(reach());   /* the Pale (055zzzzzzze): they are not villagers, and are made and not fetched */
     if (want && !busy && !coming && space(wantD)) { get(want); wear(want); }
+    if (api.make16) api.make16(space);
     if (kept) { const t = !!document.getElementById('table16'); if (table && !t || !t && now - kept > 60000) release(); table = t; }
   };
 
@@ -241,6 +243,7 @@ const PEOPLE16 = (() => {
     const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
     e.fitting = HANDSKIN.fitting({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); return fitOn(e, ms);
   }
+  api.fineAt = 1.7;   /* metres: nearer than this the whole skin is drawn, further off the thinned one */
   api.late = 0;   /* hands made while their owner was already drawn */
   function fitOn(e, ms) { if (!ms) api.late++; const end = ms ? performance.now() + ms : Infinity; let r; do r = e.fitting.next(); while (!r.done && performance.now() < end); if (!r.done) return null; e.fitting = null; const h = r.value; if (h) { h.lead = true; e.hands = h; } return e.hands; }
   /* true: this model's hands are still to be made and can be. D: the measures of whoever wears it; with ms: works on them for about so long */
@@ -252,7 +255,7 @@ const PEOPLE16 = (() => {
     let R = state.get(dn); if (!R) { R = { face: LS.face(), dirt: 0, blood: 0, wet: 0, n: 0 }; state.set(dn, R); }
     if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt') * (1 - (J.clean || 0)); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
     const look = LS.read(R.face, dn, !!(opts && opts.talk), now); if (J.rest) { const q = Math.max(0, 1 - Math.abs(look.browIn) * 2 - Math.max(0, -look.smile) * 2 - Math.max(0, look.smile)); look.smile += J.rest[0] * q; look.brow += J.rest[1] * q; look.browIn += J.rest[2] * q; }   /* rest: how he looks when nothing moves him; a face at rest is not always nought of everything */
-    const far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
+    const far = dist > api.fineAt, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); let old3 = null; gl.disable(gl.CULL_FACE);
     try {
       const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); const BJ = e.Ox && typeof BODYJOINT16 !== 'undefined' ? BODYJOINT16 : null; if (BJ) { gl.uniform3fv(u['uOx[0]'], e.Ox); BJ.write(e, null); } rig97Upload(pr); if (BJ) BJ.back(); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
@@ -263,7 +266,8 @@ const PEOPLE16 = (() => {
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
-      const head = far ? J.farHead : J.head, all = far ? J.far : J.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? e.fb : e.ib); gl.uniform1f(u.uRough, .5);
+      if (e.pb && typeof MADEDRAW16 !== 'undefined') MADEDRAW16.bind(a, e);   /* someone made of parts (055zzz7g): places and normals of their own over what everybody shares */
+      const cw = e.wear16 || J, head = far ? cw.farHead : cw.head, all = far ? cw.far : cw.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? (e.wear16 || e).fb : (e.wear16 || e).ib);   /* wear16: without the skin that is under their clothes */ gl.uniform1f(u.uRough, .5);
       gl.uniform1f(u.uKind, 0); const rel = e.bend && u.uBody16; if (rel) gl.uniform4f(u.uBody16, -1, 1, 0, 0);   /* -1: the head of such a body, so dirt lies on it as on the neck below; without it the two met in a ragged line */ gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]);
       if (rel) { gl.uniform4f(u.uBody16, 1, 1, e.grain ? 1 : 0, low() ? 0 : 1); gl.uniform1i(u.uBrdT, 3); gl.activeTexture(gl.TEXTURE3); old3 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, e.grain || e.bend); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.bend); gl.activeTexture(gl.TEXTURE0); }
