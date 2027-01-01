@@ -129,7 +129,7 @@ const CAVEROCK16 = (() => {
         tri(c0, c1, c2, dx, dy, dz); tri(c0, c2, c3, dx, dy, dz); used[c0] = used[c1] = used[c2] = used[c3] = 1; quads++; } } }
     /* vertices: position, normal, lean of colour, daylight, kind (0 rock, 1 drip), shade, how deep under the stream (negative: above it) */
     const nv = P.length / 3, out = []; const tmp = [0, 0, 0], D16 = HH.deep16 && HH.deep16.water ? HH.deep16 : null; if (D16) { yield; D16.water(K, x0, z0, y0, y1); yield; }
-    const lvl = (x, z) => D16 ? D16.levelBy(K, x0, z0, x, z) : -99;
+    const lvl = (x, z) => { const l = D16 ? D16.levelBy(K, x0, z0, x, z) : -99; return l > -90 ? l : D16 && D16.levelNear ? D16.levelNear(x, z) : l; };   /* beside the water, and, where the bank is wide, what the stream stands at there */
     const aoAt = (px, py, pz, nx2, ny2, nz2) => 1 - .55 * clamp01(sbAt(px + nx2 * .8, py + ny2 * .8, pz + nz2 * .8) * 1.5) - .3 * clamp01(sbAt(px + nx2 * 1.7, py + ny2 * 1.7, pz + nz2 * 1.7) * 1.4);
     const skyAt = (px, py, pz, nx2, ny2, nz2) => { const X = Math.floor(px + nx2 * .6), Y = Math.floor(py + ny2 * .6), Z = Math.floor(pz + nz2 * .6); if (!inB(X, Y, Z)) return 0; const d = api.sky.get(IDX(X, Y, Z)); return d == null ? 0 : Math.exp(-d / 4.5); };
     for (let v = 0; v < nv; v++) { if (!(v & 31)) yield; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], nx2 = NRM[v * 3], ny2 = NRM[v * 3 + 1], nz2 = NRM[v * 3 + 2], sk = used[v] ? skyAt(px, py, pz, nx2, ny2, nz2) : 0;
@@ -230,14 +230,21 @@ vec3 q=texture2D(uRock,ux*.31).rgb*w.x+texture2D(uRock,uy*.31).rgb*w.y+texture2D
 /* what the water does: black and slick where it splashes, a pale line of lime where it once stood, the flame's light lost in it below */
 float dw=vSK.w+(q.g-.5)*.14+(h-.5)*.05,wet=smoothstep(-.34,-.04,dw),under=smoothstep(-.01,.03,dw);float ring=smoothstep(-.62,-.47,dw)*(1.-smoothstep(-.42,-.33,dw))*smoothstep(.35,.62,h*.5+q.r*.6);
 c=mix(c,vec3(.46,.43,.37),ring*.55*(1.-fl));c*=1.-.52*wet;c=mix(c,vec3(.085,.070,.050)*(.6+.8*h),under*fl*.55);
+/* what the stream let fall: brown silt and black sand with small stones in it, wherever the ground is flat on its bed and a forearm above it. It fills the low places first, and stones show in patches (1 Jan 2027) */
+float si=smoothstep(.58,.84,N.y)*smoothstep(-.86,-.46,vSK.w+(q.g-.5)*.5);si=smoothstep(.34,.60,si*1.15+(.5-h)*.45+(q.r-.5)*.35)*step(.02,si);
+if(si>.01){float gr=smoothstep(.44,.60,texture2D(uRock,p.xz*.17+.3).g+(q.r-.5)*.3)*.75+.10,pf=smoothstep(8.,3.5,dist);vec2 g=p.xz*15.,gi=floor(g),gf=g-gi;vec3 pn=vec3(0.),pc=vec3(.1);float top=0.,sh=1.;
+if(pf>.01)for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j)),id=mod(gi+o,61.);vec3 r=fract(sin(vec3(dot(id,vec2(12.71,31.17)),dot(id,vec2(26.95,18.33)),dot(id,vec2(41.92,37.19))))*437.585);if(fract(r.x*7.3+r.z*3.1)>gr)continue;vec2 d=gf-o-.2-.6*r.xy+(vec2(h,q.r)-.5)*.16;float an=r.z*6.3,ca=cos(an),sa=sin(an);d=vec2(ca*d.x-sa*d.y,(sa*d.x+ca*d.y)*(1.15+.6*r.y));float R=.11+.36*r.z*r.z*r.z*(.5+r.x),l=length(d)/R;l=mix(l,max(abs(d.x)+abs(d.y)*.5,abs(d.y)+abs(d.x)*.35)/R*.92,.35+.5*r.y);sh=min(sh,smoothstep(.7,1.75,l));
+if(l<1.){float z=sqrt(1.-l*l)*R;if(z>top){top=z;vec2 dd=vec2(ca*d.x+sa*d.y,-sa*d.x+ca*d.y);pn=vec3(dd.x,z*1.25+R*.12,dd.y);float k=fract(r.y*5.7+r.x);pc=k<.55?vec3(.046,.042,.039):k<.86?vec3(.083,.073,.062):k<.96?vec3(.098,.058,.040):vec3(.150,.130,.104);pc*=(.7+.5*r.x)*(.7+.6*q.g);}}}
+vec3 sc=mix(vec3(.070,.053,.037),vec3(.135,.106,.075),smoothstep(.3,.7,q.g*.6+H*.4))*(.82+.36*q.r);vec3 gt=texture2D(uRock,p.xz*2.7).rgb;sc*=.78+.44*gt.r;sc=mix(sc,vec3(.040,.036,.033),smoothstep(.60,.72,gt.g)*.6*pf);vec3 sn=normalize(N+tilt*.22+vec3(gt.r-.5,0.,gt.g-.5)*.5*pf+vec3(q.r-.5,0.,h-.5)*.35);sc*=mix(1.,.45+.55*sh,pf);if(top>0.){sc=mix(sc,pc*(.8+.4*h),pf);sn=normalize(mix(sn,normalize(normalize(pn)+tilt*.5),pf*.85));}
+sc*=1.-.50*wet;c=mix(c,sc,si);n=normalize(mix(n,sn,si));}
 /* the living film of the dark: colonies of a pinhead that grow together into mats, yellow, white and seldom red, on walls and roof that stay damp (Cueva del Viento) */
 float reg=texture2D(uRock,p.xz*.021+p.y*.013+.13).g,zone=smoothstep(.56,.72,reg)*(1.-fl)*(1.-vSK.x)*(1.-smoothstep(-.5,-.2,dw));float dots=q.r*.55+h*.30+q.g*.25;float mat=zone*smoothstep(.72-.42*zone*smoothstep(.55,.75,q.g+.12*h),.80,dots);
 float kind=texture2D(uRock,p.xz*.013+.61).g;vec3 mc=kind>.56?vec3(.50,.50,.45):kind<.36?vec3(.36,.13,.07):vec3(.50,.39,.10);c=mix(c,mc*(.55+.6*h),mat*.86);
 float crust=roof*smoothstep(.62,.9,h)*smoothstep(.5,.75,q.g);c=mix(c,vec3(.42,.40,.36),crust*.55*(1.-vSK.y));
-float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat);
+float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat)*(1.-.7*si);
 vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(.70,.42,.50);
 for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d),k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;vec3 l=d/r,lc=uPC[i].rgb;lc=mix(vec3(dot(lc,vec3(.35,.5,.15))),lc,1.)*k*2.5/(1.+.15*r*r);
-float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,18.)*.10*smo+pow(nh,140.)*1.6*wet*(1.-under)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
+float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,18.)*.10*smo+pow(nh,140.)*1.6*wet*(1.-under)*(1.-.65*si)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
 if(under>.01){float ca=texture2D(uRock,p.xz*.33+uT*.021).g+texture2D(uRock,p.zx*.41-uT*.017).g;L*=.75+1.5*pow(clamp(1.-abs(ca-1.02)*3.4,0.,1.),3.);}
 L*=exp(-ex);bo*=exp(-ex);vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+bo*ao+sky*2.2+vec3(uAmb)*ao)+sp;
 /* a film's answer to so little light: it opens up, and what is near the flame does not burn out */

@@ -82,7 +82,7 @@ HH.bodies16 = (() => {
     off = null;
   }
   const NEED = [];
-  function drop(r) { if (r.bones) { r.bones.out = 1; r.bones = null; } const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } if (IB82.q[r.name]) IB82.q[r.name].n = 0; r.name = ''; r.J = null; }
+  function drop(r) { if (r.bones) { HH.dead16.lose(r.bones); r.bones = null; } const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } if (IB82.q[r.name]) IB82.q[r.name].n = 0; r.name = ''; r.J = null; }
   function bonesFor(p, r) { /* after the body is drawn its joints stand in HM.w */
     const J = capture(); if (!J) return; const D = HH.dead16;
     /* since 1 Jan 2027 the bones are the sculpted ones (055zzzzzzzzw): worked out anew when it has gone a stage further, or was moved */
