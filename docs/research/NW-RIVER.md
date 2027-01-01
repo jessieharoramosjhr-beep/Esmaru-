@@ -25,3 +25,9 @@
 [S] Two other fauna references set limits. The [native Gallotia galloti galloti record](https://www.biodiversidadcanarias.es/biota/especie/V00113?lang=es) concerns a particular subspecies. The [Cueva del Viento guide, p.64](https://www.gobiernodecanarias.org/medioambiente/descargas/publicaciones/La_cueva_del_Viento.pdf#page=64) shows the cave planthopper Tachycixius lavatubus feeding on roots penetrating the tube.
 
 [G] Do not transfer an island-specific lizard population or a specialised cave endemic here by default. Use the evidence for roots where the roof is shallow. Keep green leaves in daylight. No stocked fish, ornamental pond lilies or imported riverbank planting.
+
+### Evidence from occupation deposits
+
+[S] The [La Cerera excavation, Gran Canaria, charcoal study p.310](https://descargas.grancanaria.com/cultura/patrimonio_historico/n9-yac-arq-cerera.pdf#page=310) records Salix canariensis among the frequent taxa from a study of 3,543 charcoal fragments. These were domestic fires. This is stronger than a modern map alone for placing the tree in an Indigenous-period setting, without telling us where the fuel was gathered.
+
+[S] [La Palma, archaeological discussion p.11](https://revistas.ucm.es/index.php/GERI/es/article/download/GERI0202120315A/14291#page=11) reports Gallotia remains concentrated around the start of human occupation and warns about later intrusions at other sites. Keep the existing game's lizards. This does not establish the subspecies, size or density at a river in 1495.
