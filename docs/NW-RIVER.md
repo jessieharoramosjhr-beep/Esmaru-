@@ -53,3 +53,5 @@ Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog re
 2027-01-01 02:12 UTC · Integrated main 5b9f9cd0 locally. Added willow switches, root fans, maidenhair, darter and wet rock. First Studio macro 16-darter. Bundle and ford tests passed. Still checking arch lighting, tube, movement and weather.
 
 2027-01-01 02:16 UTC · Continuous controller replay passed 103.2 m from 135,129 to 85,54 in 2490 steps, dry and grounded. Mesh scale, approach, recovery, weather and terrain edit tests passed. Next address tube water and arch planting.
+
+2027-01-01 02:20 UTC · Integrated the continuous sill, fracture shading, exposed fern pockets and lower freshwater skin. Main build and water continuity tests passed. Repeated pad test at 109,77 passed all 432 steps. Checking the inside view back out and new close views.

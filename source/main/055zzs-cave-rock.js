@@ -196,26 +196,39 @@ const CAVEROCK16 = (() => {
     api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
 void main(){vP=aPos;vN=aNor;vC=aCol;vSK=aSK;gl_Position=uVP*vec4(aPos,1.);}`,
 `precision highp float;/* nolight116: the cave rock is lit here, by the lights under the rock only */
-uniform sampler2D uRock;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
+uniform vec4 uReach16;uniform vec2 uFloor16;uniform sampler2D uRock;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
 const float E=1./256.;
 float kn(vec2 u){return texture2D(uRock,u).r;}
 void main(){vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.),wall=1.-max(roof,fl);
 vec3 w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;float s=.42;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
 float hx=kn(ux),hy=kn(uy),hz=kn(uz);vec2 gx=vec2(kn(ux+vec2(E,0.))-hx,kn(ux+vec2(0.,E))-hx),gy=vec2(kn(uy+vec2(E,0.))-hy,kn(uy+vec2(0.,E))-hy),gz=vec2(kn(uz+vec2(E,0.))-hz,kn(uz+vec2(0.,E))-hz);
 float h=hx*w.x+hy*w.y+hz*w.z;
+// The lower tube stays level from the sump until just short of the
+// spring. Read the generated endpoints, including on other seeds.
+vec2 reach=uReach16.zw-uReach16.xy;
+float along=clamp(dot(p.xz-uReach16.xy,reach)/max(1.,dot(reach,reach)),0.,1.);
+float tube=step(.5,uFloor16.x)*(1.-smoothstep(4.,7.,length(p.xz-uReach16.xy-along*reach)));
+float level=mix(uFloor16.x,uFloor16.y,smoothstep(.76,1.,along));
+float tide=p.y-level+.13*(h-.5);
+float damp=tube*(1.-smoothstep(.04,.91,tide));
 vec3 pa=texture2D(uRock,ux*.19).rgb*w.x+texture2D(uRock,uy*.19).rgb*w.y+texture2D(uRock,uz*.19).rgb*w.z;float big=pa.g;
 vec2 ru=p.xz*vec2(.11,.37)+vec2(big*.9,big*.35);float rope=texture2D(uRock,ru).b;
 float rough=mix(.3,1.15,smoothstep(.25,.75,big));float depth=(.045*(1.-.8*fl)+.1*roof+.03*wall)*rough*(1.-.6*vSK.y);
-vec3 grad=w.x*vec3(0.,gx.y,gx.x)+w.y*vec3(gy.x,0.,gy.y)+w.z*vec3(gz.x,gz.y,0.);grad/=E;grad*=s;
+depth*=1.-.58*tube;vec3 grad=w.x*vec3(0.,gx.y,gx.x)+w.y*vec3(gy.x,0.,gy.y)+w.z*vec3(gz.x,gz.y,0.);grad/=E;grad*=s;
 float r2=texture2D(uRock,ru+vec2(E,0.)).b-rope,r3=texture2D(uRock,ru+vec2(0.,E)).b-rope;
 vec3 n=normalize(N-depth*grad-fl*.08*vec3(r2*.11,0.,r3*.37)/E);
 vec3 c=vC*(.78+.5*big);c*=mix(.5+.8*h,1.,vSK.y*.5);c*=1.+fl*(.45*rope-.2);
 c=mix(c,vec3(.52,.5,.45),roof*smoothstep(.55,.85,h)*smoothstep(.35,.7,big)*.75*(1.-vSK.y));
 float ao=vSK.z*(.55+.45*smoothstep(.05,.45,h));
+// Damp foot, broken evaporation line and a narrow glint on wet basalt.
+c=mix(c,c*vec3(.48,.59,.68),damp);
+c+=tube*vec3(.06,.052,.045)*smoothstep(.35,.7,big)*(1.-smoothstep(.025,.135,abs(tide-.24)));
 vec3 V=normalize(uCam-p);vec3 L=vec3(0.);float gloss=(.25+.6*wall+.3*vSK.y)*(.4+.6*h);
 for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d);float R=uPL[i].w*2.6;float a=clamp(1.-r/R,0.,1.);a=pow(a,1.5)*1.6/(1.+.006*r*r);if(a<=0.)continue;vec3 l=d/r;
 float lam=max(dot(n,l),0.);float sp=pow(max(dot(n,normalize(l+V)),0.),26.)*gloss;L+=uPC[i].rgb*a*(lam*(.75+.25*ao)+sp*.8);}
+L=mix(L,L*vec3(.64,.78,.89)/(1.+.16*L),tube);
 vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+sky+vec3(uAmb)*ao);
+col+=damp*.026*L*pow(1.-abs(dot(V,n)),3.);
 float dist=length(uCam-p);col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_FragColor=vec4(col,1.);}`);
     return api.prog; }
   { const old = drawHouses; drawHouses = function (sk) { const r = old.apply(this, arguments);
@@ -224,6 +237,11 @@ float dist=length(uCam-p);col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_
           if (near) { api.work(near, nd); if (near.buf && near.n) any = true; }
           if (any && (api.tex || nd < 30)) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK); const nl = lightsNow(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE0);
             gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, nl);
+            const spring=CAVES16.spring,tail=CAVES16.river?.end;
+            if(spring && tail){
+              gl.uniform4f(pr.u.uReach16,tail.x,tail.z,spring.x,spring.z);
+              gl.uniform2f(pr.u.uFloor16,tail.f+.88,spring.y0+1.88);
+            }else gl.uniform2f(pr.u.uFloor16,0,0);
             const day = sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5, sc = sk && sk.sc ? sk.sc : [.6, .7, .85]; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
             gl.uniform3f(pr.u.uFog, .006, .005, .005); gl.uniform2f(pr.u.uFogR, 5, 30); gl.uniform1f(pr.u.uAmb, .022); gl.disable(gl.CULL_FACE);
             for (const K of api.list) { if (!K.buf || !K.n || K.d > 72) continue; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 48, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 48, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 48, 36);

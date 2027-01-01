@@ -175,7 +175,19 @@ HH.riverBank16 = (() => {
       ib82Add('riverFern16',x-.055*c.dx,y,z-.055*c.dz,angle,f,f,f,1,1,1,sun,0);
     }
   }
+  function pockets(c) {
+    if(!c.spray16)return;
+    const yaw=Math.atan2(-c.dx,-c.dz);
+    for(let i=0;i<c.spray16.length;i++){
+      const {x,y,z,f}=c.spray16[i];
+      // Sky over the pool lights the arch even where direct sun misses it.
+      const sun=.32+.68*sunFrac(floor(x-c.dx),floor(y+.45),floor(z-c.dz));
+      ib82Add('riverCobble16',x,y,z,yaw,.14*f,.16*f,.095*f,.45,.84,.24,sun,0);
+      ib82Add('riverFern16',x-.025*c.dx,y,z-.025*c.dz,yaw,f,f,f,1.32,1.27,1.11,sun,0);
+    }
+  }
   function fern(c) {
+    pockets(c);
     spray(c);
     let pt=null;
     for(let i=0;i<SC112.parts.length;i++) {

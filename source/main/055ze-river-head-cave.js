@@ -206,7 +206,7 @@ window.__rh113 = () => ({ diag: RH113.diag, err: RH113.err, cave: RH113.cave && 
 // field. The two side cuts meet the sloping valley outside the cave mask.
 // Depth k goes into the wall. All dimensions use the carved cell frame.
 function* rhLip113(c,rm) {
-  const {min,max,abs,floor}=Math;
+  const {min,max,abs,floor,sin}=Math;
   const rand=(i,j)=>hash3(i,j,c.id,SEED);
   const g=c.g, V=rm.V;
   // This is freshwater basalt. The coastal sand/ash material made a
@@ -230,31 +230,32 @@ function* rhLip113(c,rm) {
   rm.mat=1;
   const start=V.length;
   const point=(i,j)=>{
-    const s=i*.16,edge=abs(s),h=1+(edge<=1.44+1e-6?1.98-.56*(edge/1.46)**2:0);
+    const s=i*.16,edge=abs(s),h=1+(edge<=1.44+1e-6?2.19-.46*(edge/1.46)**2:0);
     const y=j<0?.998+j*.48:j===0?1:h+(j-1)*.27;
-    const k=-.61+max(0,y-3.8)*.58;
-    const r=.12*scFbm112(s*1.8,y*3.2,16)+.087*Math.sin(y*6+s*.3)+.097*rand(i,j);
+    const k=-.53+max(0,y-3.45)*.49+.15*sin(.97*s+1.4*y);
+    const r=.23*scFbm112(s*1.8,y*3.2,16)+.036*Math.sin(y*5+s*.84)+.046*rand(i,j);
     return rhW113(c,k-r,s,g+y+.065*(rand(i,9)-.5));
   };
   const normal=[-c.dx,0,-c.dz],light=[.98,.98,.98,.98];
-  for(let i=-16;i<16;i++) {
+  for(let i=-13;i<13;i++) {
     if(!(i%4))yield;
     for(let j=-5;j<18;j++){
       if(!j && i>=-9 && i<9)continue;
       const a=point(i,j),b=point(i+1,j),d=point(i,j+1),e=point(i+1,j+1);
       rm.quad(a,b,e,d,light,normal);
-      if(j===1||j===-1){
+      if((j===1||j===-1)&&i>=-9&&i<9){
         const l=j===1?a:d,r=j===1?b:e;
-        const back=p=>[p[0]+.96*c.dx,p[1],p[2]+.96*c.dz];
+        const back=p=>[p[0]+1.42*c.dx,p[1]+(j===1?.93:-.16),p[2]+1.42*c.dz];
         rm.quad(l,r,back(r),back(l),light,[0,j===1?-1:1,0]);
       }
     }
   }
+  const skin=V.length;
   for(let side=-1;side<=1;side+=2){
     yield;
-    block(-.08,side*2.21,1.13,.81,1.87,.77,.033*side,.9,0);
+    block(-.08,side*2.06,1.13,.62,1.87,.65,.033*side,.9,0);
     for(let i=0;i<7;i++) {
-      const h=.12+i*.54, w=.39+.26*rand(i,side);
+      const h=.12+i*.54, w=.31+.21*rand(i,side);
       block(-.51,side*(1.43+w+.09*rand(i,5)),h,w,.25+rand(i,8)*.31,.34+rand(i,9)*.24,
         .24*(rand(i,4)-.5),min(.96,.71+.16*h),3);
     }
@@ -262,10 +263,46 @@ function* rhLip113(c,rm) {
   for(let i=start;i<V.length;i+=12) {
     // Open to the sky on the outer face. Keep the entrance's own
     // hemisphere in the recess, and damp mineral colour at the foot.
+    if(i<skin && abs(V[i+4])<.88){
+      V[i+3]=.36*V[i+3]-.64*c.dx;
+      V[i+4]*=.36;
+      V[i+5]=.36*V[i+5]-.64*c.dz;
+    }
     const k=(V[i]-c.mx)*c.dx+(V[i+2]-c.mz)*c.dz;
     const t=min(1,max(0,(-k-.23)*2));
     V[i+7]*=1-t;V[i+8]+=t*(1-V[i+8]);V[i+9]*=1-t;
     V[i+6]*=.74+.34*min(1,max(0,(V[i+1]-g-.74)*1.9));
+  }
+  // Take the *outermost* vertex in each damp pocket. A fern attached to
+  // the old wall ends up inside the shoulder when the two meshes overlap.
+  const pockets=new Map();
+  for(let i=start;i<V.length;i+=12) {
+    if(!(i%12288))yield;
+    const x=V[i],y=V[i+1],z=V[i+2];
+    const offset=abs((c.dx?z-c.mz:x-c.mx)-c.fallS);
+    if(offset<1.28||offset>2.33||y<g+1.27||y>g+3.93)continue;
+    if((V[i+3]*c.dx+V[i+5]*c.dz)>-.49)continue;
+    const id=floor(offset*3)+8*floor(y*3);
+    const d=(x-c.mx)*c.dx+(z-c.mz)*c.dz;
+    if(d<-.48 && (!pockets.has(id)||pockets.get(id).d>d))
+      pockets.set(id,{x,y,z,d,f:.7+rand(id,32)*.57});
+  }
+  c.spray16=Array.from(pockets.values());
+  // Break the smooth, circular section along natural wall cells. Give
+  // each cleft a shallow heel, an exposed face and a narrower cooled cap.
+  for(let i=0;i<c.len*2;i++){
+    yield;
+    for(const side of [-1,1]){
+      const k=i*.5;
+      const cell=tcCell112(c.x,c.z,c.d,Math.round(k),2*side);
+      const wide=world[IDX(cell[0],g+2,cell[1])]===AIR;
+      const offset=wide?2.39:1.45;
+      for(let j=0;j<4;j++){
+        const h=1.05+.46*j+.17*rand(i,j),r=.12+.17*rand(i,side*j);
+        block(k,side*(offset+.088),h,r,.24+.2*rand(i,j),.31+.14*rand(i,11),
+          .32*(rand(i,j+13)-.5),.73+rand(i,2)*.25,3);
+      }
+    }
   }
   // Chips in the inside corners and in the strand line under the arch.
   for(let i=0;i<106;i++){

@@ -47,17 +47,31 @@ HH.riverLife16 = (() => {
   for(let v=0;v<2;v++) for(let far=0;far<2;far++)
     ib82Def('sao16'+v+far,s=>willow(s,v,far),{sway:.053,H:1.48});
   ib82Def('washRoots16',s=>{
-    for(let i=0;i<11;i++){
-      const x=(hash3(i,3,2,481)-.5)*.82, h=.29+hash3(i,4,2,823)*.67;
+    // A pad of trapped fines and irregular gravel hides the root collar.
+    // Some roots turn back into the cut, others split into finer strands.
+    for(let i=0;i<7;i++){
+      const u=hash3(i,3,2,481),r=.079+u*.115;
+      lump82(s,{x:.27*sin(i*2.4),y:-.12-.11*u,z:.034*cos(i*2.4)-.038,
+        rx:r,ry:r*1.61,rz:r,seg:7,ring:5,rough:.24,seed:i+3,
+        col:(p,n)=>scl82([.265,.214,.134],(.71+.29*n[1])*(.5+.52*u))});
+    }
+    const bark=(p,n,t)=>scl82([.42,.302,.167],(.94-t*.26)*(.89+.25*n[1]));
+    for(let i=0;i<10;i++){
+      const x=(hash3(i,3,2,481)-.5)*.88, h=.27+hash3(i,4,2,823)*.59;
       const pts=[];
       for(let j=0;j<=8;j++){
-        const t=j/8;
-        pts.push({p:[x*(.24+t)+sin(i+t*9)*.033,.05-h*t*t,.37*sin(t*2.1)-.08+.04*cos(i+3*t)],r:.025*(1-t)+.002});
+        const t=j/8,back=i%3?.145:.32;
+        pts.push({p:[x*(.19+t)+sin(i+t*9)*.033,.04-h*t*t,
+          back*sin(t*2.75)-.044+.048*cos(i+5*t)],r:.021*(1-t)+.002});
       }
-      tube82(s,pts,{seg:4,col:(p,n,t)=>scl82([.142,.098,.05],1-t*.55)});
+      tube82(s,pts,{seg:4,col:bark});
+      for(let j=3;j<7;j+=2){
+        const [u,v,w]=pts[j].p,sg=(i+j)%2?1:-1;
+        tube82(s,[{p:[u,v,w],r:.006},{p:[u+sg*.05,v-.05,w+.024],r:.004},
+          {p:[u+sg*.093,v-.14,w-.015],r:.002},{p:[u+sg*.12,v-.21,w-.058],r:.0005}],{seg:3,col:bark});
+      }
     }
   });
-
   // Modelled in millimetres. The clear cells are open, only veins catch light.
   const red=[.44,.057,.018],ink=[.029,.019,.012],amber=[.53,.284,.075];
   function wire(s,a,b,r,col) {

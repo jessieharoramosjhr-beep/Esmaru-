@@ -182,3 +182,22 @@ game.terrainPoint111=()=>null;
 for(let i=0;i<60;i++)game.scatterDraw82();
 assert.ok(!visible());
 console.log('PASS · perch, weather, foot contact, recovery, ground edits');
+
+// Water quads in adjacent chunks must agree. A surface pool and a
+// distant water block are outside the area the spring rounds.
+const tube=read('055zzr-caves.js');
+game.CAVES16={spring:{x:145,z:138,y0:8,y1:17},river:{end:{x:121.1,z:119.6,f:4}}};
+game.CH=16;
+vm.runInContext(tube.slice(tube.indexOf('function riverWaterSkin16'),tube.lastIndexOf('const make=meshChunk')).trim().slice(0,-1),game);
+function testCorner(x,y,z,chunk){
+  const r={WV:[x,y,z,1,0,.3,0,1]};
+  game.riverWaterSkin16({cx:chunk,cz:Math.floor(z/16)},r);
+  assert.deepEqual(r.WV.slice(3),[1,0,.3,0,1]);return r.WV.slice(0,3);
+}
+const edge=testCorner(144,11,137,8);
+assert.deepEqual(edge,testCorner(144,11,137,9));
+assert.ok(Math.hypot(edge[0]-145,edge[2]-138)<1.15);
+assert.deepEqual(testCorner(144,17.88,137,9),[144,17.88,137]);
+assert.deepEqual(testCorner(12,4,12,0),[12,4,12]);
+assert.notDeepEqual(testCorner(125,6,123,7),[125,6,123]);
+console.log('PASS · lower water, spring continuity and surface exclusion');

@@ -221,3 +221,32 @@ const CAVES16 = (() => {
   window.__caves16 = () => ({ on: api.on, tv: typeof HH_TV !== 'undefined' ? HH_TV : null, carved: api.carved, chambers: api.chambers.map(c => ({ x: c.x, z: c.z, f: c.f, rx: c.rx, rz: c.rz, roof: c.roof })), mouths: api.mouths, skies: api.skies, river: api.river, spring: api.spring, tubes: api.tubes.map(t => ({ tag: t.tag, n: t.n })), skipped: api.skipped, err: api.err });
   return api;
 })();
+
+// Only the exposed water skin changes. The two-by-two shaft and the
+// submerged cells at the end of the tube still carry a swimmer through.
+// Round the square corners and vary the falling sheet by height. Every
+// copy of a shared corner follows the same map, including across chunks.
+function riverWaterSkin16(c,r){
+  const spring=CAVES16.spring,end=CAVES16.river?.end,V=r.WV;
+  if(!spring||!end||!V?.length)return;
+  const {floor,hypot,abs,max,sin,cos}=Math;
+  const ex=floor(end.x)+.5,ez=floor(end.z)+.5;
+  if(hypot(c.cx*CH+CH/2-spring.x,c.cz*CH+CH/2-spring.z)>CH+3 &&
+     hypot(c.cx*CH+CH/2-ex,c.cz*CH+CH/2-ez)>CH+5)return;
+  for(let i=0;i<V.length;i+=8){
+    const x=V[i],y=V[i+1],z=V[i+2],shaft=y>=spring.y0&&y<spring.y1-1.05;
+    if(!shaft && (y<end.f||y>end.f+6))continue;
+    const cx=shaft?spring.x:ex,cz=shaft?spring.z:ez;
+    const dx=x-cx,dz=z-cz,radius=shaft?1:3.5;
+    if(max(abs(dx),abs(dz))!==radius)continue;
+    const len=hypot(dx,dz);
+    const w=shaft?.89+.08*cos(y*2.7):3.28+.17*sin(dx+dz*1.2+y);
+    const scale=shaft?w/len:.31+.69*w/len;
+    V[i]=cx+dx*scale+.075*sin(y*2.32);
+    V[i+2]=cz+dz*scale+.091*cos(y*1.8);
+  }
+}
+{
+  const make=meshChunk;
+  meshChunk=function(c){const r=make.apply(this,arguments);riverWaterSkin16(c,r);return r;};
+}
