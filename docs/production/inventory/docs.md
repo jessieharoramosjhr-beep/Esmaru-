@@ -58,7 +58,7 @@
 | [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13055 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
-| [docs/LIGHT.md](../../LIGHT.md) | 14331 |
+| [docs/LIGHT.md](../../LIGHT.md) | 16408 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6518 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 36048 |
@@ -83,12 +83,12 @@
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
-| [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
+| [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8624 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
 | [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 41452 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 55290 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
-| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 10549 |
+| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 11681 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 53432 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -108,7 +108,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 34759 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 10212 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 10209 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -121,4 +121,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 165592 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 174930 |

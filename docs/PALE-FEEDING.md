@@ -5,6 +5,8 @@ This extends the game's existing consumption ledger (`eatCorpse71`, `feedLiving7
 **What they eat (Jessie, 29 Dec 2026): "They do not want animal meat, they will only eat humans."** Said about Halen Reed, who tried many times to feed his brother Joss animals ([HALEN.md](HALEN.md#his-brother)). It holds for every Pale: an animal, alive, dead or cooked, is never an offering, and none of them hunts the herd.
 Checked in the sources the same evening: nothing makes a Pale eat an animal; the feeding below knows people's remains and living people only.
 
+**They eat each other when nobody else is left (Jessie, 1 Jan 2027, a yes to the proposal).** The Pale are still people, so one of them feeds another. It is a last resort in lean times and not the usual thing, so that they still hold together. Not built yet: row 100 of the [work sheet](unfinished-work.md) builds it on the hunger (`PALE16`) and the feeding below.
+
 ## Playing the loop
 
 With a knife equipped, interact with an adult person's remains and choose **Prepare the remains for a Pale**. Preparation takes time, uses the filmed tool-hand motion, and can be cancelled by moving or fighting. Partial preparation remains on the body; finishing makes it ready. The existing carry/set-down flow retains that state.

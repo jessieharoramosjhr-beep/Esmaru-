@@ -5,9 +5,9 @@
 | Path | Bytes |
 |---|---:|
 | [.gitignore](../../../.gitignore) | 165 |
-| [AGENTS.md](../../../AGENTS.md) | 8718 |
+| [AGENTS.md](../../../AGENTS.md) | 8930 |
 | [CHANGES.md](../../../CHANGES.md) | 106700 |
-| [CLAUDE.md](../../../CLAUDE.md) | 12628 |
+| [CLAUDE.md](../../../CLAUDE.md) | 13099 |
 | [Esmaru-sound-update.zip](../../../Esmaru-sound-update.zip) | 4229733 |
 | [HANDOFF-Esmaru-v1.10.md](../../../HANDOFF-Esmaru-v1.10.md) | 6973 |
 | [MOBILE-AUDIO-HANDOFF.txt](../../../MOBILE-AUDIO-HANDOFF.txt) | 1480 |
