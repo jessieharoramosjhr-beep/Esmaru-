@@ -28,7 +28,10 @@ HH.bats16 = (() => {
     for (let i = 0; i + 1 < R; i++) for (let k = 0; k + 1 < K; k++) { const a = b0 + i * K + k; I.push(a, a + 1, a + K + 1, a, a + K + 1, a + K); } }
   /* asleep: the feet at 0, the head down at -66, the belly toward +z. The wings lie along the sides, wrist beside the head, elbow beside the hip */
   function asleep() { const o = [], I = [];
-    tube(o, I, [[0, -5, 0, 1.5], [0, -9, 0, 5.5, 4.5], [0, -17, .6, 8.8, 7.6], [0, -27, 1, 10.2, 9], [0, -38, .8, 10, 8.8], [0, -45, .4, 7.6, 7], [0, -50, .8, 7.4, 7], [0, -55, 2, 7.1, 6.6], [0, -60, 4.4, 4.9, 4.4], [0, -64, 6.6, 3.1, 2.8], [0, -66, 7.6, 1.2, 1.1]], 14, 0, (t, k) => .78 + .5 * max(0, sin(k * TW)) * (t < .8 ? 1 : .2));
+    tube(o, I, [[0, -5, 0, 1.5], [0, -9, 0, 5.5, 4.5], [0, -17, .6, 8.8, 7.6], [0, -27, 1, 10.2, 9], [0, -38, .8, 10, 8.8], [0, -45, .4, 7.6, 7], [0, -50, .8, 7.4, 7], [0, -55, 2, 7.1, 6.6], [0, -60, 4.4, 4.9, 4.4], [0, -64, 6.6, 3.1, 2.8], [0, -66, 7.6, 1.2, 1.1]], 14, 0, (t, k) => .78 + .5 * max(0, sin(k * TW)) * (t < .45 ? 1 : t < .65 ? .35 : .12));
+    /* the face, tipped up over the belly: a bare dark muzzle with a swelling on each side of it, the nostrils on top, the eyes small and black in front of the ears */
+    tube(o, I, [[0, -60.5, 5.2, 3.0, 2.9], [0, -64.2, 7.4, 2.5, 2.2], [0, -66.6, 8.6, 1.7, 1.5], [0, -67.4, 9.0, .5, .5]], 9, 1, 1.05);
+    for (let s = -1; s <= 1; s += 2) { tube(o, I, [[s * 1.7, -61.4, 7.6, .4], [s * 2.0, -63, 8.4, 1.25], [s * 1.7, -65, 9.0, 1.1], [s * 1.3, -66.6, 9.2, .3]], 6, 1, 1.35); tube(o, I, [[s * .8, -66.8, 9.7, .15], [s * .8, -67.0, 10.0, .42], [s * .8, -67.2, 10.2, .1]], 5, 1, .12); tube(o, I, [[s * 3.9, -58.2, 7.2, .2], [s * 4.1, -58.8, 7.7, 1.0], [s * 4.1, -59.5, 7.9, 1.0], [s * 3.9, -60.2, 7.7, .2]], 6, 1, .12); }
     for (let s = -1; s <= 1; s += 2) {
       tube(o, I, [[s * 3.5, 0, -1, .5], [s * 3.9, -4, -.6, .9], [s * 4.6, -9, 0, 1.6]], 6, 1, .8); for (let t = 0; t < 4; t++) tube(o, I, [[s * 3.5 + (t - 1.5) * .7, .9, -2.3 + .3 * t, .22], [s * 3.5 + (t - 1.5) * .8, -.3, 1.0, .42]], 4, 1, .7);
       /* the folded wing: the forearm in front, the fingers behind it in a bundle, the skin in pleats between */
@@ -64,7 +67,7 @@ vec3 lamps(vec3 p,vec3 n,vec3 V,float thin,float gl,out vec3 sp){vec3 L=vec3(.00
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 a=vec4(0.,1.,57.,58.)+dot(i.xy,vec2(1.,57.))+i.z*113.;vec4 s0=fract(sin(a)*437.58),s1=fract(sin(a+113.)*437.58);vec4 m=mix(s0,s1,f.z);vec2 k=mix(m.xz,m.yw,f.x);return mix(k.x,k.y,f.y);}
 void main(){vec3 V=uCam-vP;float D=length(V);V/=D;vec3 n=normalize(vN);if(vK.x>.5&&dot(n,V)<0.)n=-n;vec3 s,c;float thin,gl=0.;
 if(vK.x<.5){/* fur: fine strokes along the body, dark at the root and pale at the tip; brown-grey above, paler below */float st=n3(vec3(vL.x*2.6,vL.y*.55,vL.z*.55)*1.3),b=clamp((vK.y-.78)*2.,0.,1.);c=mix(vec3(.070,.052,.039),vec3(.200,.165,.130),b)*(.55+.80*st);n=normalize(n+(st-.5)*.7*vec3(1.,.2,.4));thin=.25+.3*pow(1.-max(dot(n,V),0.),3.);}
-else if(vK.x<1.5){c=vec3(.072,.053,.046)*vK.y*(.8+.4*n3(vL*.9));thin=.3;gl=.10;}
+else if(vK.x<1.5){c=vec3(.072,.053,.046)*vK.y*(.8+.4*n3(vL*.9));thin=vK.y<.2?0.:.3;gl=vK.y<.2?1.4:.10;}
 else if(vK.x<2.5){c=vec3(.175,.118,.092)*vK.y*(.85+.3*n3(vL*.7));thin=.85;gl=.06;}
 else{float v=n3(vL*vec3(.35,1.,.5));c=vec3(.085,.060,.052)*vK.y*(.75+.5*v);thin=.9;gl=.08;}
 vec3 L=lamps(vP,n,V,thin,gl,s);gl_FragColor=vec4(film(c*L+s*.6,D),1.);}`));
@@ -132,9 +135,12 @@ vec3 L=lamps(vP,n,V,thin,gl,s);gl_FragColor=vec4(film(c*L+s*.6,D),1.);}`));
   }
   /* where they are a moment later */
   function step(dt) {
-    clock += dt; acc += dt; if (acc > .1) { think(acc); acc = 0; }
+    clock += dt; acc += dt; if (acc > .1) { think(acc); acc = 0; shade(); }
     for (let i = 0; i < count; i++) { const s = ST[i]; if (s === GONE) continue; if (s === STIR) { T[i] -= dt; if (T[i] <= 0) { ST[i] = FLY; NEARP[i] = 0; Y[i] -= .08; VX[i] = VZ[i] = 0; VY[i] = -1.6; PH[i] = rnd() * 6; start(i); } } else if (s === FLY || s === DUSK) { const a0 = Math.atan2(VX[i], VZ[i]); s === FLY ? fly(i, dt) : hunt(i, dt); if (ST[i] === GONE) continue; let da = Math.atan2(VX[i], VZ[i]) - a0; if (da > 3.1416) da -= TW; if (da < -3.1416) da += TW; GL[i] += (cl(-da / max(dt, .004) * .16, -.7, .7) - GL[i]) * min(1, dt * 7); PH[i] = (PH[i] + dt * TW * (11.5 - 2.5 * cl(-VY[i], 0, 1))) % TW; sound(i, hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz)); } }
   }
+  /* what hangs there shades the rock behind it: the cave's own list of still things (055zzzzzzzzu: foot of a pillar, its height in 64ths of a metre, its half width) */
+  const SH = []; for (let i = 0; i < 9; i++) SH.push([1e5, 0, 1e5, 3.013]);
+  function shade() { const L = HH.deep16.still; if (!L) return; for (let i = 0; i < 9; i++) { const q = SH[i], on = i < count && ST[i] <= STIR; if (on) { q[0] = X[i]; q[1] = Y[i] - .062 * SC[i]; q[2] = Z[i]; } else q[0] = 1e5; const had = L.indexOf(q); if (on && had < 0) L.push(q); } }
   function paint() {
     M.drawn = 0; if (!C().on || bmOn || IN.on) return; if (M.gen !== CAVES16.gen) { if (!CAVES16.on || C().busy && C().busy()) return; M.gen = CAVES16.gen; ST.fill(0); SPOT.fill(-1); lay(); } if (!count) return; const now = performance.now(), dt = min(.05, (now - t0) / 1000); t0 = now; step(dt);
     const day = cl((.815 - tod) / .07, 0, 1); let p = null, was = null;   /* six in the evening to half past seven */
