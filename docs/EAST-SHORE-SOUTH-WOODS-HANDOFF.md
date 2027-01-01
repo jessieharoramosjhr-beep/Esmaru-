@@ -27,10 +27,12 @@ The Originals lived in the caves and in the little villages by the mouths before
 - A bush that stops a body took itself for a stone when it looked for its own footing: half of the tabaibas were never drawn and still stopped people. `shorePlants16.seating` is true while a footing is looked for; whatever adds collision to plants asks it.
 - One twig over its mouth kept a time cave closed for a whole game (`054i`, leaves now count as soil).
 - Photographed within a second of arriving, a cave looks full of holes: the far chambers are still being made. Give it ten seconds.
+- **Plants stood elsewhere after a load (1 Jan 2027).** The earth heaped round houses is folded into the height map in the first second of play (030, `st116Settle`). Whatever is laid out from `terrainHeights` before that is laid out differently after a load. The shore plants are now sown once more when it is done. A test that loads inside the page has to call `HH.story116.settle()` itself, as a real load does.
 
 ## Left
 
 - **The Pale at the mouths:** the hair is grey and shiny like a cap; some are cut off at the knees by the floor; clothes of the Castilians for them lie on `claude/serene-gauss-3elky8`; that they eat one another in play is made with row 100.
 - **The villages:** goat rings, and paths worn from the doors to the mouth.
-- **The tubes:** bats, ferns at the mouths and insects in the rock ([CAVE-LIFE](research/CAVE-LIFE.md)); the inner wall of the tube is still big brown flakes.
+- **The tubes:** ferns at the mouths and insects in the rock ([CAVE-LIFE](research/CAVE-LIFE.md)); the inner wall of the tube is still big brown flakes.
+- **Bats, begun:** `source/unfinished/055zzzzzzzzv2-bats.js` (`HH.bats16`) and `tests/bats.cjs`. They hang, wake, fly and hunt at dusk; the test has not passed whole yet. To see them: a working copy of its own (`git worktree add --detach DIR HEAD`), there `python3 build.py --unfinished 055zzzzzzzzv2-bats.js`, then `node tests/bats.cjs`.
 - **Seen on the walk:** a grey stretched slab near 180,258 and another at 205,232; pale planks at 277,195; hard-edged dark sand before the east mouth (253 to 262, 196 to 206) and a straight-cut cliff edge behind 265,199; something cream behind the laurel at 138,222; tamarisks with leaves too big at 12 to 15 m; bright green balls at 180,258; sand and white slivers at the cave at 270,171.

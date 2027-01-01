@@ -115,7 +115,7 @@ vec3 L=lamps(vP,n,V,thin,gl,s);gl_FragColor=vec4(film(c*L+s*.6,D),1.);}`));
   }
   function hunt(i, dt) {
     const d = doors[GOAL[i]]; T[i] -= dt; if (!d || T[i] < 0 && (!frusSphere(X[i], Y[i], Z[i], .3) || hypot(X[i] - camEx, Z[i] - camEz) > 26) || !duskNow()) { if (!frusSphere(X[i], Y[i], Z[i], .3) || T[i] < -25) { ST[i] = GONE; T[i] = 0; return; } }
-    const t = performance.now() / 1000 + i * 9, R = 5 + 5 * (.5 + .5 * sin(t * .23 + i)), a = t * (.34 + .06 * i) * (i % 2 ? 1 : -1), gx = d[0] + cos(a) * R, gz = d[2] + sin(a * 1.3) * R, g = HH.rooted16.at(X[i], Z[i]), gy = (g === g ? g : d[1]) + 1.5 + 1.3 * (.5 + .5 * sin(t * .8 + i * 2)), dx = gx - X[i], dy = gy - Y[i], dz = gz - Z[i], l = hypot(dx, dz) || 1, v = 2.6 + 1.4 * sin(t * .7); VX[i] += ((dx / l * v - VX[i]) + sin(t * 2.9) * 2.2) * dt * 2.2; VZ[i] += ((dz / l * v - VZ[i]) + cos(t * 3.3) * 2.2) * dt * 2.2; VY[i] += (cl(dy, -1.6, 1.6) * 1.5 - VY[i]) * dt * 3;
+    const t = clock + i * 9, R = 5 + 5 * (.5 + .5 * sin(t * .23 + i)), a = t * (.34 + .06 * i) * (i % 2 ? 1 : -1), gx = d[0] + cos(a) * R, gz = d[2] + sin(a * 1.3) * R, g = HH.rooted16.at(X[i], Z[i]), gy = (g === g ? g : d[1]) + 1.5 + 1.3 * (.5 + .5 * sin(t * .8 + i * 2)), dx = gx - X[i], dy = gy - Y[i], dz = gz - Z[i], l = hypot(dx, dz) || 1, v = 2.6 + 1.4 * sin(t * .7); VX[i] += ((dx / l * v - VX[i]) + sin(t * 2.9) * 2.2) * dt * 2.2; VZ[i] += ((dz / l * v - VZ[i]) + cos(t * 3.3) * 2.2) * dt * 2.2; VY[i] += (cl(dy, -1.6, 1.6) * 1.5 - VY[i]) * dt * 3;
     const sp = hypot(VX[i], VZ[i]) || 1, ax = X[i] + VX[i] / sp * .9, az = Z[i] + VZ[i] / sp * .9; if (isSolidAt(ax, Y[i], az)) { const c = VX[i]; VX[i] = -VZ[i] * .9; VZ[i] = c * .9; VY[i] += 3 * dt * 8; } const nx = X[i] + VX[i] * dt, ny = Y[i] + VY[i] * dt, nz = Z[i] + VZ[i] * dt; if (isSolidAt(nx, ny, nz)) { VY[i] = 1.5; Y[i] += .8 * dt; } else { X[i] = nx; Y[i] = ny; Z[i] = nz; }
   }
   const isSolidAt = (x, y, z) => solidAt(floor(x), floor(y), floor(z));
@@ -123,18 +123,22 @@ vec3 L=lamps(vP,n,V,thin,gl,s);gl_FragColor=vec4(film(c*L+s*.6,D),1.);}`));
   function sound(i, d) { /* soft leather, one stroke after another */ const now = performance.now(); if (d > 7 || now < flap) return; flap = now + 84; try { noiseHit(.045, .05 / (1 + d * d * .22), 700 + 260 * rnd(), 'bandpass'); } catch (_) {} }
 
   /* ============================ every picture ============================ */
-  let t0 = 0, acc = 0; const sky = new Float32Array(3);
+  let t0 = 0, acc = 0, clock = 0;
   function pose(p, i, now) {
     const fl = ST[i] >= FLY && ST[i] !== GONE, s = .001 * SC[i]; gl.uniform4f(p.u.uAt, X[i], Y[i], Z[i], s);
     if (!fl) { const c = cos(YAW[i]), q = sin(YAW[i]); gl.uniform3f(p.u.uX, c, 0, -q); gl.uniform3f(p.u.uY, 0, 1, 0); gl.uniform3f(p.u.uZ, q, 0, c); gl.uniform4f(p.u.uMv, 0, 0, ST[i] === STIR ? 1 : 0, now / 1000 % 600 + i * 3 + 1); return; }
     const sp = hypot(VX[i], VZ[i]) || 1, zx = VX[i] / sp, zz = VZ[i] / sp, up = cl(VY[i] * .16 + .22, -.5, .7), cu = cos(up), su = sin(up), roll = cl(GL[i], -.7, .7), cr = cos(roll), sr = sin(roll), fx = zx * cu, fy = su, fz = zz * cu; let rx = zz, ry = 0, rz = -zx, ux = fy * rz - fz * ry, uy = fz * rx - fx * rz, uz = fx * ry - fy * rx; if (uy < 0) { ux = -ux; uy = -uy; uz = -uz; rx = -rx; rz = -rz; } const ax = rx * cr + ux * sr, ay = ry * cr + uy * sr, az = rz * cr + uz * sr, bx = ux * cr - rx * sr, by = uy * cr - ry * sr, bz = uz * cr - rz * sr;
     gl.uniform3f(p.u.uX, ax, ay, az); gl.uniform3f(p.u.uY, bx, by, bz); gl.uniform3f(p.u.uZ, fx, fy, fz); const w = sin(PH[i]), v = cos(PH[i]); gl.uniform4f(p.u.uMv, .10 + .95 * w, .06 + 1.05 * sin(PH[i] - .75), .42 * max(0, v), 0);
   }
+  /* where they are a moment later */
+  function step(dt) {
+    clock += dt; acc += dt; if (acc > .1) { think(acc); acc = 0; }
+    for (let i = 0; i < count; i++) { const s = ST[i]; if (s === GONE) continue; if (s === STIR) { T[i] -= dt; if (T[i] <= 0) { ST[i] = FLY; NEARP[i] = 0; Y[i] -= .08; VX[i] = VZ[i] = 0; VY[i] = -1.6; PH[i] = rnd() * 6; start(i); } } else if (s === FLY || s === DUSK) { const a0 = Math.atan2(VX[i], VZ[i]); s === FLY ? fly(i, dt) : hunt(i, dt); if (ST[i] === GONE) continue; let da = Math.atan2(VX[i], VZ[i]) - a0; if (da > 3.1416) da -= TW; if (da < -3.1416) da += TW; GL[i] += (cl(-da / max(dt, .004) * .16, -.7, .7) - GL[i]) * min(1, dt * 7); PH[i] = (PH[i] + dt * TW * (11.5 - 2.5 * cl(-VY[i], 0, 1))) % TW; sound(i, hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz)); } }
+  }
   function paint() {
-    M.drawn = 0; if (!C().on || bmOn || IN.on) return; if (M.gen !== CAVES16.gen) { if (!CAVES16.on || C().busy && C().busy()) return; M.gen = CAVES16.gen; ST.fill(0); SPOT.fill(-1); lay(); } if (!count) return; const now = performance.now(), dt = min(.05, (now - t0) / 1000); t0 = now;
-    acc += dt; if (acc > .1) { think(acc); acc = 0; }
+    M.drawn = 0; if (!C().on || bmOn || IN.on) return; if (M.gen !== CAVES16.gen) { if (!CAVES16.on || C().busy && C().busy()) return; M.gen = CAVES16.gen; ST.fill(0); SPOT.fill(-1); lay(); } if (!count) return; const now = performance.now(), dt = min(.05, (now - t0) / 1000); t0 = now; step(dt);
     const day = cl((.815 - tod) / .07, 0, 1); let p = null, was = null;   /* six in the evening to half past seven */
-    for (let i = 0; i < count; i++) { const s = ST[i]; if (s === GONE) continue; if (s === STIR) { T[i] -= dt; if (T[i] <= 0) { ST[i] = FLY; NEARP[i] = 0; Y[i] -= .08; VX[i] = VZ[i] = 0; VY[i] = -1.6; PH[i] = rnd() * 6; start(i); } } else if (s === FLY || s === DUSK) { const a0 = Math.atan2(VX[i], VZ[i]); s === FLY ? fly(i, dt) : hunt(i, dt); if (ST[i] === GONE) continue; let da = Math.atan2(VX[i], VZ[i]) - a0; if (da > 3.1416) da -= TW; if (da < -3.1416) da += TW; GL[i] += (cl(-da / max(dt, .004) * .16, -.7, .7) - GL[i]) * min(1, dt * 7); PH[i] = (PH[i] + dt * TW * (11.5 - 2.5 * cl(-VY[i], 0, 1))) % TW; sound(i, hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz)); }
+    for (let i = 0; i < count; i++) { if (ST[i] === GONE) continue;
       const d = hypot(X[i] - camEx, Y[i] - camEy, Z[i] - camEz); if (d > (ST[i] === DUSK ? 44 : 26) || !frusSphere(X[i], Y[i], Z[i], .16)) continue;
       if (!p) { p = prog(); gl.useProgram(p.p); enableAttrs(p.a.aPos, p.a.aNor, p.a.aK); gl.uniform4fv(p.u['uPL[0]'], C().PL); gl.uniform4fv(p.u['uPC[0]'], C().PC); gl.uniform1f(p.u.uNL, C().lights); gl.uniform3f(p.u.uCam, camEx, camEy, camEz); gl.uniformMatrix4fv(p.u.uVP, false, mVP); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); }
       const B = ST[i] >= FLY ? BF || (BF = buf(awing())) : BA || (BA = buf(asleep())); if (was !== B) { was = B; gl.bindBuffer(gl.ARRAY_BUFFER, B.vb); gl.vertexAttribPointer(p.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(p.a.aNor, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(p.a.aK, 2, gl.FLOAT, false, 32, 24); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, B.ib); }
@@ -142,7 +146,7 @@ vec3 L=lamps(vP,n,V,thin,gl,s);gl_FragColor=vec4(film(c*L+s*.6,D),1.);}`));
     if (p) { gl.enable(gl.CULL_FACE); gl.enable(gl.BLEND); }
   }
   { const was = drawBPOverlay; drawBPOverlay = function () { try { if (!(typeof L116 !== 'undefined' && L116.refl)) paint(); } catch (e) { bad('draw', e); } return was.apply(this, arguments); }; }
-  Object.assign(M, { HANG, STIR, FLY, GONE, DUSK, a: { ST, X, Y, Z, HX, HY, HZ, VX, VY, VZ, SPOT, T }, count: () => count, wake, lay, lampOn, meshes: { asleep, awing }, trails: () => trails, doors: () => doors });
+  Object.assign(M, { step, HANG, STIR, FLY, GONE, DUSK, a: { ST, X, Y, Z, HX, HY, HZ, VX, VY, VZ, SPOT, T }, count: () => count, wake, lay, lampOn, meshes: { asleep, awing }, trails: () => trails, doors: () => doors });
   return M;
 })();
 /* ===================== [BATS 16] END ===================== */
