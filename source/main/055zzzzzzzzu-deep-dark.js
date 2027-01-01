@@ -21,7 +21,7 @@ HH.deep16 = (() => {
   const inCave = (x, y, z) => { const C = R(), X = floor(x), Y = floor(y), Z = floor(z); if (!C.on || !C.open || !inB(X, Y, Z)) return -1; const i = IDX(X, Y, Z); return bit(C.open, i) || bit(C.near, i) && clear(world[i]) ? i : -1; };
   function mouthSeen(x, y, z) { for (const L of [CAVES16.mouths, CAVES16.skies]) for (const m of L) { if (m.x === undefined) continue; const tx = m.x + .5, ty = (m.f || y) + 1.6, tz = m.z + .5, d = Math.hypot(tx - x, ty - y, tz - z); if (d > 74) continue; let t = 1; for (; t < d; t += .7) { const k = t / d, X = floor(x + (tx - x) * k), Y = floor(y + (ty - y) * k), Z = floor(z + (tz - z) * k); if (!inB(X, Y, Z) || !clear(world[IDX(X, Y, Z)])) break; } if (t >= d) return true; } return false; }
   let last = 0, t0 = 0;
-  function look() { const now = performance.now(), dt = Math.min(.1, (now - t0) / 1000); t0 = now; if (now - last > 160) { last = now; let w = 0; try { if (running && !IN.on && !bmOn && !(typeof CAS !== 'undefined' && CAS.on) && typeof CAVES16 !== 'undefined' && CAVES16.on) { const p = inCave(P.x, P.y + 1, P.z); if (p >= 0 && !R().sky.has(p) && P.y + 4 < terrainHeights[floor(P.x) + floor(P.z) * SX]) { M.sees = mouthSeen(P.x, P.y + 1.5, P.z); w = M.sees ? .55 : 1; } } } catch (e) { bad('look', e); } M.want = w; }
+  function look() { const now = performance.now(), dt = Math.min(.1, (now - t0) / 1000); t0 = now; if (now - last > 160) { last = now; let w = 0; try { if (running && !IN.on && !bmOn && !(typeof CAS !== 'undefined' && CAS.on) && typeof CAVES16 !== 'undefined' && CAVES16.on) { let p = inCave(P.x, P.y + 1, P.z); if (p < 0) p = inCave(P.x, P.y + .2, P.z); if (p >= 0 && !R().sky.has(p) && P.y + 4 < terrainHeights[floor(P.x) + floor(P.z) * SX]) { M.sees = mouthSeen(P.x, P.y + 1.5, P.z); w = M.sees ? .55 : 1; } } } catch (e) { bad('look', e); } M.want = w; }
     M.k += Math.max(-dt * 2.2, Math.min(dt * 2.2, M.want - M.k)); if (M.k < .002) M.k = 0; return M.k; }
   M.look = look; M.inCave = inCave;
   const dim = (a, k) => { if (a) for (let i = 0; i < a.length; i++) a[i] *= k; return a; };
@@ -35,12 +35,15 @@ HH.deep16 = (() => {
   { const was = render; render = function () { if (!(typeof L116 !== 'undefined' && L116.refl)) look(); return was.apply(this, arguments); }; }
 
   /* ---------- a body stops where the rock is seen, not where its blocks end, and the feet stand on what is seen ---------- */
-  M.foot = 0; M.pushed = 0; let fx = 0, fz = 0, fwant = 0, fn = 0;
+  M.foot = 0; M.duck = 0; M.pushed = 0;
+  /* where the roof comes down she bows her head: looked for from the eye downward, a hand at a time */
+  let lx = 0, ly = 0, lz = 0, lv = 0; function low() { if (M.k < .3 || P.flying || P.dead) return 0; const d = (P.x - lx) ** 2 + (P.y - ly) ** 2 + (P.z - lz) ** 2; if (d < .0025) return lv; lx = P.x; ly = P.y; lz = P.z; const C = R(), e = P.y + M.foot + (P.eye || 1.62) + .12; for (lv = 0; lv < .95; lv += .11) if (C.field(P.x, e - lv, P.z) < .40) break; return lv; }
+  let fx = 0, fz = 0, fwant = 0, fn = 0;
   function press(C, y, rim) { const s = C.field(P.x, y, P.z); if (s < rim) return; const e = .2, gx = C.field(P.x + e, y, P.z) - C.field(P.x - e, y, P.z), gz = C.field(P.x, y, P.z + e) - C.field(P.x, y, P.z - e), g = Math.hypot(gx, gz) / (2 * e); if (g < .08) return; const m = Math.min(.16, (s - rim) / g), l = Math.hypot(gx, gz), nx = P.x - gx / l * m, nz = P.z - gz / l * m;
     if (bodyBlocked111(nx, P.y + .05, nz, .16, 1.5) && !bodyBlocked111(P.x, P.y + .05, P.z, .16, 1.5)) return; P.x = nx; P.z = nz; const v = (P.vx * gx + P.vz * gz) / l; if (v > 0) { P.vx -= gx / l * v; P.vz -= gz / l * v; } M.pushed++; }
   { const was = updatePlayer; updatePlayer = function (dt) { const r = was.apply(this, arguments); try { if (M.k > .3 && !P.flying && !P.dead) { const C = R(); if (inCave(P.x, P.y + 1, P.z) >= 0) { press(C, P.y + .75, .36); press(C, P.y + 1.55, .34); }
-          if (P.onGround && ((P.x - fx) ** 2 + (P.z - fz) ** 2 > .004 || ++fn > 20)) { fx = P.x; fz = P.z; fn = 0; const h = C.floorAt(P.x, P.y, P.z); fwant = h == null ? 0 : Math.max(-.42, Math.min(.3, h - P.y)); } else if (!P.onGround) fwant = 0; } else fwant = 0; M.foot += (fwant - M.foot) * Math.min(1, (dt || .016) * 11); } catch (e) { bad('body', e); } return r; }; }
-  { const was = feetVis; feetVis = function () { return was.apply(this, arguments) + (M.k > .3 ? M.foot : 0); }; }
+          if (P.onGround && ((P.x - fx) ** 2 + (P.z - fz) ** 2 > .004 || ++fn > 20)) { fx = P.x; fz = P.z; fn = 0; const h = C.floorAt(P.x, P.y, P.z); fwant = h == null ? 0 : Math.max(-.42, Math.min(.3, h - P.y)); } else if (!P.onGround) fwant = 0; } else fwant = 0; M.foot += (fwant - M.foot) * Math.min(1, (dt || .016) * 11); M.duck += (low() - M.duck) * Math.min(1, (dt || .016) * 9); } catch (e) { bad('body', e); } return r; }; }
+  { const was = feetVis; feetVis = function () { return was.apply(this, arguments) + (M.k > .3 ? M.foot - M.duck : 0); }; }
 
   /* ---------- the swimmer and the breath go by the stream's own surface: no tide reaches it ---------- */
   M.top = (X, Z, y) => { if (!inB(X, 1, Z)) return null; let Y = Math.min(SY - 2, floor(y)); for (let n = 0; n < 6 && Y > 0; n++, Y--) if (world[IDX(X, Y, Z)] === WATER) { while (Y < SY - 1 && world[IDX(X, Y + 1, Z)] === WATER) Y++; return Y; } return null; };
@@ -52,9 +55,13 @@ HH.deep16 = (() => {
           r.WI = keep; } } catch (e) { bad('sheet', e); } return r; }; }
   const D6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
+  /* the spring's shaft is water from top to bottom, as it was carved: earth that a later step let fall into it is taken out again */
+  M.clean = () => { const Q = CAVES16.spring, W = typeof TC112 !== 'undefined' && TC112.snap && TC112.snap.w; if (!Q || !W) return 0; let n = 0; for (let y = Q.y0; y < SEA; y++) for (let a = Q.x - 1; a <= Q.x; a++) for (let c = Q.z - 1; c <= Q.z; c++) { const i = IDX(a, y, c); if (W[i] === WATER && world[i] !== WATER && world[i] !== AIR) { setB(a, y, c, WATER); n++; } } return n; };
+  let cleaned = -1;
   /* ---------- the stream, made with each piece of rock (055zzs) ---------- */
   const flow = (x, z, o) => { const L = CAVES16.river && CAVES16.river.path; o[0] = 0; o[1] = 0; if (!L) return o; let b = 1e9; for (let i = 0; i + 1 < L.length; i++) { const ax = L[i][0] + .5, az = L[i][1] + .5, dx = L[i + 1][0] + .5 - ax, dz = L[i + 1][1] + .5 - az, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)), d = (x - ax - dx * t) ** 2 + (z - az - dz * t) ** 2; if (d < b) { b = d; const l = Math.sqrt(l2); o[0] = dx / l; o[1] = dz / l; } } return o; };
   M.water = function (K, x0, z0, y0, y1) {   /* x, y, z, which way it runs (2), how far from the bank (0..1), how much it falls (0 still, 1 falling), a length along the fall */
+    if (cleaned !== CAVES16.gen && running) { cleaned = CAVES16.gen; try { M.cleaned = M.clean(); } catch (e) { bad('shaft', e); } }
     const C = R(), W = CH + 4, T = new Int16Array(W * W).fill(-1), at = (x, z) => T[x - x0 + 2 + (z - z0 + 2) * W], out = [], I = [], f = [0, 0]; let any = false;
     for (let z = z0 - 2; z < z0 + CH + 2; z++) for (let x = x0 - 2; x < x0 + CH + 2; x++) { if (!inB(x, 1, z)) continue; for (let y = Math.min(SY - 2, y1); y >= Math.max(1, y0 - 1); y--) { const i = IDX(x, y, z); if (world[i] === WATER && bit(C.open, i) && world[i + SX * SZ] === AIR) { let n = 0; for (let q = y; q > 0 && world[IDX(x, q, z)] === WATER; q--) n++; if (n > 5) continue; /* the spring's shaft */ T[x - x0 + 2 + (z - z0 + 2) * W] = y; any = true; break; } } }
     K.wl = T; if (any) {
@@ -81,9 +88,9 @@ HH.deep16 = (() => {
       RV.set(mVP); for (let i = 0; i < 4; i++) { RV[12 + i] += 2 * l * mVP[4 + i]; RV[4 + i] = -mVP[4 + i]; } try { draw(RV, l); has = true; M.mirror++; } finally { gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.viewport(vp[0], vp[1], vp[2], vp[3]); } } catch (e) { bad('mirror', e); } };
 
   /* ---------- drawing it, after everything solid ---------- */
-  M.pr = null; const prog = () => M.pr || (M.pr = mkProg(`attribute vec3 aPos;attribute vec4 aFl;attribute float aAl;uniform mat4 uVP;varying highp vec3 vP;varying vec4 vF;varying float vA;void main(){vP=aPos;vF=aFl;vA=aAl;gl_Position=uVP*vec4(aPos,1.);}`,
+  M.pr = null; const prog = () => M.pr || (M.pr = mkProg(`attribute vec3 aPos;attribute vec4 aFl;attribute float aAl;uniform mat4 uVP;varying highp vec3 vP;varying vec4 vF;varying float vA;varying highp vec4 vQ;void main(){vP=aPos;vF=aFl;vA=aAl;vQ=uVP*vec4(aPos,1.);gl_Position=vQ;}`,
 `precision highp float;/* nolight116: the cave's water is lit here */
-uniform sampler2D uRock,uMir;uniform vec3 uCam,uDay;uniform vec4 uPL[8],uPC[8];uniform vec4 uRg[6];uniform float uNL,uT,uHas,uLv,uUnd;uniform vec2 uPx;varying highp vec3 vP;varying vec4 vF;varying float vA;
+uniform sampler2D uRock,uMir;uniform vec3 uCam,uDay;uniform vec4 uPL[8],uPC[8];uniform vec4 uRg[6];uniform float uNL,uT,uHas,uLv,uUnd;varying highp vec3 vP;varying vec4 vF;varying float vA;varying highp vec4 vQ;
 vec2 sl(vec2 p,float k){float e=1./256.;vec2 u=p*k;float a=texture2D(uRock,u).g;return vec2(texture2D(uRock,u+vec2(e*2.,0.)).g-a,texture2D(uRock,u+vec2(0.,e*2.)).g-a);}
 void main(){vec3 V=uCam-vP;float D=length(V);V/=D;vec2 f=vF.xy;float fall=vF.w;vec3 L=vec3(0.);
 if(fall>.01){/* falling: white where it is torn, clear where it is whole */
@@ -93,18 +100,19 @@ float al=fall*(.10+.80*torn);vec3 col=(L*.62+uDay*.5)*(.25+.75*torn);float fo=sm
 vec2 run=vP.xz-f*uT*.34;vec2 n=sl(run,.13)*.9+sl(run*mat2(.8,.6,-.6,.8)-f*uT*.21,.41)*.55+sl(vP.xz*mat2(.6,-.8,.8,.6)+uT*.05,.95)*.22;n*=mix(1.7,1.,vF.z);
 for(int i=0;i<6;i++){vec2 d=vP.xz-uRg[i].xy;float r=length(d),t=uRg[i].z,w=uRg[i].w;if(w>.0){float x=(r-t*.55)*17.;n+=d/max(r,.03)*sin(x)*exp(-x*x*.05)*w*.10/(1.+r*1.5);}}
 vec3 N=normalize(vec3(-n.x*1.15,1.,-n.y*1.15));float under=uUnd;if(under>.5)N=-N;float nv=max(dot(N,V),.02);float F=.025+.975*pow(1.-nv,4.4);
-vec2 sc=gl_FragCoord.xy*uPx+vec2(n.x,n.y)*(.10+.22/(1.+D*.3));vec3 re=uHas>.5&&abs(vP.y-uLv)<.1?texture2D(uMir,clamp(sc,.002,.998)).rgb:vec3(.004);
+vec2 sc=vQ.xy/vQ.w*.5+.5+vec2(n.x,n.y)*(.05+.16/(1.+D*.4));vec3 re=uHas>.5&&abs(vP.y-uLv)<.1?texture2D(uMir,clamp(sc,.002,.998)).rgb:vec3(.004);
 vec3 sp=vec3(0.),near=vec3(0.);for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-vP;float r=length(d),q=clamp(1.-r/(uPL[i].w*2.6),0.,1.);vec3 l=d/r,c=uPC[i].rgb*q*2.1/(1.+.10*r*r);sp+=c*pow(max(dot(N,normalize(l+V)),0.),380.)*7.;near+=c*max(l.y,0.);}
-float thick=mix(.10,1.,vF.z);float ab=(1.-exp(-thick*.62/nv))*.72;vec3 body=vec3(.010,.021,.018)*(near*.8+uDay*.6);
+/* all of this is laid over a picture that is already a film's (055zzs): a share of light counts there as its root */
+float thick=mix(.10,1.,vF.z),pass=exp(-thick*.55/nv);vec3 body=sqrt(vec3(.0030,.0050,.0042)*(near+uDay));sp=sqrt(sp*.5);
 if(under>.5){float al=mix(.25,.96,smoothstep(.45,.75,1.-nv));gl_FragColor=vec4(body*.6*al+sp*.2,al);return;}
-vec3 col=re*F+sp*(.25+F)+body*ab*(1.-F)+uDay*F*.5;float al=clamp(F+(1.-F)*ab,0.,1.);float fo=smoothstep(34.,14.,D);gl_FragColor=vec4(col*fo,mix(1.,al,fo));}`));
+float Fr=sqrt(F);float keep=sqrt((1.-F)*pass);vec3 col=re*Fr*.94+sp*.6+body*(1.-keep)+uDay*F*.5;float al=1.-keep*(1.-.45*Fr);float fo=smoothstep(34.,14.,D);gl_FragColor=vec4(col*fo,mix(1.,al,fo));}`));
   const RG = new Float32Array(24); let rn = 0, nextDrop = 0;
   M.ring = (x, z, w = 1) => { const o = (rn++ % 6) * 4; RG[o] = x; RG[o + 1] = z; RG[o + 2] = 0; RG[o + 3] = w; };
   function rings(now, dt) { for (let i = 0; i < 6; i++) if (RG[i * 4 + 3] > 0) { RG[i * 4 + 2] += dt; RG[i * 4 + 3] = Math.max(0, RG[i * 4 + 3] - dt * .55); } }
   let was = 0;
   { const old = drawBPOverlay; drawBPOverlay = function () { try { if (!bmOn && !(typeof L116 !== 'undefined' && L116.refl)) paint(); } catch (e) { bad('water', e); } return old.apply(this, arguments); }; }
   function paint() { const C = R(); M.drawn = 0; if (!C.on || !C.tex) return; let any = false; for (const K of C.list) if (K.wn && K.d < 46) { any = true; break; } if (!any) return; const p = prog(), now = performance.now(), dt = Math.min(.1, (now - was) / 1000); was = now; rings(now, dt); gl.useProgram(p.p); enableAttrs(p.a.aPos, p.a.aFl, p.a.aAl); gl.uniformMatrix4fv(p.u.uVP, false, mVP); gl.uniform3f(p.u.uCam, camEx, camEy, camEz);
-    gl.uniform4fv(p.u['uPL[0]'], C.PL); gl.uniform4fv(p.u['uPC[0]'], C.PC); gl.uniform4fv(p.u['uRg[0]'], RG); gl.uniform1f(p.u.uNL, C.lights); gl.uniform1f(p.u.uT, now / 1000 % 600); gl.uniform1f(p.u.uHas, has ? 1 : 0); gl.uniform1f(p.u.uLv, M.level == null ? -9 : M.level); gl.uniform1f(p.u.uUnd, P.headWater ? 1 : 0); gl.uniform2f(p.u.uPx, 1 / cv.width, 1 / cv.height); const d = 0; gl.uniform3f(p.u.uDay, d, d, d);
+    gl.uniform4fv(p.u['uPL[0]'], C.PL); gl.uniform4fv(p.u['uPC[0]'], C.PC); gl.uniform4fv(p.u['uRg[0]'], RG); gl.uniform1f(p.u.uNL, C.lights); gl.uniform1f(p.u.uT, now / 1000 % 600); gl.uniform1f(p.u.uHas, has ? 1 : 0); gl.uniform1f(p.u.uLv, M.level == null ? -9 : M.level); gl.uniform1f(p.u.uUnd, P.headWater ? 1 : 0); const d = 0; gl.uniform3f(p.u.uDay, d, d, d);
     gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.uniform1i(p.u.uRock, 5); gl.activeTexture(gl.TEXTURE6); const six = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, has ? tex : C.tex); gl.uniform1i(p.u.uMir, 6); gl.activeTexture(gl.TEXTURE0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.CULL_FACE);
     for (const K of C.list) { if (!K.wn || K.d > 46) continue; gl.bindBuffer(gl.ARRAY_BUFFER, K.wb.vb); gl.vertexAttribPointer(p.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(p.a.aFl, 4, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(p.a.aAl, 1, gl.FLOAT, false, 32, 28); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.wb.ib); gl.drawElements(gl.TRIANGLES, K.wn, gl.UNSIGNED_SHORT, 0); M.drawn++; }

@@ -69,12 +69,14 @@ const CAVEROCK16 = (() => {
     out[o] = r * .5; out[o + 1] = g * .5; out[o + 2] = b * .5;
   }
 
+  /* the spring's shaft is two blocks wide: the blur would close it, so its throat is kept open */
+  const throat = (px, py, pz) => { const s = CAVES16.spring; if (!s || py < s.y0 + 2) return 0; const dx = px - s.x, dz = pz - s.z, d = dx * dx + dz * dz; return d > 3.2 ? 0 : .17 * (1 - d / 3.2); };
   /* what the rock adds to the blocks: slow bulges, lumps of an arm's length, smaller ones, and on the walls the shelves the lava left where it stood a while (they stand out a hand or two, soft below, sharper above) */
   function shape(px, py, pz) { const t = py * .86 + 1.9 * vn(px * .09, 3, pz * .09), u = t - Math.floor(t), shelf = u < .72 ? u / .72 : (1 - u) / .28;
     return .15 * (vn(px * .33, py * .33, pz * .33) - .5) + .17 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .10 * (vn(px * 1.55 + 3, py * 1.7, pz * 1.55 + 9) - .5) + .085 * (shelf * shelf - .33) * (.35 + .9 * vn(px * .17 + 40, py * .3, pz * .17)); }
   /* the same rock asked for at one point, while the game runs: 0 open, 1 solid, .5 its skin. Eight corners of the blurred blocks; nothing is made anew */
   const KW = [1, 2, 1]; const solidAt = (X, Y, Z) => { let s = 0; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) { const a = X + x, b = Y + y, c = Z + z; if (!inB(a, b, c) || !isOpenB(world[IDX(a, b, c)])) s += KW[x + 1] * KW[y + 1] * KW[z + 1]; } return s / 64; };
-  api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz); };
+  api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz); };
   /* how high the skin of the floor lies under a point, looked for within an arm's length of y; null: no floor there */
   api.floorAt = (x, y, z) => { let a = y + .5, fa = api.field(x, a, z); if (fa > .5) return null; for (let b = a - .2; b > y - 1; b -= .2) { const fb = api.field(x, b, z); if (fb > .5) return b + .2 * (fb - .5) / (fb - fa || 1); fa = fb; } return null; };
 
@@ -99,7 +101,7 @@ const CAVEROCK16 = (() => {
       const a = Sb[i] + (Sb[i + sx] - Sb[i]) * fx, b = Sb[i + sz] + (Sb[i + sz + sx] - Sb[i + sz]) * fx, c = Sb[i + sy] + (Sb[i + sy + sx] - Sb[i + sy]) * fx, d = Sb[i + sy + sz] + (Sb[i + sy + sz + sx] - Sb[i + sy + sz]) * fx;
       const e = a + (b - a) * fz, f = c + (d - c) * fz; return e + (f - e) * fy; };
     /* the rock's own shape: slow bulges, smaller lumps, and the flow lines on the walls */
-    const F = (px, py, pz) => { const s = sbAt(px, py, pz); return s < .03 || s > .97 ? s : s + shape(px, py, pz); };
+    const F = (px, py, pz) => { const s = sbAt(px, py, pz); return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz); };
     /* samples every half block over the chunk and one block round it */
     const h = .5, sx0 = x0 - 1, sz0 = z0 - 1, sy0 = y0, nx = (CH + 2) * 2 + 1, nz = nx, ny = (y1 - y0) * 2 + 1, si = (i, j, k) => i + nx * (k + nz * j);
     const Fv = new Float32Array(nx * ny * nz); for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) { yield; for (let i = 0; i < nx; i++) Fv[si(i, j, k)] = F(sx0 + i * h, sy0 + j * h, sz0 + k * h); }
@@ -223,7 +225,7 @@ vec3 tilt=(w.x*vec3(0.,a.r,a.g)+w.y*vec3(b.g,0.,b.r)+w.z*vec3(c0.g,c0.r,0.))*(1.
 /* closer than an arm: grains of a millimetre */
 float close=smoothstep(2.6,.7,length(uCam-p));if(close>.0){vec3 g1=texture2D(uRel,ux*4.3+.1).rgb*w.x+texture2D(uRel,uy*4.3+.3).rgb*w.y+texture2D(uRel,uz*4.3+.7).rgb*w.z;tilt+=(w.x*vec3(0.,g1.r,g1.g)+w.y*vec3(g1.g,0.,g1.r)+w.z*vec3(g1.g,g1.r,0.)-.5*(1.-w))*1.2*close;h=mix(h,g1.b,.35*close);}
 float dist=length(uCam-p);vec3 n=normalize(N+tilt*mix(1.15,.8,vSK.y));
-vec3 c=texture2D(uCol,ux).rgb*w.x+texture2D(uCol,uy).rgb*w.y+texture2D(uCol,uz).rgb*w.z;c*=c;c*=vC*2.;
+vec3 c=texture2D(uCol,ux).rgb*w.x+texture2D(uCol,uy).rgb*w.y+texture2D(uCol,uz).rgb*w.z;c*=c;c*=vC*1.62;c=mix(vec3(dot(c,vec3(.33))),c,.92);
 vec3 q=texture2D(uRock,ux*.31).rgb*w.x+texture2D(uRock,uy*.31).rgb*w.y+texture2D(uRock,uz*.31).rgb*w.z;c*=.72+.56*q.g;c*=.55+.75*H;
 /* what the water does: black and slick where it splashes, a pale line of lime where it once stood, the flame's light lost in it below */
 float dw=vSK.w+(q.g-.5)*.14+(h-.5)*.05,wet=smoothstep(-.34,-.04,dw),under=smoothstep(-.01,.03,dw);float ring=smoothstep(-.62,-.47,dw)*(1.-smoothstep(-.42,-.33,dw))*smoothstep(.35,.62,h*.5+q.r*.6);
@@ -233,7 +235,7 @@ float reg=texture2D(uRock,p.xz*.021+p.y*.013+.13).g,zone=smoothstep(.56,.72,reg)
 float kind=texture2D(uRock,p.xz*.013+.61).g;vec3 mc=kind>.56?vec3(.50,.50,.45):kind<.36?vec3(.36,.13,.07):vec3(.50,.39,.10);c=mix(c,mc*(.55+.6*h),mat*.86);
 float crust=roof*smoothstep(.62,.9,h)*smoothstep(.5,.75,q.g);c=mix(c,vec3(.42,.40,.36),crust*.55*(1.-vSK.y));
 float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat);
-vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(1.05,.50,.62);
+vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(.70,.42,.50);
 for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d),k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;vec3 l=d/r,lc=uPC[i].rgb;lc=mix(vec3(dot(lc,vec3(.35,.5,.15))),lc,.66)*k*2.5/(1.+.15*r*r);
 float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,18.)*.10*smo+pow(nh,140.)*1.6*wet*(1.-under)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
 if(under>.01){float ca=texture2D(uRock,p.xz*.33+uT*.021).g+texture2D(uRock,p.zx*.41-uT*.017).g;L*=.75+1.5*pow(clamp(1.-abs(ca-1.02)*3.4,0.,1.),3.);}
