@@ -20,6 +20,14 @@
 - **[G]** So whoever turned Pale here squatted in life, and the body still does it: flat on the soles, knees at the chest, arms round them or hanging. That is why squatting is the commonest way they wait at a cave mouth, before sitting against the rock and standing.
 - **[G]** The same belongs to the living Keilan: by the fire, at the grinding stone, over the shellfish. Worth a pose of its own for whoever works on them.
 
+## Those who live in the water (1 January 2027)
+
+For the Pale in the stream under Lisuna's village (task 100). `HH.paleMade16.person(dna, { wet: 1 })`, kept as `dna.pale17.wet`, 0 to 1.
+
+- Skin that stays wet turns pale, soft and creased, hands and feet first. [S] (source and the rest of the research: [the river tube](RIVER-TUBE.md))
+- In the game: hands and feet a shade lighter than the rest and full of fine creases, the clay and the dried blood washed off, the eye clouded almost white, and everything on them wet: skin, hair that hangs in strands, clothes. The pupils open in the dark by themselves. [G]
+- It asks the one place where a bath and the sea already say how wet somebody is, so nothing new runs while drawing.
+
 ## Gaps
 
 - No measured skin colours for a bloodless or starved person were found, for light or for dark skin.

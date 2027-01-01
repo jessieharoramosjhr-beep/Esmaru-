@@ -55,7 +55,7 @@ const PALEMADE16 = (() => {
     /* the years show: whoever is drawn as thirty (the old game knows no other age for them) carries their lines and grey hair in the recipe */
     r.skin.ln = Math.round(ss(28, 80, age) * 92); if (age > 40) r.hair.grey = Math.max(r.hair.grey || 0, Math.round(ss(38, 74, age) * 90)); r.skin.tired = 30; r.skin.lip = -20; const long = { 'wound-knot': 'loose-long', 'pinned-braid': 'loose-long', 'low-knot': 'loose-long' }; if (long[r.hair.style] && rn() < .8) r.hair.style = long[r.hair.style];      /* nobody has pinned it up since */
     if (r.beard && r.beard.style === 'stubble') r.beard.style = 'short'; if (!r.beard) d.beard = 'none';
-    d.pale17 = { people: was, age, sex }; if (was !== 'castilian') d.charlabOriginal = true; delete d.hhOriginalRole; d.face16 = r; d._v = (Number(d._v) || 1) + 1; dress(d, was, seed); api.made++; return true;
+    d.pale17 = { people: was, age, sex }; if (o.wet > 0) d.pale17.wet = cl(+o.wet, 0, 1); if (was !== 'castilian') d.charlabOriginal = true; delete d.hhOriginalRole; d.face16 = r; d._v = (Number(d._v) || 1) + 1; dress(d, was, seed); api.made++; return true;
   }
   api.person = person;
   /* what they died in. A Keilan: the skirt, the wrap or the cape the island makes for them by their number (032, 055zzz7d). A Castilian: shirt and hose of undyed wool and linen */
@@ -86,12 +86,14 @@ const PALEMADE16 = (() => {
   c=mix(c,uP*vec3(.44,.39,.43)*(.62+.5*d)*(.80+.35*n3(p*vec3(420.,60.,420.))),lip*.86);      /* lips: slate, dry, cracked upright */
   float so=m.x*(.72+.5*pat);c*=exp(-so*vec3(.88,1.16,.96)*uK2.z);c*=exp(-smoothstep(.55,1.,m.x)*vec3(.16,.58,.50)*.42);      /* eyes in a hollow the colour of a bruise, red at the rim */
  }
+ /* who lives in the stream under the ground: [S] skin that stays wet turns pale, soft and creased, hands and feet first (docs/research/RIVER-TUBE.md). The rest is washed a shade paler, and the clay and the blood are off it */
+ if(uK2.w>.01){c=mix(c,vec3(dot(c,W))*vec3(1.02,1.03,1.0),.30*uK2.w);if(uBody>.5){float mac=uK2.w*smoothstep(.60,.90,m.w),cz=abs(n3(p*vec3(240.,95.,240.)+n3(p*70.)*2.)-.5);c=mix(c,uP*vec3(1.24,1.22,1.17)*(.84+.22*n3(p*120.)),mac*.72);c*=1.-mac*.46*(1.-smoothstep(.015,.085,cz));}}
  /* sores and scratches */
  vec3 g=p*64.;vec3 gi=floor(g),gf=g-gi-.5;float so2=step(.965,h3(gi+3.))*(1.-smoothstep(.12,.42,length(gf+(vec3(h3(gi),h3(gi+1.),h3(gi+2.))-.5)*.4+.25*(fine-.5))));c=mix(c,vec3(.090,.022,.013)*(.6+.8*fine),so2*.75*(1.-own));
  /* the dust and clay of the tubes: in patches, in every crease, thick at the knees, feet and hands */
- float du=f3(p*vec3(13.,8.,13.)+11.)*.55+n3(p*vec3(70.,34.,70.))*.27+n3(p*190.)*.18,di=smoothstep(.62-.42*m.w-.16*uK.y,1.10-.40*m.w-.16*uK.y,du+(1.-min(d,1.))*.30);vec3 clay=mix(vec3(.105,.068,.043),vec3(.052,.043,.037),n3(p*7.+2.))*(.75+.5*fine);c=mix(c,clay,di*.80*(1.-own));
+ float du=f3(p*vec3(13.,8.,13.)+11.)*.55+n3(p*vec3(70.,34.,70.))*.27+n3(p*190.)*.18,di=smoothstep(.62-.42*m.w-.16*uK.y,1.10-.40*m.w-.16*uK.y,du+(1.-min(d,1.))*.30)*(1.-.86*uK2.w);vec3 clay=mix(vec3(.105,.068,.043),vec3(.052,.043,.037),n3(p*7.+2.))*(.75+.5*fine);c=mix(c,clay,di*.80*(1.-own));
  /* blood that dried: round the mouth and down the chin, on the chest and the forearms of one that has fed. Brown-black where it is thick, rust at the edge */
- float dr=f3(p*vec3(120.,26.,120.)+2.)*.6+n3(p*58.+8.)*.4,cr=n3(p*210.)*.6+n3(p*470.)*.4,bl=m.y*uK.x*1.7-dr*1.06,b1=smoothstep(.02,.14,bl),b2=smoothstep(.16,.46,bl+(cr-.5)*.22);c=mix(c,mix(c*vec3(.44,.27,.21),vec3(.050,.0165,.0105),.62)*(.75+.5*cr),b1*.88);c=mix(c,vec3(.0165,.0060,.0044)*(.45+1.1*cr),b2*.95);
+ float dr=f3(p*vec3(120.,26.,120.)+2.)*.6+n3(p*58.+8.)*.4,cr=n3(p*210.)*.6+n3(p*470.)*.4,bl=m.y*uK.x*1.7-dr*1.06-uK2.w*.62,b1=smoothstep(.02,.14,bl),b2=smoothstep(.16,.46,bl+(cr-.5)*.22);c=mix(c,mix(c*vec3(.44,.27,.21),vec3(.050,.0165,.0105),.62)*(.75+.5*cr),b1*.88);c=mix(c,vec3(.0165,.0060,.0044)*(.45+1.1*cr),b2*.95);
  c=mix(c,s*vec3(.62,.56,.54)+vec3(.012,.012,.010),own*(1.-b1*.7));      /* gums and teeth: bloodless and stained */
  gl_FragColor=vec4(toS(c)+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);}`;
   let pr = null, mask = null, nbuf = null, pbuf = null; api.glsl = [V, F]; api.anew = () => { pr = null; };      /* the two programs, and to read them again: for trying things in the studio */
@@ -113,7 +115,7 @@ const PALEMADE16 = (() => {
   /* how pale: a measure of the person's own dark, cooled. The darkest go to a grey-brown ash, the lightest come near to Aulinai (.468 .392 .342 in light) and nobody is white */
   const LUM = t => t[0] * .25 + t[1] * .60 + t[2] * .15, ASH = [1.165, .985, .785];
   api.pale = (t, out) => { const a = LUM(t) || .1, L = .085 + .92 * Math.pow(a, .86); out = out || [0, 0, 0]; for (let i = 0; i < 3; i++) out[i] = L * ASH[i] * (.80 + .20 * (t[i] / a) / [1.62, .82, .42][i]); return out; };
-  const state = r => { const d = r.dn, rn = rng((d.face16.seed || 1) ^ 0x6A09E667), t = d.pale16 && d.pale16.t || 'feral', fed = t === 'feral' ? .22 + .5 * rn() : t === 'speaking' ? .55 + .45 * rn() : .35 + .3 * rn(); return { fed, dirt: t === 'feral' ? .55 + .45 * rn() : t === 'speaking' ? .30 + .3 * rn() : .15 + .2 * rn(), vein: t === 'feral' ? 1.5 : t === 'speaking' ? 1.15 : .8, marble: .5 + .6 * rn(), side: rn() < .5 ? -1 : 1, liv: .35 + .75 * rn(), eye: t === 'feral' ? 1.05 : .72, cloud: .45 + .4 * rn() }; };
+  const state = r => { const d = r.dn, w = d.pale17 && d.pale17.wet || 0, rn = rng((d.face16.seed || 1) ^ 0x6A09E667), t = d.pale16 && d.pale16.t || 'feral', fed = t === 'feral' ? .22 + .5 * rn() : t === 'speaking' ? .55 + .45 * rn() : .35 + .3 * rn(); return { fed, dirt: t === 'feral' ? .55 + .45 * rn() : t === 'speaking' ? .30 + .3 * rn() : .15 + .2 * rn(), vein: t === 'feral' ? 1.5 : t === 'speaking' ? 1.15 : .8, marble: .5 + .6 * rn(), side: rn() < .5 ? -1 : 1, liv: .35 + .75 * rn(), eye: t === 'feral' ? 1.05 : .72, cloud: (.45 + .4 * rn()) * (1 - w) + .93 * w, wet: w }; };
   api.state = state;
   MD.lay = function (r, out, k) {
     if (!r.dn.cann || k.quick) return; const t0 = performance.now(), o = k.one, A = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, NH = 13471;
@@ -123,7 +125,7 @@ const PALEMADE16 = (() => {
       const size = body ? k.bs : k.size, src = out[body * 2], to = k.blank(size, true); gl.bindTexture(gl.TEXTURE_2D, src); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);      /* its smaller copies are made only at the very end: read through them it is black */ k.onto(to, size); k.pass(copy(), { uA: src }, () => {}); gl.useProgram(pr.p); enableAttrs(pr.a.aQ, pr.a.aP, pr.a.aN, pr.a.aC);
       gl.bindBuffer(A, o.vb); gl.vertexAttribPointer(pr.a.aQ, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.bindBuffer(A, pbuf); gl.vertexAttribPointer(pr.a.aP, 3, gl.FLOAT, false, 12, 0); gl.bindBuffer(A, nbuf); gl.vertexAttribPointer(pr.a.aN, 3, gl.BYTE, true, 3, 0); gl.bindBuffer(A, mb); gl.vertexAttribPointer(pr.a.aC, 4, gl.UNSIGNED_BYTE, true, 4, 0); gl.bindBuffer(E, o.ib);
       [['uA', src], ['uB', k.F.skin], ['uH', k.F.hold], ['uM', k.Z.m]].forEach(([n, t], i) => { if (u[n]) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); } }); gl.activeTexture(gl.TEXTURE0);
-      gl.uniform3fv(u.uTone, k.tone); gl.uniform3fv(u.uP, P); gl.uniform4f(u.uK, q.fed, q.dirt, q.vein, q.marble); gl.uniform4f(u.uK2, q.side, q.liv, q.eye, 0); gl.uniform1f(u.uSeed, k.seed); gl.uniform1f(u.uBody, body);
+      gl.uniform3fv(u.uTone, k.tone); gl.uniform3fv(u.uP, P); gl.uniform4f(u.uK, q.fed, q.dirt, q.vein, q.marble); gl.uniform4f(u.uK2, q.side, q.liv, q.eye, q.wet); gl.uniform1f(u.uSeed, k.seed); gl.uniform1f(u.uBody, body);
       const from = body ? o.J.head : 0, count = body ? o.J.all - o.J.head : o.J.head; for (const [x, y] of [[-2, -2], [2, -2], [-2, 2], [2, 2], [-1, 0], [1, 0], [0, -1], [0, 1], [0, 0]]) { gl.viewport(x, y, size, size); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, from * 2); }
       gl.deleteTexture(src); out[body * 2] = to;
     }
@@ -141,7 +143,7 @@ const PALEMADE16 = (() => {
   /* a third fewer points of picture than the living: there are many of them, and they keep to the dark */
   MD.sizeOf = r => r.dn.cann ? small() ? 512 : 1024 : 0;
   /* hair that nobody combs: dust in it, the shine gone */
-  MD.tint = (r, h) => { if (!r.dn.cann) return; const dust = [.060, .046, .034]; for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); if (h.grey) h.grey = h.grey * .58; h.a = h.a.map(v => v * .22); h.b = h.b.map(v => v * .20); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
+  MD.tint = (r, h) => { if (!r.dn.cann) return; const wet = r.dn.pale17 && r.dn.pale17.wet || 0, dust = [.060, .046, .034].map(v => v * (1 - wet)); for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); if (h.grey) h.grey = h.grey * .58; h.a = h.a.map(v => v * (.22 + .5 * wet)); h.b = h.b.map(v => v * (.20 + .5 * wet)); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
   /* what they died in has been on them ever since (055zzz7d and 055zzz7c draw it): how torn, how dirty, how bloody, whose */
   const RAG = new WeakMap(); GARB16.rag = dn => { if (!dn.face16) return null; const t = dn.pale16 && dn.pale16.t || 'feral'; let q = RAG.get(dn); if (q && q.t === t) return q.v; const s = state({ dn }), rn = rng((dn.face16.seed || 1) ^ 0x1F83D9AB); q = { t, v: new Float32Array([(t === 'feral' ? .62 : t === 'speaking' ? .36 : .22) + .34 * rn(), .45 + .5 * s.dirt, s.fed * .85, rn()]) }; RAG.set(dn, q); return q.v; };
   /* and the small things are lost: few still have their string of beads, nobody a shawl laid as it should be */
@@ -150,6 +152,9 @@ const PALEMADE16 = (() => {
   MD.eyed = (r, e) => {
     if (!r.dn.cann) { return; } const q = state(r), veil = [.150, .172, .176]; for (const I of [e.face.iris].concat(e.face.iris2 ? [e.face.iris2] : [])) for (let k = 0; k < 2; k++) for (let i = 0; i < 3; i++) I[k][i] = I[k][i] * (1 - q.cloud) + veil[i] * q.cloud * (k ? 1.25 : .62);
     e.face.white = new Float32Array([.36, .275, .205]); e.J.dry = .75; const h = e.J.hands; h.work = .55 + .4 * q.dirt; };
+
+  /* whoever lives in the water (pale17.wet, 0 to 1: docs/research/RIVER-TUBE.md, for the Pale under Lisuna's village) is wet from it all the time. Skin, hair, hands and clothes all ask the one place where a bath and the sea say so (055zn) */
+  if (typeof faceUniforms === 'function') { const old = faceUniforms; faceUniforms = function (pr, dn) { const r = old.apply(this, arguments), w = dn && dn.pale17 && dn.pale17.wet; if (w && pr && pr.u && pr.u.uBathWet) gl.uniform1f(pr.u.uBathWet, w); return r; }; }
 
   /* ---------- 4. in the world ---------- */
   const isPale = e => !!(e && e.cdna && typeof FOE_TYPES69 !== 'undefined' && FOE_TYPES69.has(e.type)), story = e => e && e.ph1195 && typeof PH_CAST !== 'undefined' ? PH_CAST[e.ph1195.key] : null;
