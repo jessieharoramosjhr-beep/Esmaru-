@@ -22,6 +22,8 @@
 | [game/images/opening/11-willa-door.jpg](../../../game/images/opening/11-willa-door.jpg) | 93468 |
 | [game/images/opening/12-boat-away.jpg](../../../game/images/opening/12-boat-away.jpg) | 36183 |
 | [game/images/opening/13-title.jpg](../../../game/images/opening/13-title.jpg) | 155337 |
+| [game/images/sky/clouds-s.jpg](../../../game/images/sky/clouds-s.jpg) | 153603 |
+| [game/images/sky/clouds.jpg](../../../game/images/sky/clouds.jpg) | 390711 |
 | [game/images/title/FONTS-LICENSE.txt](../../../game/images/title/FONTS-LICENSE.txt) | 8859 |
 | [game/images/title/menu-italic.woff2](../../../game/images/title/menu-italic.woff2) | 17668 |
 | [game/images/title/menu.woff2](../../../game/images/title/menu.woff2) | 18200 |

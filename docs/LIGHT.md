@@ -117,3 +117,23 @@ its own, noon at any hour and in any cave, so it shone beside the black hand. Pe
 | Cost for one person | .1 millionth of a second | about 1 |
 
 **Gap:** a house built by the player has corners, and its light is as coarse as its squares (.2 in 5 cm at the worst place found).
+
+## The clouds (31 Dec 2026)
+Until today the sky had twenty-two smooth lenses about sixty metres up, just over the pines, and scraps of the cloud sea (039) that showed as three or four stripes from below.
+
+**What the real ones do**
+- The trade wind's cumulus stands between about 500 and 2000 m; the inversion holds its top down **[S]** ([Trade wind cumulus](https://en.wikipedia.org/wiki/Trade_wind_cumulus_cloud)).
+- That inversion lies at about 1300 m on average over the Canary Islands, and the sea of cloud under it lies against the northern coasts **[S]** ([site study for the Teide observatory](https://arxiv.org/pdf/1307.4989)).
+- Foot and top of that layer have come down in recent years **[S]** ([ULL, 2025](https://www.ull.es/portal/noticias/en/2025/11/11/un-estudio-de-la-ull-evidencia-el-descenso-del-mar-de-nubes-en-la-macaronesia-central-por-el-cambio-global/)). For the 1400s we therefore keep the older height **[G]**.
+- How much of the sky they cover month by month: no source found yet. The amounts in the game are **[G]**: about six tenths of the clouds stand in a trade wind, a quarter in still air, nearly none at the height of a calima, all of them at a front.
+
+**How they are made.** `tools/sky/bake-clouds.py` grows eight clouds in three dimensions (bubbles on bubbles, a flat foot, skin pushed about by noise), lets light into each along six sides and looks through it once. The
+picture (`game/images/sky/clouds.jpg`, 390 KB; half size on phones, 150 KB) holds, per cloud: light from the right, the left, above, in front, behind, and how solid it is. The shader weighs these by where the sun stands. So one picture
+does for noon, for a low sun, for a bright rim against the light and for the moon. `055zzzzzzzzk7-clouds.js` sets sixty of them out, one to thirty kilometres off, feet at a thousand metres.
+
+**Under a closed sky (1 Jan 2027).** When the top of the sky has lost its blue (grey weather, rain, storm) no sun falls on what drifts below it: the clouds are grey and darker than the lid. The cloud atlas of the World Meteorological Organization calls them *pannus*: ragged shreds under rain cloud, dark or grey against the lighter grey of the cloud base above **[S\*]** ([pannus](https://cloudatlas.wmo.int/en/clouds-accessory-pannus.html), [nimbostratus](https://cloudatlas.wmo.int/en/clouds-genera-nimbostratus.html); read as extracts in a search, not the pages themselves). How dark here is **[G]**. In the studio the weather of a shot lasts one picture, so the clouds take their amount at once there; in the game they gather and go by the minute. A cloud that is forming is whole, small and faint; until then only its thickest specks stood in the sky, as smears high up.
+
+**Cost.** One draw, no new objects in a frame. Test: `tests/clouds.cjs`.
+
+**Not done.** Nothing stands straight overhead (a side view cannot be seen from below). Their shadows on the land are 039's and do not yet belong to the clouds one sees.
+

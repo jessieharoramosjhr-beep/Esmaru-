@@ -34,6 +34,11 @@
 | [game/characters/animals/rabbit-paint.jpg](../../../game/characters/animals/rabbit-paint.jpg) | 3673277 |
 | [game/characters/animals/rabbit.bin](../../../game/characters/animals/rabbit.bin) | 1896488 |
 | [game/characters/animals/rabbit.json](../../../game/characters/animals/rabbit.json) | 3691 |
+| [game/characters/animals/turnstone-breeding.jpg](../../../game/characters/animals/turnstone-breeding.jpg) | 264438 |
+| [game/characters/animals/turnstone-relief.jpg](../../../game/characters/animals/turnstone-relief.jpg) | 405652 |
+| [game/characters/animals/turnstone-winter.jpg](../../../game/characters/animals/turnstone-winter.jpg) | 255208 |
+| [game/characters/animals/turnstone.bin](../../../game/characters/animals/turnstone.bin) | 692696 |
+| [game/characters/animals/turnstone.json](../../../game/characters/animals/turnstone.json) | 439 |
 | [game/characters/astc.json](../../../game/characters/astc.json) | 644 |
 | [game/characters/cheto/albedo.2k.astc](../../../game/characters/cheto/albedo.2k.astc) | 1871452 |
 | [game/characters/cheto/albedo.astc](../../../game/characters/cheto/albedo.astc) | 626436 |

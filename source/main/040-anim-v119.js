@@ -881,7 +881,10 @@ function pkw119Build() {
     const wallH = 2 + (pkw119R(x, z, 23) < .45 ? 1 : 0), lvl = h0 + wallH, len = 6 + Math.floor(pkw119R(x, z, 24) * 5), half = Math.floor(len / 2); let ok = true;
     for (let k = -half; k <= half && ok; k++) for (let r = 0; r <= 4; r++) { const X = x + ax * k + ux * r, Z = z + az * k + uz * r; if (!free(X, Z)) { ok = false; break; } if (terrainHeights[X + Z * SX] > lvl + 1) { ok = false; break; } }
     if (!ok) continue;
-    for (let k = -half; k <= half; k++) { const X = x + ax * k, Z = z + az * k, h = terrainHeights[X + Z * SX]; for (let y = h + 1; y <= lvl; y++) world[IDX(X, y, Z)] = COB; touch(X, Z);
+    /* nobody walls up a cliff: where the ground falls away below it the terrace ends, and what would be left of it must still be a terrace (31 Dec 2026: a slab of masonry seven metres high stood on the beach by the
+       south rocks). Its place stays taken either way, so nothing else on the island moves */
+    let fit = 0; for (let k = -half; k <= half; k++) { const q = lvl - terrainHeights[(x + ax * k) + (z + az * k) * SX]; if (q > 0 && q <= 3) fit++; }
+    if (fit >= 5) for (let k = -half; k <= half; k++) { const X = x + ax * k, Z = z + az * k, h = terrainHeights[X + Z * SX]; if (lvl - h > 3) continue; for (let y = h + 1; y <= lvl; y++) world[IDX(X, y, Z)] = COB; touch(X, Z);
       for (let r = 1; r <= 4; r++) { const X2 = X + ux * r, Z2 = Z + uz * r, i2 = X2 + Z2 * SX, h2 = terrainHeights[i2]; if (h2 < lvl) { for (let y = h2; y <= lvl; y++) world[IDX(X2, y, Z2)] = y === lvl ? GRASS : DIRT; terrainHeights[i2] = lvl; } touch(X2, Z2); } }
     for (let k = -half - 1; k <= half + 1; k++) for (let r = -1; r <= 5; r++) mark(x + ax * k + ux * r, z + az * k + uz * r); ter++; PKW119.log.push(['terrace', x, z, wallH]);
   }

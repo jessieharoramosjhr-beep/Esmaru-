@@ -8,6 +8,9 @@ How the island’s plants move in the wind, and how they sow themselves. The spe
 
 Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages; also the back part of the plant brief). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.
 
+## Six plants of the shore and the wood behind it (31 Dec 2026)
+Sea lettuce, salado, sea lavender and jara (`055zzzzzzzzk2-shore-plants`), tamarisk and faya (`055zzzzzzzzk3-shore-trees`), what they are good for (`055zzzzzzzzk5-plant-uses`) and how each tree looks when it is dead (`055zzzzzzzzk6-dead-trees`). Each goes through its year, drinks the rain, bends in the wind and is crushed by a foot like the flowers of the village. **Pines, tree heath and laurel no longer stand near the sea, on any shore.** Sources, months and gaps: [SHORE-AND-WOOD-PLANTS](research/SHORE-AND-WOOD-PLANTS.md). Trunks of wild palms and cardones stop a body where their bark and stems are (`055zzzzzzzzc2-wild-trunks`, FOOT: palm .35, cardón .55 of the drawn foot).
+
 ## Names, checked against the atlas
 
 | Atlas | Game id | Mesh |
