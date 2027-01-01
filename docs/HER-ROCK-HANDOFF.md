@@ -14,15 +14,18 @@ Branch `claude/relaxed-ritchie-hf9qis`, always the same as `main` after a push. 
 | Dragon trees dark over pale stems, dark from beneath, the dead ones bare with broken arms | `055zzzzzzzzc` `others()`, `055zzzzz5` `un16`, `055zzzzzzzzk6` | `dragon-tree`, `clouds` |
 | Haze over far land, evening mist from a height, no pale square and no line in the sea, no mirrored specks | `031` `l116fog`, `014` `pl`, `038` `seaFloor`, `055zzzzz2`, [LIGHT.md](LIGHT.md) | pictures `h1-high`, `v1`, `m1`: no test of its own yet |
 | The trade wind's clouds; grey under a closed sky; the cloud of the heights only near the ground it hangs on | `055zzzzzzzzk7-clouds.js`, `039` line 193, [LIGHT.md](LIGHT.md) | `clouds` |
+| Orchil on its rock: crusted basalt that stays and stops a body, brown beards out of the sun and over the spray; scraped with Y, back after two years, bought by the shop | `055zzzzzzzzk9-orchil.js`, `uStone16` 25 in `055zzzzzzzzk4`, [ORCHIL](research/ORCHIL.md) | `orchil` |
+| Beach stones and sand no longer climb rocks in upright wedges; old lava made again; the gaps between painted stones dark | `038` `rk16`, `g9lava`, `g9pebble`, [SHORE.md](SHORE.md) | pictures |
 | Ledges without knife edges, feet on the rock one sees | `038` `g9sk`, `055zzzzzl-crags.js` | `feet-on-rock` |
 
 ## Still open, worst first
 - A square-cut shelf of sand may still stand in places.
-- Lava rock was not looked at in every light, from afar and on a phone; on a steep corner of her rock the texture is smeared; in the gorge its seams show very near.
-- Painted stones have thin pale rims close up. The birds of `049` in the sky are cubes.
+- Lava rock was not looked at on a phone; in the gorge its seams show very near. On beach stones that lie on a slope the painted ones are drawn out downhill.
+- The birds of `049` in the sky are cubes.
 - Turnstones: the winter breast a little dark and even, pecking tips steeply, the breeding back patchy; their cost on a phone is not measured.
 - From very high up the land beyond 155 m is not drawn: a faint darker rectangle shows there on the sea. Trees thin out from 74 m.
 - `dragon-tree` measured her 21 cm from the wood once (30 is the limit), where she steps over the roots; alone the same part passed.
+- Orchil: no island word yet, nobody makes the dye, and nobody hangs on a rope for it.
 - A hamlet by the sea cave at 11, 152, when row 99's recipe `HH.hamlet16` is there.
 
 ## The log, 1 January 2027, 02:05 to 02:43

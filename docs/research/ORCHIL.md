@@ -27,6 +27,7 @@ To look at, never in the game: 768333050, 263930516, 772931738, 331670775, 43695
 |---|---|---|
 | The rock | three boulders of broken basalt that hang over on one side, crusted with lichen (`uStone16` 25 in `055zzzzzzzzk4`) | [G] the cliff itself would be truer: the plan of the plants only knows level ground |
 | The side | turned to the sea and to the north | [S] the habit, [G] the sum |
+| How low | nothing under 2.2 m over the sea: below that are the tide's barnacles ([SEA-CAVES](../SEA-CAVES.md), the bands) | [S] the order of the bands, [G] the height |
 | The lichen | beards of 11 to 24 cm, brown, three in ten grey | [G] a little large, so that one sees them in passing |
 | Scraping it | only the lichen goes. Ready again after 64 days, two of our years | [S] decades; [G] two years, so that it still comes back in a life |
 | What it is worth | traders buy it at 9, more than iron (5) | [G] |

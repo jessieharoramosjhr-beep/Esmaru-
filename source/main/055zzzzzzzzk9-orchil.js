@@ -10,7 +10,7 @@
    lichen   orch119 0 to 2: beards on the side that hangs over, which is turned to the sea and away from the sun. None while it is scraped off
    Frame rules: built once; the list of boulders is made when the island's plants are laid out; within 34 m only, one mesh each; nothing new per frame. Off: ?orchil=off. Test: tests/orchil.cjs */
 HH.orchil16 = (() => {
-  const O = { on: !/[?&]orchil=off\b/.test(location.search), err: null, list: [], drawn: 0, days: 64 }, BS = HH.shoreBasalt16; if (!O.on || !BS || !BS.broken || typeof card16 !== 'function' || typeof GATHER119 === 'undefined') return O;
+  const O = { on: !/[?&]orchil=off\b/.test(location.search), err: null, list: [], drawn: 0, low: 0, days: 64 }, BS = HH.shoreBasalt16; if (!O.on || !BS || !BS.broken || typeof card16 !== 'function' || typeof GATHER119 === 'undefined') return O;
   const { sin, cos, max, min, floor, hypot, atan2, PI } = Math, bad = (w, e) => { O.err = O.err || w + ': ' + String(e && e.stack || e).slice(0, 300); };
 
   /* ---------- 1. the rock. Its +z side hangs over ---------- */
@@ -35,9 +35,15 @@ HH.orchil16 = (() => {
   const ground = (x, z) => { let y = null; try { y = terrainPoint111(x, z); } catch (_) {} return y == null ? groundY(floor(x), floor(z)) + 1 : y; };
   function face(f) {   /* the sea wind comes from the north-east and the sun never stands in the north */
     let best = 0, bw = -9; for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI, sx = sin(a), sz = cos(a); let sea = 0; for (const d of [5, 9, 14, 20]) { const x = floor(f.x + sx * d), z = floor(f.z + sz * d); if (x < 1 || z < 1 || x > SX - 2 || z > SZ - 2 || groundY(x, z) < SEA) sea++; } const w = sea * .22 + (sx * .45 - sz * .89) * .62; if (w > bw) { bw = w; best = a; } } return best + ((f.seed || 0) % 1 - .5) * .5; }
+  /* On the lip of a cliff it would hang in the air: it goes into the slope, a hand at a time, until the ground holds its foot nearly all round. hold: how many of eight points round it lie over its underside */
+  const LOW = 2.2, foot = v => .30 - ROCK[v].ry, sit = { y: 0, hold: 0 };
+  function try1(x, z, f) { const r = .46 * f.s, y0 = ground(x, z); let lo = y0, n = 0; for (let i = 0; i < 8; i++) lo = min(lo, ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r)); const y = max(y0 - .42 * f.s, lo) + .03, b = y + foot(f.v || 0) * f.s + .05; for (let i = 0; i < 8; i++) if (ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r) > b) n++; sit.y = y; sit.hold = y0 > b ? n : 0; return sit; }
+  function seat(f) { let x = f.x, z = f.z, y = f.y, h = -1; for (let d = 0; d < 1.3 && h < 7; d += .2) for (let i = 0; i < (d ? 12 : 1) && h < 7; i++) { const X = f.x + cos(i * PI / 6) * d, Z = f.z + sin(i * PI / 6) * d, q = try1(X, Z, f); if (q.hold > h) { h = q.hold; x = X; z = Z; y = q.y; } } f.x = x; f.z = z; f.y = y; f.hold = h; }
   let seen = null; function lay(p) {
     if (p === seen) return; seen = p; O.list = p ? p.filter(f => f.kind === 'orchil') : []; let n = 0;
-    for (const f of O.list) { if (f.o16) continue; f.o16 = 1; n++; const r = .46 * f.s, y0 = ground(f.x, f.z); let lo = y0; for (let i = 0; i < 6; i++) lo = min(lo, ground(f.x + cos(i * PI / 3) * r, f.z + sin(i * PI / 3) * r)); f.y = max(y0 - .42 * f.s, lo) + .03; f.rot = face(f); }
+    for (const f of O.list) { if (f.o16) continue; f.o16 = 1; n++; seat(f); f.rot = face(f); }
+    /* it lives over the spray, never where the tide comes: barnacles sat above the beards of some (1 Jan 2027) */
+    for (let i = p ? p.length - 1 : -1; i >= 0; i--) if (p[i].kind === 'orchil' && p[i].y < SEA + LOW) { p.splice(i, 1); O.low++; } O.list = p ? p.filter(f => f.kind === 'orchil') : [];
     if (n && HH.solid16 && HH.solid16.gather && HH.solid16.any) try { HH.solid16.gather(); } catch (e) { bad('gather', e); }
   }
   let busy = false; { const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if (p !== seen && !busy) { busy = true; try { lay(p); } catch (e) { bad('lay', e); } busy = false; } return p; }; }
@@ -46,7 +52,10 @@ HH.orchil16 = (() => {
   { const was = l116Casters; l116Casters = function (cx, cz) { let n = was.apply(this, arguments) || 0; if (!IN.on) for (const f of O.list) { const dx = f.x - cx, dz = f.z - cz; if (dx * dx + dz * dz > 20 * 20) continue; l116Add('orchrock16' + (f.v || 0), f.x, f.y - .03, f.z, f.rot, f.s, f.s, f.s); n++; } return n; }; }
 
   /* ---------- 4. it stops a body, and one can stand on it ---------- */
-  const X = HH.solid16; if (X && X.more) { X.more.push((L, make) => { if (!O.list.length) floraPlan119(); for (const f of O.list) { if (cityPlant1205 && !cityPlant1205(f)) continue; const R = ROCK[f.v || 0], k = f.s * 1.58; L.push(make({ k: 'box', s: [R.rx * k, R.ry * k, R.rz * k], p: [f.x, f.y + UP * f.s, f.z], r: [(f.rot + R.yaw) * 180 / PI, R.tilt * 180 / PI, 0] }, null)); } }); if (X.gather && X.any) X.gather(); }
+  const X = HH.solid16; if (X && X.more) { X.more.push((L, make) => { if (!O.list.length) floraPlan119();
+    /* caves and houses change the ground after the plants were laid out; where a cave's mouth opened there is no rock any more */
+    let off = 0; for (const f of O.list) if (try1(f.x, f.z, f).hold < 4) { seat(f); if (f.hold < 4) { f.off = 1; off++; } } if (off) { for (let i = seen ? seen.length - 1 : -1; i >= 0; i--) if (seen[i].off) seen.splice(i, 1); O.list = O.list.filter(f => !f.off); }
+    for (const f of O.list) { if (cityPlant1205 && !cityPlant1205(f)) continue; const R = ROCK[f.v || 0], k = f.s * 1.58; L.push(make({ k: 'box', s: [R.rx * k, R.ry * k, R.rz * k], p: [f.x, f.y + UP * f.s, f.z], r: [(f.rot + R.yaw) * 180 / PI, R.tilt * 180 / PI, 0] }, null)); } }); if (X.gather && X.any) X.gather(); }
 
   /* ---------- 5. scraping it: only the lichen goes, and it is two years before there is enough again ---------- */
   Object.assign(GATHER119.orchil, { days: O.days, msg: 'Brown beards off the side of the rock that the sun never sees. Steeped for weeks they give a purple that ships come here for. It takes years to grow back.', col: [.42, .28, .2] });

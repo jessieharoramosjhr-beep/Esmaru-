@@ -1,0 +1,26 @@
+{
+ "label": "E S M A R U   /   1 JANUARY 2027   •   ORCHIL, LAVA, MIST AND UNFINISHED WORK",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {"title": "Orchil hangs on the rock, and dragon trees are dark over pale stems", "sections": [
+   ["Orchil", "The dye lichen that ships came to these islands for is a beard, not a bush: wiry brown strands that fork and fork again, some of them grey, hanging from one point on the side of a rock that the sun never sees. The rock round it is crusted white, grey and yellow-green. It grows over the spray, never where the tide comes. Drawn after 42 photographs from the islands."],
+   ["Scraping it", "Only the lichen goes; the rock stays and still stops a body. In the real world it takes decades to grow back. In the game it takes two of our years, so a place that was scraped bare stays bare for a long time. Traders pay more for it than for iron."],
+   ["Dragon trees", "Dark blue-green crowns over pale stems, dark from beneath, where no light comes through the thick leaves. A dead one loses its leaves first and its arms break off blunt."],
+   ["Where", "docs/research/ORCHIL.md and docs/PLANTS.md, with what was read, what was only found in a search digest, and what nobody could tell us."]]},
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Old lava, black sand in low sun, and mist that knows its height", "sections": [
+   ["Old lava", "Grey brown, ragged at the edges, full of pits, with grey lichen on it. Never smooth plates that look like fallen leaves."],
+   ["Black sand", "In low sun it shows small, even bumps and single coloured grains. No brown blotches."],
+   ["Beach stones", "They lie packed, the gap between them dark right up to the stone. They never climb a wall: where the ground stands steeper than about 45 degrees it is rock."],
+   ["Mist and far land", "Evening and morning mist is a band along the slope; the beach and the sea stay clear. Land far off goes blue, not white."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Unfinished work is on main and not in the game", "sections": [
+   ["The rule", "Jessie, 1 January 2027: \"if it's unfinished, to push to main, just so that other agents can see, but not to the actual game\", and \"if it's finished, push it to the actual game\". And what is already built: finish its tests and push it to main."],
+   ["How", "Every push to main is published. Work that is not finished lies in source/unfinished/, where the build that publishes leaves it out. python3 build.py --unfinished NAME.js and UNFINISHED=NAME.js for the studio put it in on one's own machine. Finished, it moves to source/main/."],
+   ["The slope a shader believes in", "The ground's light uses a smoothed slope. Where soft ground runs up against carved rock, its last triangle stands upright while the smoothed slope says level. rk16 in 038 now asks the triangle itself."],
+   ["Things on a cliff's edge", "What a plan of plants puts on the lip of a cliff hangs in the air. Seat it: move it into the slope until the ground holds its foot all round, and again when a cave changes the ground (seat in 055zzzzzzzzk9-orchil.js)."]]},
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "Scraping orchil", "sections": [
+   ["With Y", "She bends to the shaded side of the rock and scrapes the beards off: one orchil in her bag. The rock is bare afterwards, for two years."],
+   ["What it is worth", "The general shop takes it, for more than iron. Dragon's blood is bought there now as well."],
+   ["Still open", "Nobody makes the purple yet, and nobody hangs on a rope over the cliff for it, as the gatherers of these islands did."]]}
+ }
+}

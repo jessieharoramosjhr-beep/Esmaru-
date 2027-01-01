@@ -3,12 +3,15 @@
   source/main/*.js   pieces of the main game script, joined in name order
   source/*.js        small standalone modules, copied into game/ as they are
   source/studio/*.js the studio for pictures, videos and scenes: joined into game/studio/studio.js, fetched only when it is opened
+  source/unfinished/*.js  work that is not finished: on main, so that everybody can see it, and never in the game (its README)
 
 Needs esbuild: put it on PATH (npm i -g esbuild) or set ESBUILD to its path.
 Run:  python build.py
       python build.py --release 1.10.2   also gives this build its version tag: the version, and the time if the game has
                                          changed since the last tag. Do this for every change you publish, before you
                                          commit: installed copies only update when the tag changes.
+      python build.py --unfinished NAME.js,OTHER.js   (or all) for your own look and tests: with these files of source/unfinished/.
+                                         One named like a file of source/main/ takes its place. Never with --release.
 """
 from pathlib import Path
 import subprocess, os, shutil, sys, re, json, hashlib, datetime
@@ -18,6 +21,9 @@ D = B / 'game'
 e = os.environ.get('ESBUILD') or shutil.which('esbuild')
 if not e:
     raise SystemExit('Install esbuild on PATH or set ESBUILD to its executable.')
+
+if '--unfinished' in sys.argv and '--release' in sys.argv:
+    raise SystemExit('Unfinished work is not released: move it to source/main/ when it is finished.')
 
 # 0. A pressed picture (tools/astc/press.py) goes to the phone's graphics chip in place of a JPG. It is used only while that
 #    JPG is still the one it was made from, so an old picture is never shown on a phone after a new one was painted.
@@ -48,7 +54,7 @@ if '--release' in sys.argv:
     made |= {D / 'hollow-hearth.js', D / 'files.json'}   # written by this script, out of the sources
     print_ = hashlib.sha256(version.encode())
     for f in [*sorted(q for q in (B / 'source').rglob('*.js') if q.is_file()), *sorted(q for q in D.rglob('*') if q.is_file())]:
-        if f in made or f.name.startswith('.'):
+        if f in made or f.name.startswith('.') or B / 'source/unfinished' in f.parents:   # not in the game, so no reason to fetch the game again
             continue
         data = f.read_bytes()
         if f.suffix in ('.js', '.html'):
@@ -85,6 +91,17 @@ def unmark(text):
 parts = sorted((B / 'source/main').glob('*.js'))
 if not parts:
     raise SystemExit('No files in source/main/.')
+# Jessie, 1 Jan 2027: "if it's unfinished, to push to main, just so that other agents can see, but not to the actual game". Every push to main is published, so what is not finished
+# lies in source/unfinished/ and gets in only when it is asked for by name, on one's own machine.
+tried = []
+if '--unfinished' in sys.argv:
+    U, i = B / 'source/unfinished', sys.argv.index('--unfinished') + 1
+    asked = sys.argv[i] if i < len(sys.argv) else ''
+    tried = sorted(U.glob('*.js')) if asked == 'all' else [U / n for n in asked.split(',') if n]
+    if not tried or any(not p.exists() for p in tried):
+        raise SystemExit('--unfinished wants names of files in source/unfinished/, with commas between, or all.')
+    names = {p.name for p in tried}
+    parts = sorted([p for p in parts if p.name not in names] + tried, key=lambda p: p.name)
 joined = D / '.joined.tmp.js'
 with open(joined, 'w', encoding='utf-8', newline='') as out:
     for p in parts:
@@ -119,6 +136,8 @@ s = broken(s, s.find(';const $='), ';const $=', ';\nconst $=')
 t.write_text(s, encoding='utf-8')
 os.replace(t, D / 'hollow-hearth.js')
 print(f'Built game/hollow-hearth.js from {len(parts)} files in source/main/.')
+if tried:
+    print('WITH UNFINISHED WORK: ' + ', '.join(p.name for p in tried) + '. Only to look and to test: build again without it before you commit.')
 
 # 3. Copy the standalone modules.
 for module in (B / 'source').glob('*.js'):
