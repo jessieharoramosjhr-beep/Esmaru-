@@ -40,7 +40,9 @@ float g9lace(float t,float cover,float far){return mix(smoothstep(1.02-cover,1.2
 void g9water(vec3 lt){
  G9Q vec3 p=vP;float salt=1.-step(.5,abs(p.y-G9SY));p.y+=uG9S.w*salt;vec3 V=uCamF-p;float D=length(V);V/=max(D,.01);
  vec4 so16=SHO16(p.xz);float hb16=HN16(p.xz).b*${SY.toFixed(1)};hb16=so16.r>.02?so16.r*5.1+${(SEA - 2.6).toFixed(1)}:min(hb16,${(SEA - 2.5).toFixed(1)});float dw=max(0.,p.y-hb16);if(salt<.5)dw=min(dw,2.);
- float op16=smoothstep(1.2,5.,dw)*salt,lee=max(0.,texture2D(uG9C,p.xz/float(SXF)).b*1.992-.996)*salt;
+ /* the built shelf and the shelter of the hills end at the island's square border and the open sea begins: from a height that was a straight line, teal and smooth on this side, blue and rough on that (1 Jan 2027). Both run out before they get there */
+ float out16=0.;if(salt>.5){vec2 bd16=min(p.xz,vec2(${SX}.,${SZ}.)-p.xz);out16=1.-smoothstep(0.,34.,min(bd16.x,bd16.y)-8.+(g9n(p.xz*.06)-.5)*15.);dw=max(dw,16.*smoothstep(2.,5.,dw)*out16);}
+ float op16=smoothstep(1.2,5.,dw)*salt,lee=max(0.,texture2D(uG9C,p.xz/float(SXF)).b*1.992-.996)*salt*(1.-out16);
  float s1=uG9S.x*.707*mix(.62,1.,op16)*(1.-.4*lee)*mix(.3,1.,salt);
  vec2 wd=uG9Wd,wp=vec2(-wd.y,wd.x);G9Q vec2 q=vec2(dot(p.xz,wd),dot(p.xz,wp));G9Q float T=uG9T;
  G9Q vec2 q2=vec2(q.x*.891+q.y*.454,q.y*.891-q.x*.454),q3=vec2(q.x*.94-q.y*.342,q.y*.94+q.x*.342);
@@ -57,7 +59,9 @@ void g9water(vec3 lt){
  {float mu=max(dot(R,uL116SD),0.),hz=1.-smoothstep(0.,.5,R.y),tw16=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));rc=mix(rc,vec3(1.,.53,.26),.22*tw16*hz*hz*mu*mu*uL116On);}
  rc=l116eye(rc);
  if(uL116RfOn>.5&&salt>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;float up=(R.y-max(V.y,0.))*uG9S.y,sp=su*1.3*uG9S.y;ru.x+=dot(R.xz,vec2(vh.y,-vh.x))*uG9S.y*uL116RfPx.x/uL116RfPx.y;ru.y+=up*mix(.45,1.,un);
-  float k0=1.-smoothstep(.8,.985,ru.y);if(k0>.01){vec3 m=texture2D(uL116RfT,clamp(ru,.003,.997)).rgb*.44+texture2D(uL116RfT,clamp(ru+vec2(.002,sp),.003,.997)).rgb*.32+texture2D(uL116RfT,clamp(ru-vec2(.002,min(sp,max(up,0.)*.9)),.003,.997)).rgb*.24;rc=mix(rc,m,k0);}}
+  float k0=1.-smoothstep(.8,.985,ru.y);if(k0>.01){/* what stands nearer than this water cannot lie mirrored in it: the far sea was full of specks of the tree on the beach in front of it (1 Jan 2027). The mirror picture's fourth number is how far off a thing is, 1 for the sky */
+   vec4 m0=texture2D(uL116RfT,clamp(ru,.003,.997)),m1=texture2D(uL116RfT,clamp(ru+vec2(.002,sp),.003,.997)),m2=texture2D(uL116RfT,clamp(ru-vec2(.002,min(sp,max(up,0.)*.9)),.003,.997));vec3 wa=vec3(m0.a,m1.a,m2.a),fa=step(vec3(min(D,250.)*.9/255.),wa);fa*=mix(vec3(1.),step(vec3(.97),wa),.85*smoothstep(28.,65.,D));/* at the edge of a leaf the picture has half a tree in it; and far off a rough sea mirrors hardly more than sky */
+   rc=mix(rc,mix(rc,m0.rgb,fa.x)*.44+mix(rc,m1.rgb,fa.y)*.32+mix(rc,m2.rgb,fa.z)*.24,k0);}}
  vec3 deep=mix(vec3(.02,.105,.122),vec3(.012,.072,.135),smoothstep(6.,14.,dw))*(.45+.55*uG9Day);
  vec3 bc=salt>.5?mix(vec3(.105,.102,.096)*exp(-vec3(.42,.075,.06)*dw*1.35),deep,1.-exp(-dw*.2)):vec3(.045,.068,.052)*(.4+.6*uG9Day);bc=post(bc*lt,0.);
  /* you see the bed through a metre or two of water and nothing at all through eight: the floor of the open sea used to show through as a patch of sky */

@@ -16,7 +16,9 @@ if (typeof plDressTree === 'function' && typeof LP16 !== 'undefined' && typeof I
     card16 = function (s2, c, root, up, side, H, q) {
       if (c === 'beard') return card(s2, c, root, up, side, H, q); if (R() > o.keep[l]) return;
       const L = H * o.len * (.6 + .7 * R()), r = o.r * (l === 2 ? 1.8 : l ? 1.3 : 1), b = (R() - .5) * .5; twig(s2, l, R, [root[0] - up[0] * .06, root[1] - up[1] * .06, root[2] - up[2] * .06], nrm82([up[0] + side[0] * b, up[1] + side[1] * b, up[2] + side[2] * b]), L, r, 0, 0); };
-    if (o.ends) forks16 = function (s2, E) { const a = Array.prototype.slice.call(arguments), n = E.length; if (n > 8) a[1] = E.filter((e, i) => (i * 7 + 3) % 10 < o.ends * 10).map((e, i) => { const k = i % 3 ? 1 : .55 + .3 * R(); return Object.assign(e.slice(), { 0: e[0] * k, 1: e[1] * (.6 + .4 * k), 2: e[2] * k }); }); return fork.apply(this, a); };
+    card16.keep16 = o.keep[l]; /* the dragon trees of 055zzzzzzzzc make their leaves and arms themselves and ask for these two */
+    const broken = E => E.length > 8 ? E.filter((e, i) => (i * 7 + 3) % 10 < o.ends * 10).map((e, i) => { const k = i % 3 ? 1 : .55 + .3 * R(); return Object.assign(e.slice(), { 0: e[0] * k, 1: e[1] * (.6 + .4 * k), 2: e[2] * k }); }) : E;
+    if (o.ends) { card16.ends16 = broken; forks16 = function (s2, E) { const a = Array.prototype.slice.call(arguments); a[1] = broken(E); return fork.apply(this, a); }; }
     try { fn(); } finally { card16 = card; forks16 = fork; }
   }
   const W = { rep: 3, tile: .6, tip: [1, 1] }, on = p => .5 + .5 * sm16(.02, .5, p[1]);

@@ -564,8 +564,14 @@ float fa=0.;vec3 fg=vec3(0.);if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.)
     it thins into the lowest sky, so the two meet softly (claudeA, 24 Dec 2026). */
  if(uCam.y>uSea+.05&&p.y<uSea){p=mix(uCam,p,(uCam.y-uSea)/(uCam.y-p.y));isk=0.;}
  float dist=length(p-uCam);if(isk>.5){el=exp(-max(0.,(p.y-uCam.y)/dist)*16.);p.y=min(p.y,uSea);isk=0.;}
- float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);float dn=max(h,hc*.6);
- dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));float dk=1.-exp(-min(dist,140.)*uFog.w);fa=clamp(uFog.x*dn*dk,0.,.9)*el*(1.-isk);
+ float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);
+ /* it lies in the hollow it is measured in (the village, 13 m over the sea). Lower down, where the slope is open to the sea, the breeze thins it: every evening the whole shore was drowned in it (1 Jan 2027) */
+ h*=mix(.16,1.,smoothstep(-9.,-1.,p.y-uFog.y));hc*=mix(.16,1.,smoothstep(-9.,-1.,uCam.y-uFog.y));
+ float dn=max(h,hc*.6);
+ dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));
+ /* from above you look through the layer and not along it. It was reckoned over the whole way down to the sea: at sundown, from any hill, shore and water lay under an orange soup (1 Jan 2027). pl: how much of the way runs in it */
+ float tp=uFog.y+uFog.z,pl=1.;if(uCam.y>tp)pl=mix(1.,clamp(min(tp-p.y,uFog.z*1.2)/max(uCam.y-p.y,.1),0.,1.),smoothstep(0.,7.,uCam.y-tp));
+ float dk=1.-exp(-min(dist,140.)*uFog.w*pl);fa=clamp(uFog.x*dn*dk,0.,.9)*el*(1.-isk);
  /* mist round a fire is lit by it: brightest beside the flame, thinning away with distance, and nothing behind a wall (the light gathered along a line of sight past a lamp has a closed form; 055zzzzzy keeps the list) */
  if(uGc[0].a+uGc[1].a+uGc[2].a>0.){vec3 v=(p-uCam)/max(dist,.01);for(int i=0;i<3;i++)if(uGc[i].a>0.){vec3 q=uGl[i].xyz;float b=dot(q,v),r=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-r/uGl[i].w),g=.06*e*e*(atan((dist-b)/r)+atan(b/r))/r;fg+=uGc[i].rgb*uGc[i].a*g/(1.+g);}}}
 c=mix(c,uFogC+fg,fa);
