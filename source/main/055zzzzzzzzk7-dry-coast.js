@@ -18,7 +18,7 @@
    tabaiba at the thick of its branches, a broom and a verode at their stems; what is thin gives way and swings back.
    Frame rules: everything is worked out once when a world begins; typed arrays; a body asks one square of eight metres. */
 const DRY16 = HH.dryCoast16 = (() => {
-  const G = HH.shorePlants16, F = HH.flowers16, M = { on: !/[?&]drycoast=off\b/.test(location.search), err: null, ok: false, tried: false, sm: false, ms: 0, tex: null, form: null, box: {}, cells: {}, n: 0, sweet: 0, driven: 0, felled: 0 };
+  const G = HH.shorePlants16, F = HH.flowers16, M = { on: !/[?&]drycoast=off\b/.test(location.search), err: null, ok: false, tried: false, sm: false, ms: 0, tex: null, form: null, box: {}, cells: {}, guests: [], n: 0, sweet: 0, driven: 0, felled: 0 };
   if (!M.on || !G || !G.on || !G.adopt || !F || !F.kit) return M; const X = F.kit, { fc, tube, bow, along, petal3, dome, ball, cross2, cm, GA, h1, add, nr, mix, ss } = X;
   const { sin, cos, abs, min, max, floor, sqrt, pow, exp, hypot, PI } = Math, U = U16, bad = (w, e) => { M.err = M.err || w + ' ' + String(e && e.stack || e).slice(0, 400); };
 
@@ -82,6 +82,8 @@ const DRY16 = HH.dryCoast16 = (() => {
     cell('vrGf', 544, 0, cand(34, tuftV(30, 16, V1, V2))); cell('vrFf', 545, 0, cand(32, (e, d, i, y) => { tuftV(22, 6, V1, [.66, .66, .34])(e, d, i, y); if (i % 4) puff(CR[0], CR[1], 12)(e, d, i); })); cell('vrWf', 546, 0, cand(32, (e, d, i, y) => { tuftV(26, 12, V1, V2)(e, d, i, y); if (i % 3) puff([.80, .77, .70], [.97, .96, .92], 11)(e, d, i); })); cell('vrDf', 547, 0, cand(36, (e, d, i, y) => { if (i % 4 === 0) tuftV(18, 4, [.60, .50, .18], [.84, .74, .36])(e, d, i, y); }));
     const besom = (c1, c2, fl) => () => { for (let i = 0; i < 9; i++) { const g = (i - 4) / 4; cord(curve([g * 8, -3, 0], nz([g * .9, 1, (R() - .5) * .6]), 90 + 40 * R(), [-g, .6, 0], .6, 7), 4.4 - abs(g), 2.2, tone([.36, .33, .30], [.60, .56, .50], R(), .5), { three: 1, kd: 2, k: .7 }); } for (let i = 0; i < 620; i++) { const u = (i + .5) / 620, a = i * GA, q = sqrt(u), x = cos(a) * q * 82, z = sin(a) * q * 40, y = 34 + 96 * R() * (1 - .5 * q), P = curve([x * .72, y, z], nz([x / 82 * .9 + .22 * (R() - .5), 1, .3 * (R() - .5)]), (64 + 64 * R()) * (1 - .25 * q), [x / 90, -.4, 0], .35, 5), col = tone(c1, c2, R(), .5); cord(P, 1.35, .7, col, { kd: 2, k: (.60 + .40 * min(1, y / 120)) * (.82 + .36 * R()) }); if (fl && R() < .62) for (let k = 0; k < 4; k++) { const e = at(P, .3 + .68 * R()).p; pill([e[0] + 3 * (R() - .5), e[1], e[2] + 6], 2.5 + 1.1 * R(), tone([.86, .84, .83], [1, .99, .97], R(), .5), { m: 5, kd: 3, k: .9 + .16 * R() }); } } };
     cell('rtGf', 548, 0, besom(SW1, SW2, 0)); cell('rtFf', 549, 0, besom(SW1, SW2, 1)); cell('rtOf', 550, 0, besom([.44, .42, .25], [.70, .62, .39], 0));
+    /* another file's pictures on the free part of this sheet (its cells are in M.cells before the first picture is made) */
+    for (const g of M.guests) try { g(K); } catch (e) { bad('guest', e); }
     return K;
   }
   const bake = () => G.bakeOf(M, paint); { const was = leaf16Bake; leaf16Bake = function () { const first = !LEAF16.tried, r = was.apply(this, arguments); if (first && r && M.on) bake(); return r; }; } M.bake = bake;
