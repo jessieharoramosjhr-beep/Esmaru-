@@ -21,6 +21,7 @@
 | [docs/CAVES.md](../../CAVES.md) | 6742 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
+| [docs/CITY-PEOPLE-2026.md](../../CITY-PEOPLE-2026.md) | 4015 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 5393 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 62631 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
@@ -31,6 +32,7 @@
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/DIEGOS-HAND.md](../../DIEGOS-HAND.md) | 3376 |
 | [docs/EAGLE-EYE-SENSES.md](../../EAGLE-EYE-SENSES.md) | 22120 |
+| [docs/EAST-SHORE-SOUTH-WOODS-HANDOFF.md](../../EAST-SHORE-SOUTH-WOODS-HANDOFF.md) | 6480 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
 | [docs/EDIT-A-SCENE.md](../../EDIT-A-SCENE.md) | 6035 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4200 |
@@ -59,7 +61,7 @@
 | [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13055 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
-| [docs/LIGHT.md](../../LIGHT.md) | 19756 |
+| [docs/LIGHT.md](../../LIGHT.md) | 20626 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6518 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 36048 |
@@ -80,6 +82,7 @@
 | [docs/NEW-SCENE.md](../../NEW-SCENE.md) | 6823 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
+| [docs/NW-RIVER.md](../../NW-RIVER.md) | 13586 |
 | [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 5607 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
@@ -96,12 +99,12 @@
 | [docs/RIVER-TUBE-HANDOFF.md](../../RIVER-TUBE-HANDOFF.md) | 6983 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
-| [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19798 |
+| [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 20126 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/SHORE.md](../../SHORE.md) | 14823 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
-| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 8967 |
+| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 9206 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
@@ -123,4 +126,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 173302 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 177831 |

@@ -155,6 +155,7 @@
 | [tools/briefs/update-2026-12-30i-fire.json](../../../tools/briefs/update-2026-12-30i-fire.json) | 2778 |
 | [tools/briefs/update-2026-12-31-models.json](../../../tools/briefs/update-2026-12-31-models.json) | 3374 |
 | [tools/briefs/update-2026-12-31-paper.json](../../../tools/briefs/update-2026-12-31-paper.json) | 6770 |
+| [tools/briefs/update-2026-12-31-river.json](../../../tools/briefs/update-2026-12-31-river.json) | 2693 |
 | [tools/briefs/update-2026-12-31a-makers-tools.json](../../../tools/briefs/update-2026-12-31a-makers-tools.json) | 2071 |
 | [tools/briefs/update-2026-12-31a-spring.json](../../../tools/briefs/update-2026-12-31a-spring.json) | 3081 |
 | [tools/briefs/update-2026-12-31b-turf.json](../../../tools/briefs/update-2026-12-31b-turf.json) | 2644 |
@@ -169,7 +170,10 @@
 | [tools/briefs/update-2026-12-31k-small-things.json](../../../tools/briefs/update-2026-12-31k-small-things.json) | 3767 |
 | [tools/briefs/update-2026-12-31l-seats-and-clay.json](../../../tools/briefs/update-2026-12-31l-seats-and-clay.json) | 2370 |
 | [tools/briefs/update-2026-12-31m-village-words.json](../../../tools/briefs/update-2026-12-31m-village-words.json) | 1631 |
+| [tools/briefs/update-2027-01-01-nw.json](../../../tools/briefs/update-2027-01-01-nw.json) | 3338 |
 | [tools/briefs/update-2027-01-01a-her-shore.json](../../../tools/briefs/update-2027-01-01a-her-shore.json) | 7574 |
 | [tools/briefs/update-2027-01-01b-orchil-and-light.json](../../../tools/briefs/update-2027-01-01b-orchil-and-light.json) | 3833 |
 | [tools/briefs/update-2027-01-01b-river-tube.json](../../../tools/briefs/update-2027-01-01b-river-tube.json) | 3870 |
+| [tools/briefs/update-2027-01-01c-dry-east-and-mouths.json](../../../tools/briefs/update-2027-01-01c-dry-east-and-mouths.json) | 4377 |
 | [tools/briefs/update-2027-01-01c-gulls.json](../../../tools/briefs/update-2027-01-01c-gulls.json) | 2349 |
+| [tools/briefs/update-2027-01-01d-gulls-stand.json](../../../tools/briefs/update-2027-01-01d-gulls-stand.json) | 1868 |

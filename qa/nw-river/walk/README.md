@@ -1,10 +1,10 @@
 # River survey · island 905357006
 
-In each pair the camera, hour and requested weather match. The first survey below records the initial ford, gravel and rush work. The numbered views compare that pass with the additional ecology and cave work. The last six are detail views.
+In each pair the camera, hour and requested weather match. The first survey below records the initial ford, gravel and rush work. The numbered views compare that pass with the additional ecology and cave work. Views 16–21 are detail views. Scroll down for the integrated build.
 
 Software WebGL, single exposures at 512 × 288 for the second survey. Captured by loading the relevant builders in the game’s Studio. The sky, waves and shadow maps continue to change. Reduced detail and view distance vary between captures. These are inspection images from the work in progress, including unchanged control views. The branch also incorporates subsequent main updates.
 
-[Grounded controller route](route.json) · [Research](../../../docs/research/NW-RIVER.md) · [Progress](../../../docs/NW-RIVER.md)
+[Current route](route-1.14.98.json) · [Ford replay](ford-1.14.98.json) · [Independent probes](probes-1.14.98.json) · [Earlier route](route.json) · [Research](../../../docs/research/NW-RIVER.md) · [Progress](../../../docs/NW-RIVER.md)
 
 ## First pass
 
@@ -39,3 +39,16 @@ Software WebGL, single exposures at 512 × 288 for the second survey. Captured b
 | Last light | — | ![After](after/19-sunset.jpg) |
 | Above the bend | — | ![After](after/20-high.jpg) |
 | Maidenhair | — | ![After](after/21-fans.jpg) |
+
+## After integrating 1.14.98
+
+These Studio views combine the river changes with the other teams’ published work. The earlier tube photos 14 and 15 document an interim experiment. The shared spring surface and cave lighting from the village tube team supersede it.
+
+| View | Integrated |
+|---|---|
+| The cave entrance | ![Integrated](integrated/01-lip.jpg) |
+| Looking back out | ![Integrated](integrated/03-threshold.jpg) |
+| Freshwater bend | ![Integrated](integrated/08-bend.jpg) |
+| The lower tube | ![Integrated](integrated/14-tube.jpg) |
+| Under the spring | ![Integrated](integrated/15-spring.jpg) |
+| Macaronesian darter | ![Integrated](integrated/16-darter.jpg) |

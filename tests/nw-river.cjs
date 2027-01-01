@@ -183,27 +183,7 @@ for(let i=0;i<60;i++)game.scatterDraw82();
 assert.ok(!visible());
 console.log('PASS · perch, weather, foot contact, recovery, ground edits');
 
-// Adjacent water quads follow the same curve with no open edge. The
-// surface pool, sump and a distant water block keep their own geometry.
-const tube=read('055zzr-caves.js');
-game.CAVES16={spring:{x:145,z:138,y0:8,y1:17},river:{end:{x:121.1,z:119.6,f:4}}};
-game.CH=16; game.u32=true;
-vm.runInContext(tube.slice(tube.indexOf('function riverWaterSkin16'),tube.lastIndexOf('const make=meshChunk')).trim().slice(0,-1),game);
-function testSheet(x,y,z,dx,dz,chunk){
-  const r={WV:[],WI:[0,1,2,0,2,3]};
-  for(const [a,b] of [[0,0],[1,0],[1,1],[0,1]])r.WV.push(x+a*dx,y+b,z+a*dz,a,b,.3,0,1);
-  game.riverWaterSkin16({cx:chunk,cz:Math.floor(z/16)},r);
-  assert.ok(r.WV.every(Number.isFinite)&&r.WI.every(i=>i>=0&&i*8<r.WV.length));
-  return r;
-}
-const l=testSheet(144,11,137,1,0,8),r=testSheet(144,11,137,0,1,9);
-assert.equal(l.WI.length,150);
-for(let i=4;i<40;i+=6)assert.deepEqual(l.WV.slice(i*8,i*8+3),r.WV.slice(i*8,i*8+3));
-assert.equal(testSheet(144,17,137,1,0,9).WI.length,6);
-assert.equal(testSheet(12,4,12,1,0,0).WI.length,6);
-assert.equal(testSheet(125,6,123,1,0,7).WI.length,6);
-console.log('PASS · spring continuity, sump and surface exclusion');
-
+game.CH=16;
 game.RH113.cave={x:131,z:139,mx:131.5,mz:139.5,dx:0,dz:1,g:18};
 game.AIR=0;game.world={};
 function doorway(id,x=131,top=23){
