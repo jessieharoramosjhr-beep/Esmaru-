@@ -161,7 +161,7 @@ const LEAFMAIN16 = cloud => `void main(){
 #ifdef WXK
  L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
 #endif
- gl_FragColor=vec4(post(col,D),1.);}`;
+ gl_FragColor=vec4(post(col,D),uL116Rf>.5?min(.996,D/255.):1.);}`; /* in the water's mirror picture the fourth number says how far off it stands: 055zzzzz2 */
 /* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
    e is 0 in the crack between them and .5 in the middle of one; up runs from its lower edge to its upper; id is its own number */
 const BARKMAIN16 = cloud => `float scar16(vec2 u,float s,out float id,out float up){vec2 q=vec2(u.x*2.,u.y*12.);q.y+=.20*sin(u.x*12.566+s)+.10*sin(u.x*31.416+u.y*12.566+s*2.)+.05*sin(u.x*56.55-u.y*31.416);
@@ -228,7 +228,7 @@ void main(){
 #ifdef WXK
  L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
 #endif
- gl_FragColor=vec4(post(col,D),1.);}`;
+ gl_FragColor=vec4(post(col,D),uL116Rf>.5?min(.996,D/255.):1.);}`; /* in the water's mirror picture the fourth number says how far off it stands: 055zzzzz2 */
 /* the light and the cloud are wired into every lit shader by 031 and 039. Once they have done their part, the mains above go in */
 if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) {
   const r = old.apply(this, arguments), leaf = typeof fs === 'string' && fs.indexOf('sampler2D uLeaf16') >= 0, bark = typeof fs === 'string' && fs.indexOf('sampler2D uBark16') >= 0; if (!leaf && !bark) return r;
