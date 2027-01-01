@@ -80,6 +80,8 @@ The game lets trees die and stand for years before they fall. All of them had th
   silver on old ones, brown only at the young ends. Ours looked like red coral from afar. How a fallen one breaks up: no source found, blunt arms and pieces are **[G]**.
 - **Laurel, tree heath.** The living limbs without leaves, laurels still hung with lichen **[G]**.
 - **Pine.** The trunk goes straight into the ground, with grey plates and dark cracks; a burnt or dead one keeps its branch stubs in rings round the trunk (pictures, Tenerife, La Palma, Gran Canaria).
+  The same pictures from a distance (1 Jan 2027): the crown is a **dark** grey-green roof, always darker than the sky and mostly darker than the stem, which is pale grey; close by the blades are a dull grey-green without a bright sheen. Ours were the
+  other way round (gain 2.2, sheen .45 in `055zzzzzzzzc`; now 1.4 and .13, and the old tree of the village 1.55 and .15). A dead one has no leaves and ends in blunt stumps; until today its blades had stayed on as strips of bark.
 
 ## Laurel bark and shoots (1 Jan 2027, parts 9 and 10)
 
