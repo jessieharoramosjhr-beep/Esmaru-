@@ -81,6 +81,19 @@ The game lets trees die and stand for years before they fall. All of them had th
 - **Laurel, tree heath.** The living limbs without leaves, laurels still hung with lichen **[G]**.
 - **Pine.** The trunk goes straight into the ground, with grey plates and dark cracks; a burnt or dead one keeps its branch stubs in rings round the trunk (pictures, Tenerife, La Palma, Gran Canaria).
 
+## Laurel bark and shoots (1 Jan 2027, parts 9 and 10)
+
+In the south woods the laurels stood like green plastic pipes: moss from the foot to the crown, and no bark under it.
+
+- **The bark is ash grey or chestnut, with lichen** **[S]** ([Macaronesian Biodiversity](https://www.macaronesian.org/en/show/laurel-loro-laurus-novocanariensis)).
+- **Seen on photographs of wild Canary laurels** **[P]** (iNaturalist pictures 256924826, 568361371, 366063598): smooth and thin; faint rings go round the limb; dark rusty pores the size of a lentil stand all over it, two to four centimetres apart; in the sun it is pale grey-buff, in the shade blue-grey; pale lichen in patches, here and there a brown scar where a limb came off.
+- **Moss sits at the foot and on what leans** **[P]** (663292257, 664608406), not evenly round the trunk.
+- **The foot is crowded with shoots** **[P]** (664608406, 683747899): straight, thumb thick, red-brown, from knee height to well over a person's head, a few leaves near the top, often more of them on one side.
+- **[G]** How many shoots (12 on a grown tree, 17 on an old one), how far the moss climbs (about a metre and a half).
+- **Gaps.** No source found that says how often a wild laurel on a dry south slope has shoots; the pictures of the shoots are both from Anaga on Tenerife (28.53 N, 16.29 and 16.32 W), those of the bark from north-east La Palma, Garajonay on La Gomera and Anaga. No measured number of pores.
+
+In the game: the bark in `055zzzzz5-leaf-light.js` (the branch for `uBr.w` below zero), the shoots in `055zzzzz4-living-plants.js` (`shoots16`). Shoots give way when you walk through them, like all thin wood.
+
 ## The slope behind the beach (31 Dec 2026)
 From pictures on Tenerife, La Gomera and Gran Canaria (iNaturalist, by place and date; for our eyes only):
 - The ground is pale, grey-buff, stony, with chips of basalt in it, not brown garden soil.

@@ -47,4 +47,6 @@ Read as search results and abstracts, not every paper in full. "For us" is what 
 
 ## State
 
-28 December, 19:32: research written, nothing built. Next step: the overlay picture's layers, tried in Blender on one of the village's models beside photographs. Comes after the Eagle Eye's weak spots (1.14.36) and the crew's models (task 10), whose bodies it can use too.
+1 January 2027 (work sheet 99, branch `claude/funny-franklin-6t8n4x`): **built, in tuning.** Every nameless Pale One is a made person (`HH.paleMade16`, `055zzzzzzze`): face, body, hair and clothes out of the maker, in the proportions of who lives and lived on the island, only Keilan until the settlers' ship lands; what death and hunger did is laid on their own skin once, when their pictures are baked. At the cave mouths they squat, sit and stand in the shade by day and come out at night (`HH.paleMouths16`, `055zzzzzzzzk8`). Research: [the Pale Ones up close](../research/PALE-SKIN.md). Still to do: hair that looks less like a cap, Castilian clothes for the time after the ship, the `wet` look for the water Pale of task 100, turned people with made bodies.
+
+Before that, 28 December, 19:32: research written, nothing built. Next step: the overlay picture's layers, tried in Blender on one of the village's models beside photographs. Comes after the Eagle Eye's weak spots (1.14.36) and the crew's models (task 10), whose bodies it can use too.

@@ -18,8 +18,8 @@
    going to be other pale ones that they started to eat [...] it should show pale ones wearing the specific clothing." So before every mouth lie one to four of their own whom the others have eaten, most of them from the
    last day, one older; real bodies of the game's own kind, so weather, flies, the spade and the other systems work on them (055zzf, 055zzzzzb). In what they wore in life: an Originals' skirt, hide or wrap; Castilian shirts
    and hose only on people thrown after the first settlers' ship has landed (crowd() in 055zzzzzzze). Settlers the Pale really take (055zl, 011) are laid there as themselves: no townspeople are made up for it.
-   How they rest: poses for the full-body solver of the blows (HH.blows16): feet stand on the real ground, hands lie where a hand would, on knees and shins. [S] people without chairs rest in a deep squat or on the ground
-   with the knees up (Hewes 1955, "World distribution of certain postural habits"); which of them a Pale One takes is thrown with the person.
+   How they rest: poses for the full-body solver of the blows (HH.blows16): feet stand on the real ground, hands lie where a hand would, on knees and shins. [S] the ankle bones of the first
+   islanders, women and men, often carry the facets of long squatting (Punta Azul on El Hierro, Maspalomas on Gran Canaria: docs/research/PALE-SKIN.md), so the body still does what it did in life; which pose one takes is thrown with the person.
    Mouths: the two lava tubes (CAVES16), and the sea and time caves (TC112). The river tube's own people are made by the session that builds that cave.
    Performance: a mouth is looked at only within 74 m; the ground round it is flooded once (at most 900 squares); thinking runs in the game's own step for each person, sight is tested three times a second; nothing new per
    picture. Nine at a mouth on a computer, six on a phone. Saves: only who died and when (optional field, old saves load).
