@@ -128,3 +128,57 @@ hits.length=0;
 game.scatterDraw82();
 assert.ok(hits.length && hits.every(hit=>hit[3]===0));
 console.log('PASS · wet headwall roots and cave shadow');
+
+// Check the new models with the production mesh sink, including the
+// returned light, stem contact, flight response and weather gating.
+let tick;
+game.HH.on=(id,fn)=>{assert.equal(id,'tick:filter');tick=dt=>fn(null,dt)};
+const oldModels=new Set(models.keys());
+vm.runInContext(read('055zzzzzzzzw-river-life.js'),game);
+for(const [name,build] of models){
+  if(oldModels.has(name))continue;
+  const s=game.sink82('ib');
+  build(s);
+  assert.ok(s.V.length && s.V.every(Number.isFinite) && s.V.length%27===0);
+  const range=axis=>{
+    const a=s.V.filter((_,i)=>i%9===axis);
+    return Math.max(...a)-Math.min(...a);
+  };
+  if(name==='darter16')assert.ok(range(2)>=43 && range(2)<=48);
+  if(name==='darterWings16')assert.ok(range(0)>=58 && range(0)<=66);
+  console.log('PASS · '+name+' · '+s.V.length/27+' triangles');
+}
+let hour=12,wind=.38;
+Object.assign(game,{SEED:905357006,camEy:20,gameHour:()=>hour,windNow:()=>wind,
+  paused:false,WX:{r:0},RH113:{cave:null},terrainPoint111(x,z){
+    const [d,t]=game.riverDist(x,z);return 18+d-(2.6+t*2.4);
+  }});
+const life=HH.riverLife16,calls=[];
+game.ib82Add=(...args)=>{calls.push(args)};
+for(let i=0;i<36;i++)game.scatterDraw82();
+const perch=life.sites.find(p=>p.fly&&p.wood);
+assert.ok(perch);
+game.camEx=perch.x;game.camEz=perch.z;
+function visible(){
+  calls.length=0;
+  game.scatterDraw82();
+  return calls.some(c=>c[0]==='darter16');
+}
+assert.ok(visible());
+const start=life.clock;
+game.paused=true;tick(.1);assert.equal(life.clock,start);game.paused=false;
+Object.assign(game.P,{x:perch.x,y:perch.y,z:perch.z});
+for(let i=0;i<20;i++)tick(1/60);
+assert.ok(perch.press>.9 && perch.escape>.8);
+game.P.y-=10;
+for(let i=0;i<180;i++)tick(1/60);
+assert.ok(perch.press<.01 && perch.escape<.05);
+game.WX.r=.68;assert.ok(!visible());game.WX.r=0;
+hour=21;assert.ok(!visible());hour=14;
+wind=1.32;assert.ok(!visible());wind=.15;
+assert.ok(visible());
+game.worldVer++;
+game.terrainPoint111=()=>null;
+for(let i=0;i<60;i++)game.scatterDraw82();
+assert.ok(!visible());
+console.log('PASS · perch, weather, foot contact, recovery, ground edits');
