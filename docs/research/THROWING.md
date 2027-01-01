@@ -16,6 +16,14 @@ For `HH.throw16` (`source/main/055zzzzzzzze-throwing.js`). Jessie, 30 Dec 2026: 
 - The game: 14.8 x kg^-0.15 m/s below 0.73 kg, falling faster above it. From 0.057 to 3.4 kg that is a factor of 2.7, near Cross's 2.4. **The numbers themselves have no source that could be checked here**; the module's header calls them sourced.
 - **[G]** Held to the full: 14 m/s for a stone of 0.8 kg from somebody who throws well (Lisuna), a tap 9.6. Álvaro and Mateo throw less truly and learn by doing it.
 
+## How the hand moves, seen through one's own eyes
+Counted picture by picture on a video Jessie filmed of their own hand for this (1 Jan 2027, thirty pictures a second; the video stays with Jessie and is in no folder of the game).
+- **[S]** Picking up: the hand comes down on the thing from above, thumb on the near side, fingers on the far side. They close, and it is lifted **with the back of the hand up**.
+- **[S]** Drawing back: the hand leaves the view at the upper right, past the ear, .3 s after it starts. The shoulders turn about 20 degrees with it. It stays behind for about .7 s, and one sees no hand at all.
+- **[S]** The throw: the chest turns first, the forearm comes into view at the right edge about .13 s later, upright. The hand opens high in the middle of the view.
+- **[S]** After it: the arm sweeps to the left and down and is gone at the lower left .4 s later. The wrist is limp, the fingers hang.
+- **[G]** Jessie, 1 Jan 2027: "if the player wants to turn it over, they can turn it over, but, like, if they just pick it up, it shouldn't, like, turn it over". So picking up does nothing more than that; X (R on the keyboard) turns the palm up with the stone in it, X again turns it back, and only the trigger throws.
+
 ## What the game makes of it
 - **[G]** Y picks up the stone you look at, or the nearest when there is nothing else to do; five at most. The trigger throws: a tap tosses, held it is a throw. B lets it be.
 - **[G]** A Keilan who sees it leave the hand may step aside; children learn before they are grown, so nobody of them stands and looks. A Castilian takes it on the guard or is hit.
