@@ -150,7 +150,9 @@ const DRY16 = HH.dryCoast16 = (() => {
   { const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if (!p || p === plan && p.length === len || !SX) return p; if (p !== plan) sweet = []; let w = 0; for (let i = 0; i < p.length; i++) { const f = p[i]; if (isSweet(f)) { sweet.push(f); continue; } if (f && f.kind === 'bracken' && !damp(f.x, f.z)) continue; p[w++] = f; } p.length = w; plan = p; len = w; M.sweet = sweet.length; return p; }; }
   function sow(put, company, D) {
     for (const p of ROWS) K[p.k] = p.i; CN = 0; M.n = 0; const n1 = (x, z, f, s) => vn82(x * f, s, z * f); try { floraPlan119(); } catch (_) {}
-    const big = (k, x, z, s, sp) => { if (CN >= CX.length || zone119(x, z).wet > .70 || !put(K[k], x, z, s, sp)) return false; const i = CN++; CX[i] = x; CZ[i] = z; CY[i] = G.list().y[G.list().n - 1]; CR[i] = CORE[k][0] * s; CH1[i] = CORE[k][1] * s; return true; };
+    /* not in the yards where people live: goats and fires keep those open [G] */
+    const LIVED = (typeof VALE63 !== 'undefined' && VALE63.structures || []).filter(h => h && h.style82 && !h.removed && !h.broken81), yard = (x, z) => { for (const h of LIVED) if ((h.x + 4.5 - x) ** 2 + (h.z + 4.5 - z) ** 2 < 580) return true; return false; };
+    const big = (k, x, z, s, sp) => { if (CN >= CX.length || zone119(x, z).wet > .70 || yard(x, z) || !put(K[k], x, z, s, sp)) return false; const i = CN++; CX[i] = x; CZ[i] = z; CY[i] = G.list().y[G.list().n - 1]; CR[i] = CORE[k][0] * s; CH1[i] = CORE[k][1] * s; return true; };
     const trees = (x, z, d) => { for (const t of treeCanopies) if (!t.felled && (t.x - x) ** 2 + (t.z - z) ** 2 < d * d) return true; return false; };
     for (const f of sweet) if (terrainHeights[floor(f.x) + floor(f.z) * SX] - SEA >= 2 && zone119(f.x, f.z).wet <= .66) big('tadu', f.x, f.z, .62 + .42 * h1(floor(f.x * 4), floor(f.z) % 97), 1.0);
     /* by her rock the wind keeps it low (055zzzzzzzm) */
