@@ -1,0 +1,153 @@
+{
+ "label": "E S M A R U   /   1 JANUARY 2027   •   HER ROCK AND THE SOUTH-WEST SHORE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "Six plants for the shore and the wood behind it",
+   "sections": [
+    [
+     "Six, done well",
+     "Jessie, 31 December 2026: \"make sure not to add too many. I would rather have quality over quantity.\" By the sea: sea lettuce, salado, sea lavender, tamarisk. In the wood: jara, the pink rockrose, and the faya. Each has its year, drinks the same rain as the ten flowers, moves in the wind and is pressed flat by a foot."
+    ],
+    [
+     "What left the beach",
+     "Pines, tree heaths and laurels no longer stand in the salt wind; they begin higher up, as on the islands. Pines on high ground, not on beaches."
+    ],
+    [
+     "What they are good for",
+     "Sea lettuce is eaten raw and holds off scurvy. Faya berries are dried and ground to meal, and the fruit of the jara was eaten too. Salado goes on a wound. Tamarisk bark draws a wound or a loose stomach together. Sea lavender stays what it is when it is cut, so it is the flower for a grave."
+    ],
+    [
+     "Dead wood",
+     "Each kind dies in its own shape: a silver juniper with every limb on it, a palm with its last fronds hanging, a dragon tree whose arms break off blunt. Standing for years, then lying."
+    ],
+    [
+     "Where",
+     "docs/research/SHORE-AND-WOOD-PLANTS.md, with the sources and what was not found. Old notes of this brief that put heath and pine on the sand no longer hold."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A black beach that reads as a photograph",
+   "sections": [
+    [
+     "Her rock",
+     "A broken block of old basalt with faces, edges and cracks, pits where the gas was, lichen in rust and grey, dark at the foot where the sea reaches it. Not a smooth loaf.",
+     "qa/part-2/w01-rock-from-land.jpg"
+    ],
+    [
+     "Black sand",
+     "Dark warm grey when dry, near black and shining when wet, with a soft edge where the last wave ran up. Waves break white and leave foam that thins out. In Lisuna’s time no beach of this island is pale; pale sand belongs to the time cave’s 2026 and is made after Las Teresitas.",
+     "qa/part-2/w03-beach-east.jpg"
+    ],
+    [
+     "Real stones among the painted ones",
+     "Where stones are painted on the ground some can be picked up, more of them along the edge of the patch, so nobody sees where the paint ends.",
+     "qa/part-2/w05-sand-near.jpg"
+    ],
+    [
+     "The wood",
+     "Pine bark in thick plates with dark clefts, needles on the floor, logs that rest on the ground they fell on.",
+     "qa/part-2/w10-path-wood.jpg"
+    ],
+    [
+     "The sky",
+     "The clouds of the trade wind: flat at the foot, heaped at the top, many at a front, few in still air, hardly any when the dust comes from Africa. Under a closed sky they are ragged and grey, darker than the lid above them."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Stones, rock and what grows by the sea",
+   "sections": [
+    [
+     "Pick up and throw",
+     "Y takes the stone you look at, or the nearest when there is nothing else to do; five at most. The hand comes from above and stays as it took it, its back up. X turns the stone over to look at it, X again turns the hand back; neither that nor the throw ever happens by itself. Right trigger throws: a tap tosses, held it goes hard. B lets it be. D-pad up puts them away. It breaks clay, sends a basket flying, skips on calm water, and hurts whoever it hits."
+    ],
+    [
+     "People answer",
+     "The Keilan learnt to step out of the way as children, and do. Whoever is hit knows who threw. Heads turn to where a stone falls."
+    ],
+    [
+     "Feet on the rock",
+     "What you stand on is the rock you see, on every shore and cliff. Palm trunks and cardons stop you where their bark and stems are, tabaiba gives way."
+    ],
+    [
+     "Useful plants",
+     "Look at a plant by the sea and Y takes what it is good for, in its season. A plant that was picked stays bare for some days."
+    ],
+    [
+     "Birds",
+     "Turnstones run ahead of you along the water’s edge, turn stones over and fly off low when you come close."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Part 2 of the map: how the shore works",
+   "sections": [
+    [
+     "Files",
+     "055zzzzz2b-the-shore.js (HH.shore16) sand and wash. 055zzzzzl-crags.js her rock, lava, beach stones. 055zzzzzs1-feet-on-the-rock.js the ground people walk on. 055zzzzzzzzk2 and k3 the four small plants and the two trees, k5 their uses. k6 dead trees. k7 clouds. 055zzzzzzzze-throwing.js stones in the hand."
+    ],
+    [
+     "One ground",
+     "Feet, animals and loose things all stand on the rock as it is drawn. Ask HH.rooted16.at(x, z); blocks are only what it is carved from."
+    ],
+    [
+     "Terraces",
+     "Dry walls no longer go up where the slope is higher than three metres. That was the stone column in the south rocks."
+    ],
+    [
+     "A floor that hides the rest",
+     "The amount of cloud had .58 as its least on every day, so still air and dust haze never showed. A least value has to fall away when its reason does."
+    ],
+    [
+     "Edges cut with a knife",
+     "Paint that is chosen by the triangle ends along its edges: every patch of sand or earth on a cliff was a shelf with straight sides. Choose it at the corners, let it run from one to the next and let noise draw the line (g9sk in 038)."
+    ],
+    [
+     "Tests",
+     "tests/her-shore, shore-surf, shore-basalt, shore-plants, plant-uses, feet-on-rock, turnstones, throwing and clouds (.cjs)."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Seven words from the shore",
+   "sections": [
+    [
+     "The plants",
+     "venanule, sea leaf, the sea lettuce. sisethauto, salt-hair, the salado. likitemi, the flower that stays, the sea lavender. hivakosu, weeping tree, the tamarisk. kaaviveel, day-cloth, the rockrose whose petals last one day. keivamikosu, meal tree, the faya."
+    ],
+    [
+     "The bird",
+     "The turnstone has its own word, tesenthilu, stone-turner. Tesenthiluli sorosa aatha: there are turnstones at the shore, I see them."
+    ],
+    [
+     "How they are made",
+     "Out of words the language already has, checked with the word and sentence checker: no clash, nothing taken from Guanche."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The shore below her house",
+   "sections": [
+    [
+     "What it is",
+     "A black beach of a young western island. Her rock stands at its edge with a tamarisk beside it, old lava runs down on both sides, and the wood begins where the salt wind ends."
+    ],
+    [
+     "Who lives off it",
+     "Turnstones come from the far north for the winter and pick along the water. People take sea lettuce, berries from the faya, stones to throw and wood the sea brings."
+    ],
+    [
+     "Stones",
+     "The Keilan grow up throwing and stepping aside. Stones and wooden lances are what the islanders are said to have met the conquest with. So a stone in Lisuna’s hand is skill; in Mateo’s it is something he has yet to learn."
+    ],
+    [
+     "Graves",
+     "Sea lavender does not wilt when it is cut. The Keilan call it likitemi, the flower that stays, and lay it on graves."
+    ]
+   ]
+  }
+ }
+}

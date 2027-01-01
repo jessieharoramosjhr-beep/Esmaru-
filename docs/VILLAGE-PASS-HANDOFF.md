@@ -30,7 +30,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | The ring of stone seats round the common fire, goatskins with the hair on, hewn ends on every log, pots built up by hand | `055zzzzzzzzt-fire-seats.js` (`HH.seats16`), `mdSk16` in `055zzzzzzzzf`, `lzSk16` and `shade` in `055zzzzzzzzd`, `055zzzzzzzzm` (`rad`), [WORK-PLACES.md](research/WORK-PLACES.md), [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/village-small.cjs` PART=seats | with 1.14.96 |
 | A Keilan word for every plant and thing made here, 77 words, and 78 lines in which people use them | `055zzzzzzzzu-village-words.js` (`HH.vwords16`), `tools/keilan/`, [VILLAGE-WORDS.md](research/VILLAGE-WORDS.md), `tests/village-words.cjs` | with 1.14.96 |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
-| Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
+| Throwing stones | `055zzzzzzzze-throwing.js` | on since 1 Jan 2027 (`tests/throwing.cjs`, finished by row 97) |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
 | The workbench; `--who .4,.35` says which code painted that point of the picture | `tools/place/bench.cjs` | works |
 
@@ -61,4 +61,4 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 
 ## Next
 
-Part 1 of the map is done (set to done on the map, 31 December); what is left is the list above and row 96b of the work sheet, free to take. Throwing waits there (written, off: `?throw=on`; test and arm pictures missing). [PLACE-PASS.md](PLACE-PASS.md) is the guide for the other places, with `tools/place/walk.cjs`.
+Part 1 of the map is done (set to done on the map, 31 December); what is left is the list above and row 96b of the work sheet, free to take. Throwing was finished there by row 97 (on since 1 Jan 2027). [PLACE-PASS.md](PLACE-PASS.md) is the guide for the other places, with `tools/place/walk.cjs`.
