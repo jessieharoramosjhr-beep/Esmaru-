@@ -15,7 +15,7 @@ module.exports = async ({ page, ev }) => {
   const r = await J(`(()=>{const q=__float.things(${X},${Z},${R}),by={};for(const n in q.by)by[n]=q.by[n].map(r=>[+r.x.toFixed(2),+r.y0.toFixed(2),+r.z.toFixed(2),+r.near.toFixed(2),+(r.y1-r.y0).toFixed(2)]);return{seen:q.seen,by}})()`);
   say(`${spots.length} places looked from, ${r.seen} things within ${R} m of ${X}, ${Z}`);
   for (const n of Object.keys(r.by).sort((a, b) => r.by[b].length - r.by[a].length)) { const L = r.by[n].sort((a, b) => b[3] - a[3]); say(`FLOATS ${n}: ${L.length}   ` + L.slice(0, 8).map(q => `${q[0]} ${q[1]} ${q[2]} by ${q[3]} (${q[4]} high)`).join(' · ')); }
-  const H = await J(`(typeof VALE63!=='undefined'&&VALE63.structures||[]).concat(HH.fourDoors16?HH.fourDoors16.H:[]).filter(h=>h&&h.style82&&!h.removed&&Math.hypot(h.x+4.5-${X},h.z+4.5-${Z})<${R}).map(h=>{const R=__float.house(h);return{n:h.name||h.kind,x:h.x+4.5,z:h.z+4.5,L:__float.short(R),H:R.at}})`);
+  const H = await J(`(typeof VALE63!=='undefined'&&VALE63.structures||[]).concat(HH.fourDoors16?(HH.fourDoors16.all?HH.fourDoors16.all():HH.fourDoors16.H):[]).filter(h=>h&&h.style82&&!h.removed&&Math.hypot(h.x+4.5-${X},h.z+4.5-${Z})<${R}).map(h=>{const R=__float.house(h);return{n:h.name||h.kind,x:h.x+4.5,z:h.z+4.5,L:__float.short(R),H:R.at}})`);
   for (const h of H) { say(`${h.n} at ${h.x}, ${h.z}: ${h.L.length} pieces, ${h.H.length} holes`); for (const l of h.L.slice(0, 12)) say('  ' + l); for (const l of h.H.slice(0, 8)) say('  ' + l); }
   say(((Date.now() - T0) / 1000).toFixed(0) + ' s'); await ev('window.__floatAt=null;0'); return out.join('\n');
 };

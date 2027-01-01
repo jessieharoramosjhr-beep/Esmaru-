@@ -15,7 +15,7 @@ HH.yard16 = (() => {
   const { sin, cos, min, max, abs, hypot, floor, ceil, pow, PI } = Math, cl = (x, a, b) => x < a ? a : x > b ? b : x, IN_ = 4.63, OUT = 6.98, DOOR = .5, NO = -1e9;
   /* the slope down to the lane, beside the door: how high the earth may lie, a metres-along-the-ring from the edge of the cut */
   const side = M.side = (a, r) => max(0, (abs(a) - DOOR) * r) * 1.35;
-  let L = [], ver = -1, seed = 0; const houses = () => { if (ver === worldVer && seed === SEED) return L; ver = worldVer; seed = SEED; L = []; for (const A of [typeof VALE63 !== 'undefined' && VALE63.structures || [], HH.fourDoors16 ? HH.fourDoors16.H : []]) for (const h of A) if (h && h.style82 && !h.removed && L.length < 250) L.push(h); return L; };
+  let L = [], ver = -1, seed = 0; const houses = () => { if (ver === worldVer && seed === SEED) return L; ver = worldVer; seed = SEED; L = []; for (const A of [typeof VALE63 !== 'undefined' && VALE63.structures || [], HH.fourDoors16 ? HH.fourDoors16.all() : []]) for (const h of A) if (h && h.style82 && !h.removed && L.length < 250) L.push(h); return L; };
   let here = null;   /* while a piece of ground is built: only the houses that reach it */
   const near = (x, z, d) => { let b = null, m = d * d; for (const h of here || houses()) { const u = x - h.x - MID81 - .5, v = z - h.z - MID81 - .5, q = u * u + v * v; if (q < m) { m = q; b = h; } } return b; };
   /* how high the earth lies at (x, z) of house h, or NO */

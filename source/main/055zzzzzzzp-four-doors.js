@@ -13,6 +13,8 @@
    Frame rules: the houses are made once with the island; the save keeps four numbers for each. In play a list of three is gone through once a picture. Test: tests/four-doors.cjs */
 HH.fourDoors16 = (() => {
   const D = { on: true, H: [], err: null, looks: 0 }, C = MID81 + .5, KIND = ['fallen', 'tied', 'hers'], FRONT = [7.6, 8.7, 7.6];   /* metres from the middle of each house to where the path goes by its door: she keeps away from the tied one */
+  /* every house on the island that is not one of the village's: these three, and those of the little villages round the caves (055zzzzzzzzk9), which are built and drawn by the same hands. One list, made again only when one of the two changes */
+  let all = [], all0 = null, all1 = null; D.all = () => { const M = HH.hamlet16 && HH.hamlet16.houses; if (all0 !== D.H || all1 !== M) { all0 = D.H; all1 = M; all = M && M.length ? D.H.concat(M) : D.H; } return all; };
   const DOOR = [[62, 86, 50], [45, 66, 35], [29, 46, 22]], SIDE = 4;   /* metres of path from each door to home: best, most, least. SIDE: how far to the side of a door the way may go by */
   const GAP = 13, hyp = Math.hypot, cl = (v, a, b) => v < a ? a : v > b ? b : v;
 
@@ -45,10 +47,10 @@ HH.fourDoors16 = (() => {
     const L = [], g = h.y, broken = h.broken81, put = (u, y, v, b) => { const X = h.x + u, Z = h.z + v; if (inB(X, y, Z)) L.push([X, y, Z, b]); }, touches = (u, v) => inside82(u + 1, v) || inside82(u - 1, v) || inside82(u, v + 1) || inside82(u, v - 1);
     for (let v = -2; v <= N81 + 1; v++) for (let u = -2; u <= N81 + 1; u++) {
       const d = hyp(u - MID81, v - MID81), door = u === MID81 && v === N81 - 1, lane = u === MID81 && v >= N81 - 1; if (d > BERMR81 + .8 && !lane) continue;
-      if (inside82(u, v)) { put(u, g, v, broken === 2 ? BID.dirt : BID.cpath); if (broken === 2) continue; const c = ceil82(u, v); put(u, g + c, v, (u + v) % 2 ? BID.slate : BID.beam); for (let y = c + 1; y <= roofTop82(u, v, c); y++) put(u, g + y, v, BID.dirt); continue; }
+      if (inside82(u, v)) { put(u, g, v, broken === 2 ? BID.dirt : BID.cpath); if (broken === 2 || broken === 1 && v <= 3) continue; const c = ceil82(u, v); put(u, g + c, v, (u + v) % 2 ? BID.slate : BID.beam); for (let y = c + 1; y <= roofTop82(u, v, c); y++) put(u, g + y, v, BID.dirt); continue; }
       if (door) { put(u, g, v, BID.cpath); if (broken !== 2) { put(u, g + 3, v, BID.cobble); for (let y = 4; y <= roofTop82(u, v, 3); y++) put(u, g + y, v, BID.dirt); } continue; }
       if (lane) { put(u, g, v, h.id === 2 || v < N81 ? BID.cpath : BID.dirt); continue; }
-      if (d <= WALLR81) { const face = touches(u, v), top = broken === 2 ? ((u * 7 + v * 3) % 3 === 0 ? g + 1 : (u + v) % 2 ? g + 2 : g + 3) : g + 3; for (let y = g + 1; y <= top; y++) put(u, y, v, face && y <= g + 2 ? (y === g + 2 ? BID.cl_red : BID.plaster) : BID.cobble); if (broken !== 2) for (let y = 4; y <= roofTop82(u, v, 3); y++) put(u, g + y, v, BID.dirt); continue; }
+      if (d <= WALLR81) { const face = touches(u, v), top = broken === 2 ? ((u * 7 + v * 3) % 3 === 0 ? g + 1 : (u + v) % 2 ? g + 2 : g + 3) : g + 3; for (let y = g + 1; y <= top; y++) put(u, y, v, face && y <= g + 2 ? (y === g + 2 ? BID.cl_red : BID.plaster) : BID.cobble); if (broken !== 2 && !(broken === 1 && v <= 3)) for (let y = 4; y <= roofTop82(u, v, 3); y++) put(u, g + y, v, BID.dirt); continue; }
       if (Math.abs(u - MID81) <= 3 && v > MID81) put(u, g, v, BID.dirt);   /* where the bank is cut for the door the ground under it can be seen: earth, not the flat green of a covered lawn */
       if (d <= WALLR81 + .6) { put(u, g + 1, v, BID.dirt); put(u, g + 2, v, BID.grass); } else if (d <= BERMR81 + .5) put(u, g + 1, v, BID.grass);
     }
@@ -75,7 +77,8 @@ HH.fourDoors16 = (() => {
   /* where feet come down between the way and each door: how far a spot is from there, in metres (the roadside grass keeps off it: she waded through a tuft at Aulinai's door) */
   const seg = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return hyp(x - ax - dx * t, z - az - dz * t); };
   D.trodden = (x, z) => { let d = 99; for (const h of D.H) { if (hyp(x - h.cx, z - h.cz) > 24) continue; if (h.way === undefined || h.wayOf !== HH.herShore16.path) { const P = h.wayOf = HH.herShore16.path; let b = 1e9; h.way = null; if (P) for (let i = 0; i < P.length; i += 2) { const q = hyp(P[i] - h.cx, P[i + 1] - h.cz - 7.1); if (q < b) { b = q; h.way = [P[i], P[i + 1]]; } } } d = Math.min(d, seg(x, z, h.cx, h.cz + 4, h.cx, h.cz + 7.1)); if (h.way && hyp(h.way[0] - h.cx, h.way[1] - h.cz - 7.1) < 12) d = Math.min(d, seg(x, z, h.cx, h.cz + 7.1, h.way[0], h.way[1])); } return d; };
-  D.yard = (x, z, wide) => { for (const h of D.H) if (hyp(x - h.cx, z - h.cz) < 6.9 + (wide || 0) || Math.abs(x - h.cx) < 1.1 + (wide || 0) && z > h.cz && z < h.fz + .5) return true; return false; };
+  D.yard = (x, z, wide) => { for (const h of D.all()) if (hyp(x - h.cx, z - h.cz) < 6.9 + (wide || 0) || Math.abs(x - h.cx) < 1.1 + (wide || 0) && z > h.cz && z < h.fz + .5) return true; return false; };
+  D.kit = { ground, parts, build, fallen: o => fallen(o), edges: (o, n) => edges(o, n) };   /* for the villages round the caves */
 
   /* ============================ the doors ============================ */
   /* Made with the tools of the rooms (055zzzzzzh): the same split boards, clay, earth and stone as every house of the village has, a few milliseconds a picture, only near by. y is counted from the house's own ground block: the
@@ -150,7 +153,7 @@ HH.fourDoors16 = (() => {
     const beam = (x0, y0, z0, x1, y1, z1, r, k) => { const P = []; for (let j = 0; j <= 5; j++) { const t = j / 5; P.push({ p: [cx + lp(x0, x1, t) + (rnd(k * 7 + j, 91) - .5) * .05, g + lp(y0, y1, t) - .06 * Math.sin(t * Math.PI) + (rnd(k * 7 + j, 92) - .5) * .04, cz + lp(z0, z1, t) + (rnd(k * 7 + j, 93) - .5) * .05], r: r * (1 - t * .22) * (1 + (rnd(k * 5 + j, 94) - .5) * .2) }); } pole(P, 4, col([.285, .29, .28], .7 + rnd(k, 95) * .5), 9); OCC.push([cx + x1, cz + z1, r * 2, g + 1, g + 1.4]); };
     beam(-3.1, 2.75, -1.5, .5, 1.28, -.75, .085, 1); beam(-2.1, 2.55, -2.75, -.35, 1.55, .55, .078, 2); beam(.2, 2.2, -3.35, -.6, 1.6, -.6, .082, 3); beam(-3.35, 2.2, .35, -1.0, 1.5, -.9, .07, 4); beam(2.6, 2.5, -2.2, 1.45, 1.16, -.2, .08, 5); beam(-1.6, 1.46, .3, 1.0, 1.22, -1.9, .07, 6); beam(1.2, 1.12, .2, 2.75, 1.16, -.9, .062, 7);
     for (let i = 0; i < 16; i++) { const a = rnd(i, 96) * TAU, r = Math.sqrt(rnd(i, 97)) * 1.5, x = HX + Math.sin(a) * r, z = HZ + Math.cos(a) * r * .8, q = .13 + rnd(i, 98) * .17; if (z > 2) continue; lump(cx + x, g + 1.03 + hump(x, z), cz + z, q * 1.25, q * .34, q, rnd(i, 99) * 6, .35, sd + i * 5.7, 8, col(BASALT82[(i + 2) % 6], .9 + rnd(i, 100) * .4), 10, 6, { sq: .6 }); } yield 1;
-    edges(o, 3);
+    edges(o, 3); if (h.hamlet16) return;
     /* on a step of the stones by the door, as high as a small child reaches, a goat made of clay */
     const G = D.goat(h); goat(o, G.x, G.y, G.z, .35);
   }
@@ -177,23 +180,23 @@ HH.fourDoors16 = (() => {
   { const was = islMesh82; islMesh82 = function (h) { const V = was.apply(this, arguments); if (!h || !h.room16) return V;
     const cx = h.cx, g = h.y, z = h.cz + DZ - .09, quad = (x0, x1, y0, y1, c) => { for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y0], [x1, y1], [x0, y1]]) V.push(x, y, z, 0, 0, 1, c[0], c[1], c[2], 0); };
     if (!h.id && !h.goat16) h.goat16 = ledge(h, V);
-    if (h.id) { quad(cx - .56, cx + .56, g + 1, g + 2.95, [.105, .10, .092]); quad(cx - 1.25, cx - .56, g + 1, g + 3.3, [.30, .24, .175]); quad(cx + .56, cx + 1.25, g + 1, g + 3.3, [.30, .24, .175]); quad(cx - .56, cx + .56, g + 2.95, g + 3.3, [.30, .24, .175]); }
+    if (h.id && h.shut.length) { quad(cx - .56, cx + .56, g + 1, g + 2.95, [.105, .10, .092]); quad(cx - 1.25, cx - .56, g + 1, g + 3.3, [.30, .24, .175]); quad(cx + .56, cx + 1.25, g + 1, g + 3.3, [.30, .24, .175]); quad(cx - .56, cx + .56, g + 2.95, g + 3.3, [.30, .24, .175]); }
     try { grow(h); } catch (e) { D.err = 'grass ' + (e && e.message); } return V; }; }
   /* grass, drawn with the tufts of the roofs (055zzzzz7): all over the floor of the one, before the door of the other. On Aulinai's step nothing has had time to grow */
   function grow(h) {
     const T = HOME16.tufts.get(h.x + ':' + h.z), R1 = (i, k) => hash81(i, h.x * 3 + h.z, 700 + k); if (!T || T.doors) return; T.doors = true; const add = (x, z, y, i, s) => { const f = R1(i, 5) < .14; T.L.push({ m: (f ? 'edgef116' : 'edgeg116') + i % 3, x: h.cx + x, y: h.y + y, z: h.cz + z, a: R1(i, 1) * 6.28, s: s * (.7 + R1(i, 2) * .6), sy: s * (.65 + R1(i, 3) * .8) }); };
-    if (h.id === 0) for (let i = 0; i < 96; i++) { const a = R1(i, 6) * 6.2832, r = Math.sqrt(R1(i, 7)) * 3.25, x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < .5 && z > 1.6 && R1(i, 8) < .6) continue; const u = (x + .75) / 1.55, v = (z + .95) / 1.25; add(x, z, 1.0 + .62 * Math.exp(-u * u - v * v), i, r > 2.6 ? 1.15 : .85); }
+    if (h.broken81 === 2) for (let i = 0; i < 96; i++) { const a = R1(i, 6) * 6.2832, r = Math.sqrt(R1(i, 7)) * 3.25, x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < .5 && z > 1.6 && R1(i, 8) < .6) continue; const u = (x + .75) / 1.55, v = (z + .95) / 1.25; add(x, z, 1.0 + .62 * Math.exp(-u * u - v * v), i, r > 2.6 ? 1.15 : .85); }
     if (h.id === 1) for (let i = 0; i < 34; i++) { const x = (R1(i, 6) - .5) * 1.75, z = 4.72 + R1(i, 7) * 2.6; if (z < 4.95 && Math.abs(x) < .5) continue; add(x, z, 1.0, i, .8); }
   }
 
   /* ============================ how they are drawn ============================ */
   let key = '', mine = [], src = null, out = [];
-  const NONE = []; let told = null; function tell() { if (typeof ROOM16 !== 'undefined' && told !== D.H) { told = D.H; ROOM16.extra = D.H.length ? D.H : NONE; } }   /* the rooms' file draws the doors */
+  const NONE = []; let told = null; function tell() { const A = D.all(); if (typeof ROOM16 !== 'undefined' && told !== A) { told = A; ROOM16.extra = A.length ? A : NONE; } }   /* the rooms' file draws the doors */
   { const was = valeSkins63; valeSkins63 = function () {
-    const r = was.apply(this, arguments); tell(); if (!D.H.length && !mine.length) return r;
-    try { const k = SEED + ':' + worldVer + ':' + D.H.length;
+    const r = was.apply(this, arguments); tell(); const A = D.all(); if (!A.length && !mine.length) return r;
+    try { const k = SEED + ':' + worldVer + ':' + A.length;
       if (k !== key) { key = k; src = null; const old = new Set(); for (const m of mine) for (const i of m.cells) { VALE_ART63.cells.delete(i); old.add(i); }
-        mine = D.H.map(h => { let n = 2166136261; for (const [x, y, z] of h.blocks) n = Math.imul(n ^ get(x, y, z), 16777619); const sig = 'doors16:' + SEED + ':' + h.id + ':' + h.x + ':' + h.y + ':' + h.z + ':' + (n >>> 0), cells = islHideCells81(h); for (const [x, y, z] of h.shut) cells.push(IDX(x, y, z)); return { sig, lot: { id: 116160 + h.id, x: h.x, z: h.z, W: h.W, D: h.D, rot: 0, y: h.y, state: 'done', isl81: h, islSig81: sig }, st: null, d: null, cells }; });
+        mine = A.map(h => { let n = 2166136261; for (const [x, y, z] of h.blocks) n = Math.imul(n ^ get(x, y, z), 16777619); const sig = 'doors16:' + SEED + ':' + h.id + ':' + h.x + ':' + h.y + ':' + h.z + ':' + (n >>> 0), cells = islHideCells81(h); for (const [x, y, z] of h.shut) cells.push(IDX(x, y, z)); return { sig, lot: { id: 116160 + h.id, x: h.x, z: h.z, W: h.W, D: h.D, rot: 0, y: h.y, state: 'done', isl81: h, islSig81: sig }, st: null, d: null, cells }; });
         const now = new Set(); for (const m of mine) for (const i of m.cells) old.delete(i) || now.add(i); for (const A of [old, now]) for (const i of A) { const j = i % (SX * SZ); dirtyChunks.add((j % SX >> 4) + ((j / SX | 0) >> 4) * NCX); } }
       for (const m of mine) for (const i of m.cells) VALE_ART63.cells.add(i); if (r !== src) { src = r; out = r.concat(mine); } return out;
     } catch (e) { D.err = 'skin ' + (e && e.message); return r; } }; }
