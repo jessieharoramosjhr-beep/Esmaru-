@@ -131,6 +131,8 @@ Until today the sky had twenty-two smooth lenses about sixty metres up, just ove
 picture (`game/images/sky/clouds.jpg`, 390 KB; half size on phones, 150 KB) holds, per cloud: light from the right, the left, above, in front, behind, and how solid it is. The shader weighs these by where the sun stands. So one picture
 does for noon, for a low sun, for a bright rim against the light and for the moon. `055zzzzzzzzk7-clouds.js` sets sixty of them out, one to thirty kilometres off, feet at a thousand metres.
 
+**Under a closed sky (1 Jan 2027).** When the top of the sky has lost its blue (grey weather, rain, storm) no sun falls on what drifts below it: the clouds are grey and darker than the lid **[G]** (the ragged dark scraps under rain cloud are known to everybody, no source was read for them yet). In the studio the weather of a shot lasts one picture, so the clouds take their amount at once there; in the game they gather and go by the minute. A cloud that is forming is whole, small and faint; until then only its thickest specks stood in the sky, as smears high up.
+
 **Cost.** One draw, no new objects in a frame. Test: `tests/clouds.cjs`.
 
 **Not done.** Nothing stands straight overhead (a side view cannot be seen from below). Their shadows on the land are 039's and do not yet belong to the clouds one sees.
