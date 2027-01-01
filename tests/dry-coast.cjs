@@ -35,10 +35,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
 
   if (on('year')) {
-    const look = async m => { await month(m); const o = {}; for (const k of MY) { const p = await J(`window.__plants.${k}[0]`); await go(p[0] + 1.8, p[1] + 1.4, p[0], p[1]); await stands(p); let q = []; for (let t = 0; t < 12 && !q.length; t++) { await paint(3); q = await J(`(()=>{const N=${F}.near16,o=[];for(let i=0;i<N.n;i++)if(${F}.sp[N.k[i]].k==='${k}')o.push(N.s[i]);return o})()`); } /* a model is built the first time it is wanted, one or two to a picture */ o[k] = q; } return o; };
+    /* of the tabaiba, whose leaves are the question, at four places ten metres and more apart: on moist ground one in twenty buds again by the end of August, and three bushes are no share of anything */
+    const at4 = {}; for (const k of MY) at4[k] = await J(`(()=>{const o=[];for(const p of window.__plants.${k}){if(o.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>10))o.push(p);if(o.length>=${k === 'tadu' ? 4 : 1})break}return o})()`); let bare = null;
+    const look = async m => { await month(m); const o = {}; for (const k of MY) { o[k] = []; for (const p of at4[k]) { await go(p[0] + 1.8, p[1] + 1.4, p[0], p[1]); await stands(p); let q = []; for (let t = 0; t < 12 && !q.length; t++) { await paint(3); q = await J(`(()=>{const N=${F}.near16,o=[];for(let i=0;i<N.n;i++)if(${F}.sp[N.k[i]].k==='${k}')o.push(N.s[i]);return o})()`); } /* a model is built the first time it is wanted, one or two to a picture */ o[k].push(...q); if (k === 'tadu' && m > 6 && !bare) { const b = await J(`(()=>{const N=${F}.near16;for(let i=0;i<N.n;i++)if(${F}.sp[N.k[i]].k==='tadu'&&N.s[i]>=6)return[N.x[i],N.z[i]];return null})()`); if (Array.isArray(b)) bare = b; } } } return o; };
     const feb = await look(1.5), aug = await look(7.5), dry = q => q.filter(s => s >= 6).length / (q.length || 1); console.log('   ', 'February', JSON.stringify(feb), 'August', JSON.stringify(aug)); ok(feb.tadu.length && aug.tadu.length && dry(aug.tadu) > .7 && dry(feb.tadu) < .3, 'sweet tabaiba is bare in August and in leaf in February');
     ok(MY.every(k => JSON.stringify(feb[k]) !== JSON.stringify(aug[k])), 'all three look different in the two months');
-    for (const [m, n] of [[1.5, 'february'], [7.5, 'august']]) { await month(m); const p = await J('window.__plants.tadu[0]'); await go(p[0] + 3.4, p[1] + 2.6, p[0], p[1], -.2); await shot('tabaiba-' + n); } await month(1.5);
+    for (const [m, n] of [[1.5, 'february'], [7.5, 'august']]) { await month(m); const p = bare || at4.tadu[0]; await go(p[0] + 2.2, p[1] + 1.7, p[0], p[1], -.35); await shot('tabaiba-' + n); } await month(1.5);
   }
 
   if (on('use')) {
