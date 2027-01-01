@@ -1,0 +1,108 @@
+{
+ "label": "E S M A R U   /   1 JANUARY 2027   •   THE DRY EAST, THE CAVE MOUTHS AND THEIR VILLAGES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The dry east, and what stands at the cave mouths",
+   "sections": [
+    [
+     "The coast",
+     "Young lava, black sand and cinders. Cinders (picón) are loose, angular and full of holes, black and rust red, and come to rest at about 34 degrees: they lie on ledges and never on a standing face. A few can be picked up, more of them along the edges of the painted ones. No golden sand."
+    ],
+    [
+     "Its plants",
+     "Sweet tabaiba, a knee-high to man-high dome of grey limbs with small leaves at the tips, bare in August. Verode, a candelabra of thick stems. White broom, white with flowers in winter. They stand apart from one another with bare ground between."
+    ],
+    [
+     "The mouths",
+     "A mouth in the rock is rough, seamless and lit from outside. By day the Pale sit in its shade, knees up; at night they wander. None of them is a set character: each is made at random from the parts of the character customization, with the skin of the dead and torn clothes of their own people."
+    ],
+    [
+     "Little villages",
+     "Three round stone houses of the islanders near a mouth, one whole, one with half its roof, one only walls with grass inside. The same hand as Lisuna's village, nothing of a second kind."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Who the Pale at the mouths are",
+   "sections": [
+    [
+     "They never left home",
+     "Originals lived in the caves and in small villages round the mouths before the sickness. Most of them are Pale now, which is why so many sit at the mouths, and the villages are empty. This is our reading and waits for Jessie's word."
+    ],
+    [
+     "Who lies there",
+     "Until the first settlers' ship has landed the dead at a mouth are almost all Pale Ones whom other Pale Ones began to eat, in the clothes of the Originals. Settlers only afterwards, and only those who are really missing or dead in the game."
+    ],
+    [
+     "In new games",
+     "The villages stand in stories begun from now on. A game already begun keeps its land as it was."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "A mouth by day, and a yard from the book",
+   "sections": [
+    [
+     "By day",
+     "The Pale rest in the shade and do not step into the sun. Who walks in upright is noticed at six to eight metres, crouching at less than half of that. One wakes, then those near them: the head first, then the hands, then up."
+    ],
+    [
+     "By night",
+     "They roam up to about twenty metres from the mouth and come for her."
+    ],
+    [
+     "From the Build Book",
+     "Sixteen things of the islanders can be set down one by one: the spring, ten work places, a stone seat and the leader's seat, a goat pen, the heap by a door. Seats turn to a fire close by and one sits on them. The quern grinds barley to gofio. A goat inside the pen stays inside. An islander without a work place of their own comes to a free one."
+    ],
+    [
+     "Plants of the dry coast",
+     "Sweet gum is tapped and dried, verode makes a poultice, broom and driftwood give sticks. A bush does not go bald, and driftwood that was used is gone."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "Sweet tabaiba, verode, white broom",
+   "sections": [
+    [
+     "Where",
+     "On the dry coast of the east and south, on lava, cinders and stony ground, and not up in the damp wood. No bracken and no mocán by the sea."
+    ],
+    [
+     "Year",
+     "They follow the same weather as every other plant: tabaiba sheds in the dry months and is in leaf after the rain, the broom flowers in winter, wind moves the tips and not the limbs."
+    ],
+    [
+     "Use",
+     "Dried, sweet tabaiba's milk was chewed to strengthen the gums: tapped while the bush is in leaf it gives a lump to chew. Verode is poisonous to eat; its juice and bark were put on wounds, swellings and warts, and with plant fibre it makes a poultice. White broom was prized as firewood. Sources: docs/research/DRY-COAST.md."
+    ],
+    [
+     "A mistake worth knowing",
+     "A bush that stops a body must not count itself when it looks for its own footing: half of them had never been drawn."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Parts 9 and 10 of the map",
+   "sections": [
+    [
+     "Modules",
+     "055zzzzzzzzk7 (the dry coast), 055zzzzzzzzk8-pale-mouths (the Pale at the mouths and their dead), 055zzzzzzze (Pale Ones made by the character customization), 055zzzzzzzzk9-hamlets (the villages), 055zzzzzzzzx2 (the skeletons of the southern tubes), 055zzzzzzzzt3 (the yard things in the Build Book)."
+    ],
+    [
+     "For every cave",
+     "HH.hamlet16 gives each mouth its village, HH.paleMouths16 its people. Both work from the list of mouths, so a new cave has them without further work."
+    ],
+    [
+     "Saves",
+     "New fields: hamlets16, paleMouths16, yard16. All optional; older saves load without them."
+    ],
+    [
+     "Tests",
+     "cave-villages, pale-mouths, dry-coast, yard-book."
+    ]
+   ]
+  }
+ }
+}
