@@ -59,6 +59,7 @@ Jessie, 1 Jan 2027: "Add skeletons throughout the caves and tell the other like 
 
 - **Every cave gets them, each in its own part.** At the mouths fresh bodies are the usual thing; deeper in it goes over to older bones.
 - **One set for all, don't make a second one.** The task in row 100 of the [work sheet](../unfinished-work.md) makes the skeletons and the bodies, on top of the dead the game already has (`055zzf`, `055zzzzzb`), with one call to lay one down. Until that call is named in row 100, choose the places.
+- **Who they were follows who lives on the island** (Jessie, 1 Jan 2027: "at the beginning of the game, there is no settlers. So most of the bodies that you see at the beginning are going to be other pale ones that they started to eat."). Until the first settlers' ship has landed: Pale Ones eaten by other Pale Ones, in the clothes of the Originals they once were, and no settler, no Castilian cloth. After that settlers too, in their own clothes, as many as fits the island's people. The living Originals are seldom eaten. The whole rule: [PALE-FEEDING.md](../PALE-FEEDING.md).
 
 They are for the island of the usual seed (below). To list them for another one, in the open studio: `node tools/photo/shoot.cjs --to PORT --ev "JSON.stringify([CAVES16.chambers, CAVES16.mouths, TC112.caves.map(c => [c.mx, c.mz])])"`. What is known already: [CAVES.md](../CAVES.md), [CAVES-PLAN.md](../CAVES-PLAN.md), [SEA-CAVES.md](../SEA-CAVES.md), [CAVE-DIALOGUE.md](../CAVE-DIALOGUE.md).
 
