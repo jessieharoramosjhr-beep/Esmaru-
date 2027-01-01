@@ -137,3 +137,4 @@ does for noon, for a low sun, for a bright rim against the light and for the moo
 
 **Not done.** Nothing stands straight overhead (a side view cannot be seen from below). Their shadows on the land are 039's and do not yet belong to the clouds one sees.
 
+- **The cloud of the heights from below (1 Jan 2027).** The cloud sea (FOG119, 039 and 055zzl) is a few flat sheets. Somebody on the shore looked up at them from underneath, and a scrap of it stood in the sky as white brush strokes, in a storm as well. From below it now shows where it lies within some fifteen metres of the ground it hangs on, or where it is a closed lid **[G]**. Before you blame a sky, switch its drawers off one at a time: `HH.clouds16.on`, `FOG119.on`, `S.clouds`.
