@@ -177,7 +177,7 @@ function crownTree16(s, o, l) {
 function shoots16(s, l, sd, st) {
   const R = rng16(sd * 9 + 21), n = l ? 6 : st > 3 ? 17 : 12, side = R() * 6.283;
   for (let i = 0; i < n; i++) { const a = side + (R() + R() - 1) * 2.6, d = .42 + .50 * R() + (st > 3 ? .12 : 0), h = .55 + 1.9 * R() * R() + .25 * R(), r = .008 + .007 * h, ox = Math.cos(a), oz = Math.sin(a), lean = .05 + .16 * R(), b = [ox * d, -.25, oz * d], m = [ox * (d + lean * .35) + (R() - .5) * .07, h * .5, oz * (d + lean * .35) + (R() - .5) * .07], e = [ox * (d + lean) + (R() - .5) * .12, h, oz * (d + lean) + (R() - .5) * .12], ph = R();
-    limb16(s, path119(b, m, e, l ? 2 : 3, r, r * .35), { seg: l ? 3 : 4, rep: 1, tile: .5, sh: p => .38 + .42 * sm16(0, 1.4, p[1]), tip: [.25, .9], w0: 0, w1: .5, ph });
+    limb16(s, path119(b, m, e, l ? 2 : 3, r, r * .35), { seg: l ? 3 : 4, rep: 1, tile: .5, sh: p => .38 + .42 * sm16(0, 1.4, p[1]), tip: [.62, .95], w0: 0, w1: .5, ph });
     for (let j = 0, k = l ? 2 : 3; j < k; j++) { const t = 1 - j * .22, q = bez119(b, m, e, Math.min(1, t)), c = a + j * 2.2 + R(), up = nrm82([Math.cos(c) * .75, .8 - j * .25, Math.sin(c) * .75]); card16(s, 'laurel', q, up, side16(up, R() * 6.28), (l ? .62 : .46) * (.75 + .5 * R()), { n: up, nk: .6, s0: .45, s1: .85, w0: .3, w1: .7, ph, dr: R() }); } }
 }
 /* Laurel. [S] dense broad crown, leathery leaves dark above, ash-grey bark with moss and lichen. The big ones stand on two or three trunks */

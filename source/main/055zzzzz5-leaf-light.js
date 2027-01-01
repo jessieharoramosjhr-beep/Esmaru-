@@ -212,12 +212,12 @@ void main(){
    if(uBr.w<-.5){vec4 f1=texture2D(uBark16,vUv.xy*vec2(1.,5.)+.27),f2=texture2D(uBark16,vUv.xy*vec2(5.,6.)+.41),f3=texture2D(uBark16,vUv.xy*vec2(1.,.43)+.63);float rn=f1.b*.55+f3.b*.45;
     al=mix(vec3(.168,.160,.146),vec3(.368,.352,.322),smoothstep(.22,.80,rn*.6+bz*.4))*(.86+.28*f2.b);al=mix(al,vec3(.265,.190,.128)*(.7+.6*f2.g),smoothstep(.66,.80,f3.g*.6+bl.g*.4)*.6);
     al=mix(al,vec3(.455,.462,.410)*(.82+.34*f2.b),smoothstep(.53,.66,bl.b*.5+f3.b*.3+f1.g*.2)*.62);cav=.86+.14*smoothstep(0.,.5,h);
-    float ln=smoothstep(7.,2.,D);if(ln>.01){vec2 q=vUv.xy*vec2(8.,13.);q.y+=.3*sin(q.x*.785+sd);vec2 c=floor(q),f=q-c;vec2 k=vec2(mod(c.x,8.)+3.,c.y);float a=wh16(k+floor(sd)),b=wh16(k*1.7+5.3+floor(sd));vec2 e=(f-.28-.44*vec2(b,fract(a*7.3)))*vec2(1.,1.35);float R=.10+.13*fract(b*5.1),l=length(e)/R;
-     float on2=step(.30,a)*ln;al=mix(al,vec3(.078,.050,.036),(1.-smoothstep(.55,1.15,l))*on2*.86);al*=1.+.22*on2*(smoothstep(1.7,1.15,l)-smoothstep(1.15,.9,l));}}
+    float ln=smoothstep(7.,2.,D);if(ln>.01){vec2 q=vUv.xy*vec2(10.,17.);q.y+=.3*sin(q.x*.6283+sd);vec2 c=floor(q),f=q-c;vec2 k=vec2(mod(c.x,10.)+3.,c.y);float a=wh16(k+floor(sd)),b=wh16(k*1.7+5.3+floor(sd));vec2 e=(f-.26-.48*vec2(b,fract(a*7.3)))*vec2(.72+.5*fract(a*3.1),1.5);float R=.065+.115*fract(b*5.1)*fract(b*9.7+.3),l=length(e)/R;
+     l+=(f2.g-.5)*.9+(t0.b-.5)*.5;float on2=step(.22,a)*ln*(.45+.55*fract(a*13.7));al=mix(al,vec3(.098,.068,.050),(1.-smoothstep(.45,1.25,l))*on2*.82);al*=1.+.20*on2*smoothstep(1.9,1.25,l)*smoothstep(1.,1.3,l)*step(e.y,0.);}}
    /* [S] the pine that sprouts again after fire: some stand black at the foot */
    float bn=uBr.z*step(.55,vMo.z)*smoothstep(3.6,.4,hy+2.2*(bz-.5));al=mix(al,vec3(.02,.018,.017)*(.6+h),bn*.86);
    float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);if(uBr.w<-.5)ms=uBr.y*clamp(smoothstep(1.5,.05,hy+1.9*(bz-.5)+.5*(t0.b-.5))+.55*smoothstep(.35,.9,Ng.y+.5*(bz-.5)),0.,1.)*smoothstep(-.9,.3,dot(Ng,vec3(.5,.45,-.5))+.5*(bz-.5));al=mix(al,mix(vec3(.060,.078,.022),vec3(.20,.225,.085),bz*bz+.3*h),ms);
-   al=mix(al,mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h)*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
+   al=mix(al,(uBr.w<-.5?mix(vec3(.100,.066,.048),vec3(.262,.182,.128),h):mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h))*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }al*=vTi.rgb;}
 
