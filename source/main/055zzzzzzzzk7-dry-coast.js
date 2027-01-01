@@ -156,7 +156,7 @@ const DRY16 = HH.dryCoast16 = (() => {
     const trees = (x, z, d) => { for (const t of treeCanopies) if (!t.felled && (t.x - x) ** 2 + (t.z - z) ** 2 < d * d) return true; return false; };
     for (const f of sweet) if (terrainHeights[floor(f.x) + floor(f.z) * SX] - SEA >= 2 && zone119(f.x, f.z).wet <= .66) big('tadu', f.x, f.z, .62 + .42 * h1(floor(f.x * 4), floor(f.z) % 97), 1.0);
     /* by her rock the wind keeps it low (055zzzzzzzm) */
-    { const B = HH.herShore16 && HH.herShore16.bush; if (Array.isArray(B)) for (const b of B) if (/^tab119/.test(b.m)) { b.m = '-'; put(K.tadu, b.x, b.z, b.s * .52, .55); } }
+    { const B = HH.herShore16 && HH.herShore16.bush; if (Array.isArray(B)) for (const b of B) if (b.sweet16 || /^tab119/.test(b.m)) { b.sweet16 = true; b.m = '-'; put(K.tadu, b.x, b.z, b.s * .52, .55); } }
     for (let z = 4; z < SZ - 4; z++) for (let x = 4; x < SX - 4; x++) {
       const i = x + z * SX, d = D[i], h = terrainHeights[i], a = h - SEA; if (d < 4 || a < 2 || a > 24) continue; const r = hash81(x, z, 2410); if (r > .05) continue; const t = G119.A ? g119At(x + .5, z + .5) : null; if (!t || t.field > .2 || t.sand > .35 || t.black > .35 || t.pebble > .55) continue;
       const Z = zone119(x + .5, z + .5); if (Z.wet > .64) continue; const st = max(abs(terrainHeights[i + 1] - h), abs(terrainHeights[i - 1] - h), abs(terrainHeights[i + SX] - h), abs(terrainHeights[i - SX] - h)), dry = 1 - ss(.40, .66, Z.wet), hard = min(1, t.lava + t.rock + t.picon), fx = x + .2 + .6 * hash81(x, z, 2411), fz = z + .2 + .6 * hash81(x, z, 2412), sz = .66 + .5 * hash81(x, z, 2413);
@@ -166,6 +166,8 @@ const DRY16 = HH.dryCoast16 = (() => {
     QW = Math.ceil(SX / Q8); QH = Math.ceil(SZ / Q8); head = new Int16Array(QW * QH).fill(-1); for (let i = 0; i < CN; i++) { const q = floor(CX[i] / Q8) + floor(CZ[i] / Q8) * QW; CNX[i] = head[q]; head[q] = i; } M.n = CN;
   }
   G.adopt(ROWS, PL, M, sow);
+  /* the bushes by her rock are set out after the first sowing: then it is sown once more, or they stood there in their old form until the first load (found by tests/plant-book.cjs, 1 Jan 2027) */
+  G.after = () => { const B = HH.herShore16 && HH.herShore16.bush; return Array.isArray(B) && B[0] || null; };
 
   /* ---------- 5. what stops a body: the stems, and the thick of a tabaiba's branches; the rest gives way (055zzzzzzzzl) ---------- */
   function hit(x, y, z, hw) { if (!CN || G.seating) return false; const r = (hw || .3) * .8, x0 = max(0, floor((x - 1) / Q8)), x1 = min(QW - 1, floor((x + 1) / Q8)), z0 = max(0, floor((z - 1) / Q8)), z1 = min(QH - 1, floor((z + 1) / Q8)); for (let b = z0; b <= z1; b++) for (let a = x0; a <= x1; a++) for (let i = head[a + b * QW]; i >= 0; i = CNX[i]) { const dx = CX[i] - x, dz = CZ[i] - z, R = CR[i] + r; if (STANDS[CI[i]] /* one that found no footing is not drawn, and stops nobody */ && dx * dx + dz * dz < R * R && y < CY[i] + CH1[i] && y > CY[i] - 1.2) return true; } return false; }
