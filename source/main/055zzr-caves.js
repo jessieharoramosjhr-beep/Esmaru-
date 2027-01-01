@@ -22,7 +22,7 @@
    New worlds only: terrain version 6 (009). An older world keeps its ground. window.__caves16() reports the layout.
    Cost: one pass at generation (tens of thousands of block writes); nothing per frame. */
 const CAVES16 = (() => {
-  const api = { on: false, chambers: [], tubes: [], mouths: [], skies: [], river: null, spring: null, cells: new Set(), mouthSet: new Set(), carved: 0, skipped: {}, err: '' };
+  const api = { on: false, chambers: [], tubes: [], mouths: [], skies: [], river: null, spring: null, banks: [], hall: null, cells: new Set(), mouthSet: new Set(), carved: 0, skipped: {}, err: '' };
   const skip = w => { api.skipped[w] = (api.skipped[w] || 0) + 1; };
   const H = (a, b, c) => hash3(a | 0, b | 0, c | 0, (SEED | 0) ^ 0x5ca7e);
   let SNAP = null;                                   /* the untouched island (054i), so nothing built at generation is cut */
@@ -175,13 +175,39 @@ const CAVES16 = (() => {
     tube(sl, 4, 4, { bench: false }, 'slope');
     api.river = { pts: pts.length, head: pool, end: { x: ex, z: ez, f: ef }, path: pts.map(q => [+q[0].toFixed(1), +q[1].toFixed(1), q[2]]), under: n0 + 1 }; return T;
   }
+  /* ---------- terrain 9: banks along the cave river, and a hall beside it (Jessie, 31 Dec 2026: "Would it be possible to add a small village of probably like 3 or 4 houses in that area, or is it completely filled
+     with water?") ----------
+     The river filled its tube from wall to wall, so there was nowhere to climb out and nowhere for anything to lie. Now the tube widens here and there and the silt has settled on one side, a hand above the water. [S] the
+     tubes of Tenerife widen and narrow along their length; [G] the stream, its banks and their sizes.
+     The hall: on the last stretch before the spring, where the ground stays as it is (the yards of Lisuna's village are levelled and heaped up when her people build, long after this, and closed the first hole I cut: 1 Jan 2027), a wide chamber opens beside it. Part of its roof has come down: rubble under a hole, and a little daylight. [S] halls and fallen roofs are the
+     ordinary thing in Canarian tubes (docs/CAVES.md); [G] this one. */
+  const TV9 = () => typeof HH_TV !== 'undefined' && HH_TV >= 9;
+  function banks() { const P = api.river.path, n = api.river.under - 1; let last = -9; for (let i = 2; i < n - 1; i++) { if (i - last < 3 || H(P[i][0], P[i][1], 50) < .25) continue; last = i; const [x, z, f] = P[i], a = P[i - 1], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L;
+      /* on the inside of the bend, where the water is slow */ const c = (b[0] - x) * (z - a[1]) - (b[1] - z) * (x - a[0]), sd = Math.abs(c) > 1.5 ? Math.sign(c) : H(z, x, 51) < .5 ? 1 : -1, px = -dz * sd, pz = dx * sd, half = 3.2 + H(x, z, 52) * 1.6, wide = 2.3 + H(x, z, 53) * 1.1; let n2 = 0;
+      for (let t = -half; t <= half; t += .5) for (let s = 1.5; s <= 2.2 + wide; s += .5) { const e = Math.sqrt(Math.max(0, 1 - (t / (half + .3)) ** 2)), w = 2.0 + wide * e; if (s > w) continue; const A = Math.floor(x + dx * t + px * s), B = Math.floor(z + dz * t + pz * s); if (!inB(A, f, B) || tcCell(A + B * SX)) continue; const top = f + Math.max(2, Math.round(4 * Math.sqrt(Math.max(0, 1 - ((s - 1.2) / (w - .2)) ** 2)))); if (surf(A, B) - top < 4) continue;
+        /* at the second bank the silt goes down into the stream: knee-deep water, where something can lie half in it */ const in_ = api.banks.length === 1 && Math.abs(t) < 1.8 && s < 3; setB(A, f - 1, B, STONE); setB(A, f, B, in_ ? WATER : STONE); for (let y = f + 1; y <= top; y++) setB(A, y, B, AIR); n2++; }
+      if (n2 > 20) api.banks.push({ x: +(x + px * (1.9 + wide * .5)).toFixed(2), z: +(z + pz * (1.9 + wide * .5)).toFixed(2), f: f + 1, dx: +dx.toFixed(3), dz: +dz.toFixed(3), px: +px.toFixed(3), pz: +pz.toFixed(3), half: +half.toFixed(2), wide: +wide.toFixed(2), i }); } }
+  function hall() { const P = api.river.path, n = api.river.under - 1; let best = null;
+    const sp = api.spring || { x: P[n][0], z: P[n][1] }; for (const [rx, rz] of [[10, 6.5], [9, 6], [8, 5.5], [7, 5]]) { for (let i = n; i >= Math.max(3, n - 4); i--) for (const sd of [1, -1]) for (const off of [.6, 2, 3, 4, 5]) { const [x, z, f] = P[i], a = P[i - 1], b = P[i + 1] || P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L, px = -dz * sd, pz = dx * sd, cx = x + px * (rz + off), cz = z + pz * (rz + off); let ok = Math.hypot(cx - sp.x, cz - sp.z) < 18, thin = 99;
+          for (let t = -rx - 1; t <= rx + 1 && ok; t += 1) for (let s = -rz - 1; s <= rz + 1; s += 1) { const u = Math.hypot(t / (rx + 1), s / (rz + 1)); if (u > 1) continue; const A = Math.floor(cx + dx * t + px * s), B = Math.floor(cz + dz * t + pz * s); if (!inB(A, f, B) || tcCell(A + B * SX) || (api.spring && Math.hypot(A + .5 - sp.x, B + .5 - sp.z) < 4.2)) { ok = false; break; } const over = surf(A, B) - (f + 2.4 + 3.6 * Math.sqrt(1 - u * u)); if (over < 3) { ok = false; break; } if (u < .45 && over < thin) thin = over; }
+          if (!ok || thin > 14) continue; const sc = thin + Math.hypot(cx - sp.x, cz - sp.z) * .15 + off * .3 + Math.abs(n - 1 - i) * 3; if (!best || sc < best.sc) best = { sc, i, off, x: cx, z: cz, f: f + 1, dx, dz, px, pz, rx, rz, thin }; } if (best) break; }
+    if (!best) { skip('nohall'); return; } const { x, z, dx, dz, px, pz, rx, rz } = best, f = best.f - 1; let hx = 0, hz = 0, hg = 999;
+    for (let t = -rx * .5; t <= rx * .5; t += 1) for (let s = -rz * .1; s <= rz * .45; s += 1) { const A = Math.floor(x + dx * t + px * s), B = Math.floor(z + dz * t + pz * s); let dry = true; for (let b = -2; b <= 3 && dry; b++) for (let a = -2; a <= 3; a++) if (wet(A + a, B + b) || tcCell(A + a + (B + b) * SX)) { dry = false; break; } const g = surf(A, B) + Math.hypot(A - sp.x, B - sp.z) * .04; if (dry && !built(IDX(A, surf(A, B), B)) && g < hg) { hg = g; hx = A; hz = B; } }
+    const cells = []; for (let t = -rx - 1; t <= rx + 1; t += .5) for (let s = -rz - 1; s <= rz + 1; s += .5) { const A = Math.floor(x + dx * t + px * s), B = Math.floor(z + dz * t + pz * s), q = (H(A, B, 54) - .5) * .16, u = Math.hypot(t / rx, s / rz) + q; if (u >= 1 || !inB(A, f, B)) continue; if (world[IDX(A, f, B)] === WATER) { for (let y = f + 1; y <= f + 5; y++) setB(A, y, B, AIR); continue; } /* the river runs along its side */
+      const rub = hg < 999 ? Math.hypot(A + .5 - hx - .5, B + .5 - hz - .5) : 99, ter = s > -rz * .22 + (H(A, B, 59) - .5) * 1.3 ? 1 : 0, /* the back of the hall lies a step higher and stays dry: that is where people would live */ lift = ter + (rub < 1.7 || u > .86 && H(A, B, 56) < .45 ? 1 : 0), top = f + Math.max(3 + ter, Math.round(2.4 + 3.6 * Math.sqrt(1 - u * u))); setB(A, f - 1, B, STONE); setB(A, f, B, STONE); for (let y = f + 1; y <= top; y++) setB(A, y, B, y <= f + lift ? STONE : AIR); cells.push(A + B * SX); }
+    /* the way in from the stream: the water comes along on one side and ends in a small pool inside, the other side stays dry to walk on */
+    const sx = x - px * (rz + best.off), sz = z - pz * (rz + best.off), inl = -2.2, dig = (t, s, wet1, hi) => { const A = Math.floor(sx + dx * t + px * s), B = Math.floor(sz + dz * t + pz * s); if (!inB(A, f, B) || tcCell(A + B * SX) || surf(A, B) - (f + hi) < 3) return; if (wet1) { setB(A, f - 2, B, STONE); setB(A, f - 1, B, WATER); setB(A, f, B, WATER); } else if (world[IDX(A, f, B)] !== WATER) { setB(A, f - 1, B, STONE); setB(A, f, B, STONE); } for (let y = f + 1; y <= f + hi; y++) setB(A, y, B, AIR); };
+    for (let s = 1; s <= best.off + 2; s += .5) for (let t = -3.6; t <= 2.6; t += .5) dig(t, s, t < -.6, Math.abs(t + .5) > 2.4 ? 2 : 4);
+    const pl = [inl, best.off + 3.2, 2.7]; for (let t = -3; t <= 3; t += .5) for (let s = -3; s <= 3; s += .5) if (Math.hypot(t, s * 1.15) < pl[2] + (H(t * 2 | 0, s * 2 | 0, 58) - .5) * .5) dig(pl[0] + t, pl[1] + s, true, 4);
+    if (hg < 999) { const g0 = []; for (let b = -1; b <= 2; b++) for (let a = -1; a <= 2; a++) { const A = hx + a, B = hz + b, c = (a === -1 || a === 2) + (b === -1 || b === 2); if (c > 1 || c === 1 && H(A, B, 57) < .45 || wet(A, B) || tcCell(A + B * SX)) continue; const g = surf(A, B); if (g < 0) continue; for (let y = f + 4; y <= g + 1; y++) setB(A, y, B, AIR); const j = A + B * SX; api.cells.add(j); api.mouthSet.add(j); terrainHeights[j] = f + 2; g0.push(g); } if (g0.length) api.skies.push({ x: hx + 1, z: hz + 1, y0: f + 3, y1: Math.max(...g0), hall: 1 }); }
+    api.hall = { x: +x.toFixed(2), z: +z.toFixed(2), f: f + 1, back: f + 2, rx, rz, dx: +dx.toFixed(3), dz: +dz.toFixed(3), px: +px.toFixed(3), pz: +pz.toFixed(3), i: best.i, thin: +best.thin.toFixed(1), off: best.off, pool: { x: +(sx + dx * pl[0] + px * pl[1]).toFixed(2), z: +(sz + dz * pl[0] + pz * pl[1]).toFixed(2), r: pl[2] }, hole: hg < 999 ? { x: hx + 1, z: hz + 1, y: Math.floor(hg) } : null, n: new Set(cells).size }; }
   function build() {
     if (!(typeof HH_TV !== 'undefined' && HH_TV >= 6 && SX >= 256 && SY >= 64)) return false;
     SNAP = typeof TC112 !== 'undefined' ? TC112.snap : null;
     const C = placeChambers(9); if (!C.length) { skip('nochamber'); return false; }
     const RH = typeof RH113 !== 'undefined' && RH113.cave ? RH113.cave : null;
     const keep = (x, z) => (RH && Math.hypot(RH.x - x, RH.z - z) < 60) || (typeof TC112 !== 'undefined' && TC112.caves.some(c => Math.hypot(c.x - x, c.z - z) < 25)) || api.mouths.some(m => Math.hypot(m.x - x, m.z - z) < 30);
-    riverTube(C[0]);
+    riverTube(C[0]); if (TV9() && api.river) { banks(); hall(); }
     for (let i = 1; i < C.length; i++) { const a = C[i - 1], b = C[i], n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 5), P2 = [];
       for (let k = 0; k <= n; k++) { const t = k / n, w = Math.sin(t * Math.PI) * 4 * (H(a.x, b.z, 40) - .5); P2.push([a.x + (b.x - a.x) * t + w, a.z + (b.z - a.z) * t - w, Math.round(a.f + (b.f - a.f) * t)]); }
       tube(P2, 5, 4, { bench: true }, 'gallery'); }
@@ -198,7 +224,7 @@ const CAVES16 = (() => {
     api.open = new Set(); for (const i of openC) { const y = (i / (SX * SZ)) | 0, j = i - y * SX * SZ; if (y < terrainHeights[j] && (world[i] === AIR || world[i] === WATER)) api.open.add(i); }
     api.gen = (api.gen | 0) + 1; api.on = true; return true;
   }
-  function reset() { api.on = false; api.chambers = []; api.tubes = []; api.mouths = []; api.skies = []; api.river = null; api.spring = null; api.cells = new Set(); api.mouthSet = new Set(); api.carved = 0; api.skipped = {}; api.err = ''; changed.clear(); openC.clear(); api.open = null; api.openAll = null; }
+  function reset() { api.on = false; api.chambers = []; api.tubes = []; api.mouths = []; api.skies = []; api.river = null; api.spring = null; api.banks = []; api.hall = null; api.cells = new Set(); api.mouthSet = new Set(); api.carved = 0; api.skipped = {}; api.err = ''; changed.clear(); openC.clear(); api.open = null; api.openAll = null; }
   { const old = generate; generate = function () { reset(); const r = old.apply(this, arguments); try { build(); } catch (e) { api.err = String(e && e.message || e); try { logErr('caves16 ' + api.err, 'caves16'); } catch (_) {} } return r; }; }
   /* walking: mouths, skylights and the spring leave the smooth ground sheet; drawing: mouths are drawn as blocks */
   { const old = terrainPatch111; terrainPatch111 = function (x, z) { if (api.on && api.cells.has(x + z * SX)) return null; return old(x, z); }; }

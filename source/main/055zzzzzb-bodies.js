@@ -38,7 +38,7 @@ HH.bodies16 = (() => {
 
   /* ---------- the skeleton ---------- */
   const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mid = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  const gy = (x, z, y0) => { try { const y = surfY(x, z); if (y != null && Math.abs(y - y0) < 1.2) return y; } catch (_) {} return y0; };
+  const gy = (x, z, y0) => { try { if (HH.dead16 && HH.dead16.ground && y0 < terrainHeights[Math.floor(x) + Math.floor(z) * SX] - 2) { const g = HH.dead16.ground(x, y0, z); return g == null ? y0 : g; } const y = surfY(x, z); if (y != null && Math.abs(y - y0) < 1.2) return y; } catch (_) {} return y0; };
   const JN = { PEL: 0, CHE: 1, NEC: 13, HED: 2, LSH: 3, LEL: 4, LWR: 19, RSH: 5, REL: 6, RWR: 21, LHP: 7, LKN: 8, LAN: 22, RHP: 9, RKN: 10, RAN: 24 };
   function capture() { const J = {}, W = HM.w; for (const k in JN) { const m = W[JN[k]]; if (!m) return null; const l = Math.hypot(m[4], m[5], m[6]) || 1; J[k] = { p: [m[12], m[13], m[14]], X: [m[0] / l, m[1] / l, m[2] / l], Y: [m[4] / l, m[5] / l, m[6] / l], Z: [m[8] / l, m[9] / l, m[10] / l], s: l }; } return J; }
   function build(s, r, p) {
@@ -82,9 +82,12 @@ HH.bodies16 = (() => {
     off = null;
   }
   const NEED = [];
-  function drop(r) { const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } if (IB82.q[r.name]) IB82.q[r.name].n = 0; r.name = ''; r.J = null; }
+  function drop(r) { if (r.bones) { HH.dead16.lose(r.bones); r.bones = null; } const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } if (IB82.q[r.name]) IB82.q[r.name].n = 0; r.name = ''; r.J = null; }
   function bonesFor(p, r) { /* after the body is drawn its joints stand in HM.w */
-    const J = capture(); if (!J) return; if (r.name && Math.hypot(J.PEL.p[0] - r.at[0], J.PEL.p[2] - r.at[2]) < .12 && r.eat === !!p.eaten72 && r.old === ((p.add16 || 0) > 250)) return;
+    const J = capture(); if (!J) return; const D = HH.dead16;
+    /* since 1 Jan 2027 the bones are the sculpted ones (055zzzzzzzzw): worked out anew when it has gone a stage further, or was moved */
+    if (D && D.on && D.ready && !D.err) { const st = ((p.add16 || 0) > 300 ? 3 : (p.add16 || 0) > 190 ? 2 : (p.add16 || 0) > 168 ? 1 : 0) + (p.eaten72 ? 4 : 0); if (r.bones && r.bst === st && Math.hypot(J.PEL.p[0] - r.at[0], J.PEL.p[2] - r.at[2]) < .12) return; if (r.bones && !r.bones.D) return; const o = D.ofBody(J, p); if (o) { const was = r.bones; drop(r); void was; r.J = J; r.at = [J.PEL.p[0], p.y, J.PEL.p[2]]; r.bones = o; r.bst = st; M.bones++; } return; }
+    if (r.name && Math.hypot(J.PEL.p[0] - r.at[0], J.PEL.p[2] - r.at[2]) < .12 && r.eat === !!p.eaten72 && r.old === ((p.add16 || 0) > 250)) return;
     drop(r); r.J = J; r.at = [J.PEL.p[0], p.y, J.PEL.p[2]]; r.eat = !!p.eaten72; r.old = (p.add16 || 0) > 250; r.name = 'bones16_' + r.u; ib82Def(r.name, s => build(s, r, p), { yaw: false }); M.bones++;
   }
 
@@ -138,7 +141,7 @@ void main(){vec2 w=vW.xz;float a=n(w*3.1+uA.w)*.5+n(w*7.3)*.3+n(w*17.)*.2,fine=n
     try { cur = null; const pr = huProg(); if (!pr.u.uRotB) return; const r = M.on && o && o.corpse63 && dn ? REC.get(dn.uid) : null, L = r && r.p && lying(r.p) && !(BODY63.carry && BODY63.carry.bodyDNA63 === dn) ? r.L : Z; if (L !== Z) cur = r; if (L === Z && !pr._rotB) return; gl.useProgram(pr.p); gl.uniform4fv(pr.u.uRotB, L); pr._rotB = L !== Z; } catch (_) {}
   }, { id: 'claudeA/bodies16:look', owner: 'claudeA', order: 99440 });
   HH.on('drawHumanMesh:after', function () { const r = cur; cur = null; if (!r || r.L[0] < .02 || !r.p) return; try { bonesFor(r.p, r); } catch (e) { M.err = 'bones ' + (e && e.message); r.L[0] = 0; } }, { id: 'claudeA/bodies16:bones', owner: 'claudeA', order: 99440 });
-  { const old = scatterDraw82; scatterDraw82 = function () { const q = old.apply(this, arguments); if (!M.on) return q; try { for (const r of REC.values()) if (r.name && r.p && lying(r.p) && r.L[0] > .02) { const d = (r.at[0] - camEx) ** 2 + (r.at[2] - camEz) ** 2; if (d < 2025) { const sun = sunFrac(Math.floor(r.at[0]), Math.floor(r.at[1] + .5), Math.floor(r.at[2])); ib82Add(r.name, r.at[0], r.at[1], r.at[2], 0, 1, 1, 1, 1, 1, 1, sun, 0); } }
+  { const old = scatterDraw82; scatterDraw82 = function () { const q = old.apply(this, arguments); if (!M.on) return q; try { for (const r of REC.values()) if (r.bones && r.p && lying(r.p) && r.L[0] > .02) HH.dead16.show(r.bones, 45); else if (r.name && r.p && lying(r.p) && r.L[0] > .02) { const d = (r.at[0] - camEx) ** 2 + (r.at[2] - camEz) ** 2; if (d < 2025) { const sun = sunFrac(Math.floor(r.at[0]), Math.floor(r.at[1] + .5), Math.floor(r.at[2])); ib82Add(r.name, r.at[0], r.at[1], r.at[2], 0, 1, 1, 1, 1, 1, 1, sun, 0); } }
       for (const o of M.list) if ((o.x - camEx) ** 2 + (o.z - camEz) ** 2 < 900) lush(o); } catch (e) { M.err = 'draw ' + (e && e.message); } return q; }; }
   HH.on('drawProps:filter', function (r) { if (!M.on || !(IB.ext && PF.L) || S.people === false || IN.on) return r; try { M.flies = 0; drawStains(); for (const p of props) { if (p.tid !== 'body' || p.living63 || p.own16) continue; const x = p.rx116 ?? p.cx, z = p.rz116 ?? p.cz, d2 = (x - camEx) ** 2 + (z - camEz) ** 2; if (d2 > 81 || !lying(p)) continue; insects(x, p.y, z, p.ryaw116 ?? (p.rot || 0) * Math.PI / 2, 1, p.add16 || 0, p.id, p.dry16 || 0, d2); } if (HH.animalRot16 && S.rot16aMarks !== false) for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (!e.rot16a || !HH.animalRot16.isCarc(e)) continue; const d2 = (e.x - camEx) ** 2 + (e.z - camEz) ** 2; if (d2 > 1900) continue; const a = e.rot16a.add16 || 0, big = (e.sz111 || 1) * (e.type === 'lizard72' ? .3 : .8); stain(e.x, e.y, e.z, e.yaw || 0, big, a); if (d2 < 81) insects(e.x, e.y, e.z, e.yaw || 0, big, a, i, e.rot16a.dry16 || 0, d2); }
     if (M.flies) ibFlush(PF.L); } catch (e) { M.err = 'ground ' + (e && e.message); } return r; }, { id: 'claudeA/bodies16:ground', owner: 'claudeA', order: 99434 });
