@@ -1,0 +1,20 @@
+{"label": "E S M A R U   /   1 JANUARY 2027   •   THE CAVE UNDER LISUNA'S VILLAGE", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.", "briefs": {
+"Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Deep rock, one torch, and the dead", "sections": [
+["The rock", "A lava tube with a stream in it. Benches of old lava along both walls, flow lines, plates that have come off the ceiling, drip stones of lava, mats of microbes that colour damp walls yellow, red and white. One unbroken surface: no edge, no step, no painted-on light."],
+["Light", "Deep in it there is none. What one sees is lit by what she carries: a bound pine torch, its flame, its embers, its smoke. Things throw soft shade on the rock they stand on. Only in the hall does day come in, through a hole where the roof fell: a patch of sun on the floor, a faint beam, the grey that the rock throws back; at night next to nothing."],
+["What lives there", "No green. Roots hang through the roof and feed the rest. Pale cave cockroaches that keep away from light, blind white shrimps in the shallows, the bones of the giant rat and the giant lizard."],
+["Four homes", "Horseshoes of dry stone closed behind by the rock, a bed of dry grass with a goatskin, skins on poles over it because the rock drips, water jars, one cold hearth for all. One of the four has fallen in."],
+["Skeletons", "Right in number, proportion and joint, from real anatomy. Dry and brown, half in the soil, half in the stream, and fresh: red, with sinew and skin still on, and the blood where it ran. Never white plastic, never a grin for effect."]]},
+"Esmaru-v1.10-Game-Bible.docx": {"title": "Who lived under the village", "sections": [
+["The hall", "A long way in, beside the stream, people once had four homes. Nobody has lit the hearth for years. In new games the hall is there; in a world already begun the cave keeps the shape it had."],
+["The dead of the caves", "Who lies there follows who lives on the island. Until the first settlers' ship has landed they are almost all Pale Ones whom other Pale Ones began to eat, in the grass skirt, hide or wrap of the Originals they once were. Settlers lie there only after settlers have come."],
+["Decided, not yet in the game", "The cave gets its own Pale Ones, people of the water, who swim without a sound and find their way in the dark by clicking their tongues. When food is scarce the Pale eat each other, as a last resort."]]},
+"Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "Going down with a torch", "sections": [
+["Torch", "The torch in her hand is a thing of its own: lit at a fire, it burns down, it goes out in water, and it is the only light there is. Hands and what she holds are lit by it."],
+["In the homes", "She walks in where the wall leaves a gap; the wall, the posts and the stones of the hearth stop her. X kicks a jar over by its own weight, and a full one spills."],
+["Bones", "They lie on the rock as it is drawn and a foot moves single ones. Skeletons stay where they lie."],
+["The button", "Underground it offers nothing that stands on the hillside above."]]},
+"Esmaru-v1.10-Development-Notes.pdf": {"title": "The caves from the inside", "sections": [
+["Modules", "055zzs (the rock, its light, shade under things), 055zzr (the hall, terrain 9), 055zzzzzzzzd, u, v, w, x and y (loose things, light, life, bones, the dead, the homes), 055zzzzzk (mouths and the hole). The handoff docs/RIVER-TUBE-HANDOFF.md lists what stands where and every trap we fell into."],
+["For every cave", "HH.dead16.lay puts a skeleton anywhere, in five poses and four states. CAVEROCK16.floorAt says where the drawn floor is, CAVEROCK16.dayAt how much day falls there."],
+["Terrain", "HH_TV is 9. It changes new games only."]]}}}
