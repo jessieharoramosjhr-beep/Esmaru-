@@ -237,6 +237,8 @@ function riverDoor16(chunk,r){
        world[IDX(c.x,c.g+2,c.z)]===AIR) continue;
     for(let k=0;k<6;k++)I[keep++]=I[i+k];
   }
+  // Preserve any triangles appended after the terrain quads.
+  for(let i=I.length-I.length%6;i<I.length;i++)I[keep++]=I[i];
   if(keep<I.length)r.I=I.slice(0,keep);
 }
 {

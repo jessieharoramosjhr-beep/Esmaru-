@@ -1,5 +1,5 @@
 # North-west river · row 101
-**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river based on c489c4c. [Before and after views](../qa/nw-river/README.md). Part 4 resumed on 1 January. Row 100 now belongs to the village tube. No release tag or main push.
+**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river integrates 5b9f9cd0. [Before and after views](../qa/nw-river/README.md). [Second survey and controller route](../qa/nw-river/walk/README.md). Row 100 now belongs to the village tube. No release tag or main push.
 
 2026-12-31 23:04 UTC · Reconciled with c489c4c. Row 99 now belongs to parts 9 and 10. Studio launch retried with acorn and system Chromium. Checking fords and the river head against the spring and shore passes next.
 
@@ -57,3 +57,23 @@ Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog re
 2027-01-01 02:20 UTC · Integrated the continuous sill, fracture shading, exposed fern pockets and lower freshwater skin. Main build and water continuity tests passed. Repeated pad test at 109,77 passed all 432 steps. Checking the inside view back out and new close views.
 
 2027-01-01 02:24 UTC · Fixed the stretched roof quad (z139) confirmed with the matched inside and outside views. Retested the spring grid across chunks. Updated art, controller, plant and development briefs over 5b9f9cd0. Next finish the weather and outlet plates.
+
+### What came out and what went in
+
+| Place | Remove or avoid | Add or retain |
+|---|---|---|
+| Four fords | The overlapping box and rock interpretation, square walking corners and the submerged foot target | A worn, flared basalt profile shared with the surface solver. Gravel, a stone footfall and clearance round the landings |
+| 131,139 | Stretched terrain across the centre, sky below the floor and a continuous bright stripe around the interior | An undercut sill, a returning arch, broken wall edges, dark chips and an acoustic change as rock comes between the ear and the fall |
+| 127,139 | Plant roots hidden behind the rebuilt cliff | Fern pockets on the exposed face, divided fans on fine alternating stalks. Keep the story's climbing fall |
+| 108,92 | A uniform bare cut. Avoid rows of identical trees | Irregular groups of young sao, roots and trapped fines, a contact response with recovery, and darters hunting from stems |
+| 91,64 to 81,61 | Freshwater shrubs extending out to sea | The more open rush and gravel margin. The last views check that the foreground stays clear |
+| 145,138 and 121,120 | The hard-sided spring sheet, blown-out lamp response, imported marine plants | Finer spring water, a broken mineral line, a damp band and quieter specular light in the lower tube. No flowers or green leaves underground |
+
+### How to verify
+Use the Studio guide and the setup in [the camera folder](../qa/nw-river/README.md). Load 905357006 and run st116Fords() once when testing on the title island. Use --page with tests/nw-river-pad.cjs for the return crossing, tests/nw-river-walk.cjs for independent probes, and tests/nw-river-route.cjs for the connected replay. The latter uses the gamepad dead zone and moveBody with a 0.28 m half-width and 1.70 m height. Start 135.04,129.47, end 85.30,54.49. The 15 obstructions in 60 direct bank probes remain natural barriers. The replay found a dry route around the cut. The test is a simulated stick and movement solver, without the story camera or a physical controller.
+
+The first lower-tube probe ran into the flooded section. Its centreline descends to the submerged bed and is not a dry walking path. Water cell occupancy, swimming and the story triggers stay unchanged. Check a full swim on hardware. The ends of the sump and some strata still read as angular in close-up. The shared dead and the upper village tube remain with row 100. Check the outside shoulder beside the ledge for the shared placement call when it is available, leaving the centre of the entrance and the ford line free.
+
+The captures came from the open Studio on this branch with changes loaded in place. The integrated main bundle was rebuilt and syntax-checked separately. A full playthrough, physical controller, listening test and phone frame profile are outstanding. No release.
+
+2027-01-01 18:06 UTC · All 42 screenshots captured and the offline gallery assembled. Resumed after the environment restarted. Reconcile cave changes with 1.14.98 on main and recheck.
