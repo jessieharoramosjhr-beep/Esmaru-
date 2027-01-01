@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [source/studio/01-shot.js](../../../source/studio/01-shot.js) | 68550 |
+| [source/studio/01-shot.js](../../../source/studio/01-shot.js) | 68845 |
 | [source/studio/02-matter.js](../../../source/studio/02-matter.js) | 75124 |
 | [source/studio/03-light.js](../../../source/studio/03-light.js) | 46629 |
 | [source/studio/04-world.js](../../../source/studio/04-world.js) | 36746 |

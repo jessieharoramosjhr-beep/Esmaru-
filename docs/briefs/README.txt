@@ -1,5 +1,8 @@
 1495 • See ../ISLAND-1495.md for current camera, environment and test instructions. The new leading pages take precedence over older dates and perspective options.
 
+1 January 2027 • The river tube under Lisuna's village
+The Reference Art, Bible, Gameplay and Controller and Development Notes describe the cave under her village: its rock, stream and light, who is buried and who was eaten there, and the four small homes in a hall with a hole in its roof (new games only). Research in docs/research/RIVER-TUBE.md, THE-DEAD-IN-THE-CAVES.md and CAVE-VILLAGES.md; how it is made and tested in docs/RIVER-TUBE-HANDOFF.md. See tools/briefs/update-2027-01-01b-river-tube.json.
+
 31 December 2026 • Hesa and Tavi
 The Bible, Reference Art and Development Notes show the casting for both paths through the woods. Hesa wears blue with an apron. Tavi wears red. See tools/briefs/update-2026-12-31-models.json.
 

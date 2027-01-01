@@ -169,3 +169,5 @@
 | [tools/briefs/update-2026-12-31k-small-things.json](../../../tools/briefs/update-2026-12-31k-small-things.json) | 3767 |
 | [tools/briefs/update-2026-12-31l-seats-and-clay.json](../../../tools/briefs/update-2026-12-31l-seats-and-clay.json) | 2370 |
 | [tools/briefs/update-2026-12-31m-village-words.json](../../../tools/briefs/update-2026-12-31m-village-words.json) | 1631 |
+| [tools/briefs/update-2027-01-01a-her-shore.json](../../../tools/briefs/update-2027-01-01a-her-shore.json) | 7574 |
+| [tools/briefs/update-2027-01-01b-river-tube.json](../../../tools/briefs/update-2027-01-01b-river-tube.json) | 3870 |
