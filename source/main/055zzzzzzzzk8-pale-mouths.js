@@ -132,19 +132,18 @@ HH.paleMouths16 = (() => {
   }
   /* what was done to them, with the game's own wounds and blood (055zzzzze to h): opened at the belly, where the Pale begin (docs/PALE-FEEDING.md), bites in the thick flesh of thigh and upper arm, and at the neck, where they were held.
      The blood is not fresh from a minute ago: it ran when they died, soaked what they wear and has dried since. [G] where the bites are; [S] how the blood runs, soaks and dries: docs/WOUNDS.md */
-  const aged = L => max(.06, min(3, L[2] / 20)), W16 = HH.wounds16, BL = HH.bleed16;
+  const W16 = HH.wounds16, BL = HH.bleed16, died = L => W16.now() - (clock() - L[1]) - max(.06, min(3, L[2] / 20));   /* in the wounds' own days: dayCount + tod */
   function bitten(p, uid, L) {
-    if (!W16) return; const f = { type: 'villager', asis16: true, x: p.cx, z: p.cz, yaw: 0, v: { name: '', age: p.bodyAge63, dna: p.bodyDNA63 } }; if (W16.uidOf(f) !== uid) return; const r = W16.of(uid), then = L[1] - aged(L); if (!r.dead) r.dead = max(.01, then); if (r.w.length) return;
+    if (!W16) return; const f = { type: 'villager', asis16: true, x: p.cx, z: p.cz, yaw: 0, v: { name: '', age: p.bodyAge63, dna: p.bodyDNA63 } }; if (W16.uidOf(f) !== uid) return; const r = W16.of(uid), then = died(L); if (!r.dead) r.dead = max(.01, then); if (r.w.length) return;
     const q = k => h(uid % 9973, k, 23), side = q(1) < .5, bite = (zone, F, sev, o, l, w) => { const b = W16.add(f, zone, F, 'bite', sev, Object.assign({ by: 'pale' }, o)); if (b) { b.L *= l; b.W *= w; } };
     bite('gut', [-.2, 1], 1, { h: .09 + q(2) * .06, side: -.03 - q(3) * .03 }, 1.9, 3.2); if (p.paleOpened1 === 1) bite('gut', [.25, 1], 1, { h: .22 + q(4) * .08, side: .02 + q(5) * .04 }, 1.7, 3); bite('leg', [side ? .5 : -.5, 1], .85, { h: .18 + q(6) * .18, right: side }, 1.5, 2); bite('arm', [side ? -.6 : .6, 1], .75, { h: .2 + q(7) * .16, right: !side }, 1.35, 1.7); bite('neck', [q(8) - .5, 1], .9, { side: (q(9) - .5) * .08 }, 1.1, 1.3);
     for (const w of r.w) { w.t = then; w.r = performance.now() - 1e6; }   /* not bleeding now: found dead */
   }
-  /* and the ground under them: what soaked away beneath the belly and the neck, and the way they were pulled here, from outside toward the mouth. Once the body has been drawn, for where it bled is where its bones lie. Black sand drinks blood and lets go of it in days (055zzzzzh), so under the old ones there is none left */
+  /* and the way they were pulled here, from outside toward the mouth (the pools under the wounds are laid by 055zzzzze). Once the body has been drawn, for where it bled is where its bones lie. Black sand drinks blood and lets go of it in days (055zzzzzh), so beside the old ones there is none left */
   function ground(m, p, L) {
-    p.bled17 = 1; if (!BL || L[2] > 30) return; const uid = p.bodyDNA63.uid, b = HH.blood16 && HH.blood16.bones.get(uid); if (!b || !b.B) { p.bled17 = 0; return; } const B = b.B, t = L[1] - aged(L), q = k => h(uid % 9973, k, 29), y0 = p.y;
+    p.bled17 = 1; if (!BL || !W16 || L[2] > 30) return; const uid = p.bodyDNA63.uid, b = HH.blood16 && HH.blood16.bones.get(uid); if (!b || !b.B) { p.bled17 = 0; return; } const B = b.B, t = died(L), q = k => h(uid % 9973, k, 29), y0 = p.y;
     const put = (x, z, V, o) => { const g = m.in.length && roof(floor(x), floor(y0 + .2), floor(z)) ? y0 : drawn(x, z); if (g === null || g !== g || abs(g - y0) > 1 || waterAt(x, g + .1, z)) return; BL.add(x, g, z, BL.kindAt(x, z, g), V, Object.assign({ t }, o)); };
-    for (const s of BL.list) if (s.p && hypot(s.x0 - B[12], s.z0 - B[14]) < .7 && s.V > 9e4) return;   /* it is there from before (they are in the save) */
-    const ux = (B[28] - B[12]) * .5 || 0, uz = (B[30] - B[14]) * .5 || 0; put(B[12] + ux * .6, B[14] + uz * .6, 5.5e5 + 9e5 * q(1), { p: 1 }); put(B[12] + (q(2) - .5) * .5, B[14] + (q(3) - .5) * .5, 1.2e5 + 2e5 * q(4), { p: 1 }); put(B[44], B[46], 1.4e5 + 2.4e5 * q(5), { p: 1 });
+    for (const s of BL.list) if (!s.p && abs(s.t - t) < .02 && hypot(s.x0 - B[12], s.z0 - B[14]) < 3.6) return;   /* it is there from before (they are in the save) */
     let dx = B[12] - m.x, dz = B[14] - m.z; const d = hypot(dx, dz) || 1, a = atan2(dx, dz) + (q(6) - .5) * .9; dx = sin(a); dz = Math.cos(a); void d; for (let i = 1; i < 10; i++) { const s = .35 + i * .31, w = (q(10 + i) - .5) * .16; if (q(30 + i) < .12 * i - .1) continue; put(B[12] + dx * s + dz * w, B[14] + dz * s - dx * w, 2600 * (1.15 - i * .1), { yaw: a + (q(50 + i) - .5) * .3, e: 2 + q(70 + i), sp: .10 + .05 * q(90 + i) }); }
   }
   /* before the mouth and just inside it, apart from each other, on ground level enough to lie on (the ground as it is drawn, 055zzzzzs; under a roof the floor of the passage), not where one has to step over them to get in */

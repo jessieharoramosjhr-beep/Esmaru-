@@ -137,7 +137,7 @@ ${fol == null ? '' : '#define WXK ' + fol + '\n' + L116WET}`;
 }
 function l116Patch(vs, fs) {
   if (typeof vs !== 'string' || typeof fs !== 'string') return null;
-  if (fs.indexOf('vec3 post(vec3') < 0 || fs.indexOf('nolight116') >= 0 || !/gl_Position\s*=\s*(?:u(?:Garb|Bare)16[^;]*:\s*)?uVP\*/.test(vs)) return null; /* the old body puts away what is not worn with a condition in front (055zzz6zb, 055zzz7d): from the day that came, 24 Dec 2026, everybody on the old body stood in full sun in every shade (found 1 Jan 2027 by a dead man who shone at a cave mouth) */
+  if (fs.indexOf('vec3 post(vec3') < 0 || fs.indexOf('nolight116') >= 0 || !/gl_Position\s*=\s*(?:\(?u(?:Garb|Bare)16[^;]*:\s*)?uVP\*/.test(vs)) return null; /* the old body puts away what is not worn with a condition in front (055zzz6zb, 055zzz7d): from the day that came, 24 Dec 2026, everybody on the old body stood in full sun in every shade (found 1 Jan 2027 by a dead man who shone at a cave mouth) */
   const pm = /precision\s+\w+\s+float\s*;/.exec(fs), mm = /void\s+main\s*\(\s*\)\s*\{/.exec(fs); if (!pm || !mm || mm.index < pm.index) return null;
   // Custom effects with their own lighting lack the sky uniform required by the shared pass.
   if (!/uniform\s+(?:(?:lowp|mediump|highp)\s+)?vec3\s+[^;]*\buSkyCol\b/.test(fs.slice(0, mm.index))) return null;
