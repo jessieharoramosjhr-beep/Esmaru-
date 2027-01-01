@@ -143,7 +143,7 @@ const DRY16 = HH.dryCoast16 = (() => {
   ];
 
   /* ---------- 4. where they stand ---------- */
-  const K = {}, CORE = { tadu: [.40, .75], vero: [.10, .9], reta: [.17, 1.2] }, Q8 = 8; let sweet = [], plan = null, len = -1, CN = 0, CX = new Float32Array(1200), CZ = new Float32Array(1200), CY = new Float32Array(1200), CR = new Float32Array(1200), CH1 = new Float32Array(1200), CI = new Int16Array(1200), CNX = new Int16Array(1200), head = new Int16Array(1), QW = 0, QH = 0;
+  const K = {}, CORE = { tadu: [.40, .75], vero: [.10, .9], reta: [.17, 1.2] }, Q8 = 8; let sweet = [], plan = null, len = -1, CN = 0, CX = new Float32Array(1200), CZ = new Float32Array(1200), CY = new Float32Array(1200), CR = new Float32Array(1200), CH1 = new Float32Array(1200), CI = new Int16Array(1200), CNX = new Int16Array(1200), STANDS = CI, head = new Int16Array(1), QW = 0, QH = 0;
   const seaAt = (x, z) => { try { return G.sea(x, z); } catch (_) { return 255; } };
   /* the tabaiba that 036 planned within sight of the sea is a sweet one: it leaves that list (whose milk burns and stuns fish) and is planted here */
   const isSweet = f => f && f.kind === 'tabaiba' && (seaAt(f.x, f.z) < 46 || terrainHeights[floor(f.x) + floor(f.z) * SX] - SEA < 6);
@@ -152,7 +152,7 @@ const DRY16 = HH.dryCoast16 = (() => {
     for (const p of ROWS) K[p.k] = p.i; CN = 0; M.n = 0; const n1 = (x, z, f, s) => vn82(x * f, s, z * f); try { floraPlan119(); } catch (_) {}
     /* not in the yards where people live: goats and fires keep those open [G] */
     const LIVED = (typeof VALE63 !== 'undefined' && VALE63.structures || []).filter(h => h && h.style82 && !h.removed && !h.broken81), yard = (x, z) => { for (const h of LIVED) if ((h.x + 4.5 - x) ** 2 + (h.z + 4.5 - z) ** 2 < 580) return true; return false; };
-    const big = (k, x, z, s, sp) => { if (CN >= CX.length || zone119(x, z).wet > .70 || yard(x, z) || !put(K[k], x, z, s, sp)) return false; const i = CN++; CX[i] = x; CZ[i] = z; CY[i] = G.list().y[G.list().n - 1]; CR[i] = CORE[k][0] * s; CH1[i] = CORE[k][1] * s; return true; };
+    const big = (k, x, z, s, sp) => { if (CN >= CX.length || zone119(x, z).wet > .70 || yard(x, z) || !put(K[k], x, z, s, sp)) return false; const i = CN++, l = G.list(); CX[i] = x; CZ[i] = z; CI[i] = l.n - 1; STANDS = l.ok; CY[i] = l.y[l.n - 1]; CR[i] = CORE[k][0] * s; CH1[i] = CORE[k][1] * s; return true; };
     const trees = (x, z, d) => { for (const t of treeCanopies) if (!t.felled && (t.x - x) ** 2 + (t.z - z) ** 2 < d * d) return true; return false; };
     for (const f of sweet) if (terrainHeights[floor(f.x) + floor(f.z) * SX] - SEA >= 2 && zone119(f.x, f.z).wet <= .66) big('tadu', f.x, f.z, .62 + .42 * h1(floor(f.x * 4), floor(f.z) % 97), 1.0);
     /* by her rock the wind keeps it low (055zzzzzzzm) */
@@ -168,7 +168,7 @@ const DRY16 = HH.dryCoast16 = (() => {
   G.adopt(ROWS, PL, M, sow);
 
   /* ---------- 5. what stops a body: the stems, and the thick of a tabaiba's branches; the rest gives way (055zzzzzzzzl) ---------- */
-  function hit(x, y, z, hw) { if (!CN || G.seating) return false; const r = (hw || .3) * .8, x0 = max(0, floor((x - 1) / Q8)), x1 = min(QW - 1, floor((x + 1) / Q8)), z0 = max(0, floor((z - 1) / Q8)), z1 = min(QH - 1, floor((z + 1) / Q8)); for (let b = z0; b <= z1; b++) for (let a = x0; a <= x1; a++) for (let i = head[a + b * QW]; i >= 0; i = CNX[i]) { const dx = CX[i] - x, dz = CZ[i] - z, R = CR[i] + r; if (dx * dx + dz * dz < R * R && y < CY[i] + CH1[i] && y > CY[i] - 1.2) return true; } return false; }
+  function hit(x, y, z, hw) { if (!CN || G.seating) return false; const r = (hw || .3) * .8, x0 = max(0, floor((x - 1) / Q8)), x1 = min(QW - 1, floor((x + 1) / Q8)), z0 = max(0, floor((z - 1) / Q8)), z1 = min(QH - 1, floor((z + 1) / Q8)); for (let b = z0; b <= z1; b++) for (let a = x0; a <= x1; a++) for (let i = head[a + b * QW]; i >= 0; i = CNX[i]) { const dx = CX[i] - x, dz = CZ[i] - z, R = CR[i] + r; if (STANDS[CI[i]] /* one that found no footing is not drawn, and stops nobody */ && dx * dx + dz * dz < R * R && y < CY[i] + CH1[i] && y > CY[i] - 1.2) return true; } return false; }
   if (typeof plTrunkHit === 'function') { const was = plTrunkHit; plTrunkHit = function (x, y, z, hw) { return was.apply(this, arguments) || hit(x, y, z, hw); }; } M.hit = hit;
   /* for the lens and the light: every one of them once */
   M.each = fn => { for (let i = 0; i < CN; i++) fn(CX[i], CY[i], CZ[i], CR[i], CH1[i]); };
