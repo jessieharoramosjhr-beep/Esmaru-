@@ -10,6 +10,9 @@ Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting
 
 **The caves under your part are yours too** (Jessie, 31 Dec 2026: "if there's a cave system, which there most likely is under like the part of the map that you're working on, also work on your part of the cave system if it is in your region. So also research the animals that are in there, if there's plants in there, like what it would look like, that type of thing."). Which caves lie under which part: [the table](docs/place-map/README.md#the-caves-under-each-part).
 
+**Unfinished: on `main`, not in the game. Finished: into the game** (Jessie, 1 Jan 2027: "if it's unfinished, to push to main, just so that other agents can see, but not to the actual game", and "if it's finished, push it to the actual game"). Every push to `main` is published to the players within minutes, with everything in `source/main/` and `game/`. So code
+that is not finished lies in [`source/unfinished/`](source/unfinished/README.md), which the game is built without; you build, test and look with it by asking for it by name. Finished, looked at and tested, it moves to `source/main/` and goes live with the same push.
+
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
 **Other people's rows too** (Jessie, 28 Dec 2026: "Push to main as you finish anything, check to see to if you're changed have anything to with other task and if so add notes for them, off if you did it take it off"). Before each push to main go through the whole sheet: whatever your change touches gets a short note in that task's row (what changed, which file, what to watch), and what you finished moves to the completion log.
@@ -119,7 +122,7 @@ Each system shows in all four of these:
 
 ## 7. Code and shipping
 - **Code:**
-  - Source is in `source/main/*.js`.
+  - Source is in `source/main/*.js`; what is not finished in `source/unfinished/*.js`.
   - `python3 build.py` builds `game/hollow-hearth.js`; check it with `node --check`.
   - Add a row to `source/main/INDEX.md` for each module.
   - Wrap existing functions or use the `HH.on` hooks; don't edit old modules unless you have to.
@@ -141,4 +144,4 @@ Each system shows in all four of these:
 - As soon as each coherent piece is done, commit the relevant files and updated instructions together and push
   the side branch. Verify the push. Do this throughout the session, including before a context limit or handover.
   Keep unrelated edits out. If pushing fails, preserve the local commit and report the branch, commit and blocker.
-  Only fast-forward `main` when Jessie explicitly asks.
+  Bring it to `main` too, by fast-forward and never by force: finished work into the game, unfinished work into `source/unfinished/` (top of this page; Jessie's standing word, 1 Jan 2027).

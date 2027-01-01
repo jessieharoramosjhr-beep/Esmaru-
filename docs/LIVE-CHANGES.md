@@ -15,6 +15,7 @@ node tools/photo/workbench.cjs "table" --to 8917 --light side --watch     # one 
 node tools/photo/shoot.cjs --live 8917                    # lay in what is changed and say so, without a picture
 node tools/photo/shoot.cjs --anew 8917                    # start again by hand (keeps the shot)
 LIVE=0 node tools/photo/shoot.cjs --open 8917             # the built game instead, as it is in game/
+UNFINISHED=NAME.js node tools/photo/shoot.cjs --open 8917 # with a file of source/unfinished/ (or several, with commas, or: all)
 ```
 
 Every request looks at the files first (`--to`, `--ev`, `--page`, `--js`, the workbench, the sheet). What it did stands above the answer:

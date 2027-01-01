@@ -43,7 +43,7 @@
 | [docs/HALEN.md](../../HALEN.md) | 56185 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
 | [docs/HANDS.md](../../HANDS.md) | 16142 |
-| [docs/HER-ROCK-HANDOFF.md](../../HER-ROCK-HANDOFF.md) | 25041 |
+| [docs/HER-ROCK-HANDOFF.md](../../HER-ROCK-HANDOFF.md) | 25547 |
 | [docs/HORSES-HANDOFF.md](../../HORSES-HANDOFF.md) | 4072 |
 | [docs/HORSES-IN-THE-STORY.md](../../HORSES-IN-THE-STORY.md) | 7310 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
@@ -71,7 +71,7 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
-| [docs/LIVE-CHANGES.md](../../LIVE-CHANGES.md) | 5685 |
+| [docs/LIVE-CHANGES.md](../../LIVE-CHANGES.md) | 5814 |
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32927 |
@@ -89,17 +89,17 @@
 | [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 41452 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 55290 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
-| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 11681 |
+| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 11896 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
-| [docs/PLANTS.md](../../PLANTS.md) | 55529 |
+| [docs/PLANTS.md](../../PLANTS.md) | 55590 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/RIVER-TUBE-HANDOFF.md](../../RIVER-TUBE-HANDOFF.md) | 4196 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
-| [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
+| [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19798 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
-| [docs/SHORE.md](../../SHORE.md) | 14140 |
+| [docs/SHORE.md](../../SHORE.md) | 14823 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 8967 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
@@ -123,4 +123,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 163016 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 166437 |

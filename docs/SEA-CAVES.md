@@ -104,7 +104,7 @@ Crown made it a monopoly; it was the islands' first wild export under that regim
 ([Australian National Botanic Gardens: lichens and dyeing](https://anbg.gov.au/lichen/lichens-people-dyeing.html);
 [Wikipedia: Roccella tinctoria](https://en.wikipedia.org/wiki/Roccella_tinctoria);
 [Ethnolichenology](https://en.wikipedia.org/wiki/Ethnolichenology)). The claim that orchil drew Béthencourt's 1402
-expedition is unsourced on Wikipedia and is not used.
+expedition is unsourced on Wikipedia and is not used. What it looks like, where it hangs and what it was worth: [ORCHIL](research/ORCHIL.md) (1 Jan 2027). The kind of these islands is brown as well as grey.
 
 **In the game:** the rock shader draws the bands by height over the sea: red crust and dark wet rock at the foot,
 barnacle speckle, the black lichen band with a ragged top edge, then orange lichen in patches on sunny outer faces

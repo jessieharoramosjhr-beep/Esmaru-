@@ -345,10 +345,10 @@
 | [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1313716 |
 | [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1224027 |
 | [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1432176 |
-| [qa/feet-on-rock/cardon.png](../../../qa/feet-on-rock/cardon.png) | 318390 |
-| [qa/feet-on-rock/hump.png](../../../qa/feet-on-rock/hump.png) | 257680 |
-| [qa/feet-on-rock/palm.png](../../../qa/feet-on-rock/palm.png) | 320346 |
-| [qa/feet-on-rock/sabina.png](../../../qa/feet-on-rock/sabina.png) | 262211 |
+| [qa/feet-on-rock/cardon.png](../../../qa/feet-on-rock/cardon.png) | 313906 |
+| [qa/feet-on-rock/hump.png](../../../qa/feet-on-rock/hump.png) | 250587 |
+| [qa/feet-on-rock/palm.png](../../../qa/feet-on-rock/palm.png) | 318173 |
+| [qa/feet-on-rock/sabina.png](../../../qa/feet-on-rock/sabina.png) | 255535 |
 | [qa/feet-on-rock/tabaiba.png](../../../qa/feet-on-rock/tabaiba.png) | 308842 |
 | [qa/fire/1-by-day.jpg](../../../qa/fire/1-by-day.jpg) | 253027 |
 | [qa/fire/2-at-night.jpg](../../../qa/fire/2-at-night.jpg) | 206901 |

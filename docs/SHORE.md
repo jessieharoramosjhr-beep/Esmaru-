@@ -73,6 +73,10 @@ And: "if any of this work could apply to any other part of the shores, even if i
 **Where rock meets sand.** **[S]** Dry sand comes to rest at about 34 degrees. The carved rock's flat foot is therefore covered with sand and stones and only what is steeper is bare; and the sand lies level up to the foot of a cliff instead of
 climbing it. How: `foot` and the corner rule in `055zzzzzl-crags.js`, the corner rule in `055zzzzz2b-the-shore.js`, `gSv` in `038`.
 
+**No stones on a wall (1 Jan 2027).** Where soft ground runs up against carved rock its last triangle stands nearly upright, but the smoothed slope the light uses says level. So beach stones and sand climbed the rocks in pointed wedges, and rock that
+did lie there was smeared downward. Now `rk16` in `038` asks the triangle itself (from the screen's derivatives): over about 45 degrees it is rock, drawn from the side it faces. It is worked out only where the face is steeper than 20 degrees. It counts for
+every shore and every slope of the island. To see the slope a shader believes in, write `c=vec3(gNy,sk,gRkA)*.5;` before the sea bed's line in `ground()` and take a picture.
+
 **Walking on it.** Feet, animals and things now stand on the rock as it is drawn (`055zzzzzs1-feet-on-the-rock.js`), not on the blocks under it. Test: `tests/feet-on-rock.cjs`.
 
 ## Pale sand (31 Dec 2026)

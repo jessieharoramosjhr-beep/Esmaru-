@@ -197,7 +197,7 @@
 | [tests/open-run.cjs](../../../tests/open-run.cjs) | 4311 |
 | [tests/opening-hair.cjs](../../../tests/opening-hair.cjs) | 6753 |
 | [tests/opening-music.cjs](../../../tests/opening-music.cjs) | 9171 |
-| [tests/orchil.cjs](../../../tests/orchil.cjs) | 7944 |
+| [tests/orchil.cjs](../../../tests/orchil.cjs) | 8481 |
 | [tests/own-clock.cjs](../../../tests/own-clock.cjs) | 5756 |
 | [tests/own-measures.cjs](../../../tests/own-measures.cjs) | 9430 |
 | [tests/own-sleeve.cjs](../../../tests/own-sleeve.cjs) | 9543 |
@@ -314,6 +314,7 @@
 | [tests/turnstones.cjs](../../../tests/turnstones.cjs) | 17637 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
+| [tests/unfinished.cjs](../../../tests/unfinished.cjs) | 3020 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 14090 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |

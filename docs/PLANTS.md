@@ -33,7 +33,7 @@ Page **Trees & Plants**: tarajal and faya among the island's trees, a shelf of s
 | Sabina, *Juniperus turbinata* | `sabina` / `sabina119` | `drag82sab` (the older source comment says *J. canariensis*; the atlas uses *J. turbinata*. Same plant in the game.) |
 | Bracken, *Pteridium aquilinum* | `bracken` | `brack119` |
 | Spiny rush, *Juncus acutus* | `rush` | `rush119` |
-| Orchil, *Roccella tinctoria* | `orchil` | `orch119` (an older comment said *R. canariensis*. The atlas’s name is the one used here.) |
+| Orchil, *Roccella canariensis* | `orchil` | `orch119` is the lichen, `orchrock16` its rock (`055zzzzzzzzk9`; drawn after photographs of *R. canariensis*, [ORCHIL](research/ORCHIL.md), 1 Jan 2027) |
 | Red tajinaste, *Echium wildpretii* | `tajinaste` | `taj9` |
 | Fig, vine, olive, wheat, cane | `fig`, `vine`, `olive`, `wheatc119`, `cane` | existing crop meshes |
 | Almond | drawn only if an `alm1193` mesh is on screen | no wild spread |
