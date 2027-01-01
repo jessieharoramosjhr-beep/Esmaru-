@@ -193,6 +193,16 @@ const PALEMADE16 = (() => {
   /* not seen until they are whole: nobody changes from an old body into a new one before the player's eyes. They stand in the dark a moment longer; if it takes too long or cannot be, the old body comes as before */
   const HOLD = 7000;
   { const c0 = cannibalDraw; cannibalDraw = function (e) { if (usable() && isPale(e)) { if (!e.cdna.face16) give(e); const waits = whose(e); if (waits && !api.ready(e) && !(MD.files() < 0)) { const now = performance.now(); if (e.wait17 === undefined) e.wait17 = now; if (now - e.wait17 < HOLD) return true; } } return c0.apply(this, arguments); }; }
+  /* and not in an old body while the new clothes are still being cut (until 1 Jan 2027 that was how it went for everybody: `dressed`, 055zzz7d; the dead at the mouths lay there in the old one for minutes). Who was seen from
+     afar already stays as they are until the change can be made; who is first met close by is not seen until they are whole. Jessie, 31 Dec 2026: "I don't want any of the pale ones having any of the old models" */
+  const MET = new WeakMap(); api.hid = 0;
+  { const d0 = drawHumanMesh; drawHumanMesh = function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts) {
+    if (dn && dn.cann && dn.face16 && usable() && !(opts && (opts.armsOnly63 || opts.legsOnly1411 || opts.viewmodel63)) && MD.files() >= 0) try {
+      const d = Math.hypot(x - camEx, z - camEz), G = window.GARB16; let q = MET.get(dn); if (!q) MET.set(dn, q = { far: false, t: 0 });
+      if (d > PEOPLE16.range() - .5) q.far = true;
+      else if (!(opts && opts.corpse63 && PEOPLE16.gone(dn))) { const whole = MD.ready(dn) && (!G || !G.dressed16 || G.dressed16(dn, 'made:' + dn.uid, d, opts)); if (whole) { q.far = false; q.t = 0; } else if (!q.far) { const now = performance.now(); q.t = q.t || now; if (now - q.t < 20000) { api.hid++; return true; } } }
+    } catch (x) { bad(x, 'hold'); }
+    return d0.apply(this, arguments); }; }
   /* a face that hunts: the jaw hangs a little, the eyes do not leave what they saw */
   { const L = LEADSKIN16, r0 = L.read; L.read = function (f, d, talk, now) { const q = r0.apply(this, arguments); if (d && d.cann && d.face16) { const u = (d.uid % 97) * .7, open = .10 + .07 * Math.max(0, Math.sin(now * .9 + u) * Math.sin(now * .31 + u * 2)); q.jaw = Math.max(q.jaw || 0, open); q.lid = Math.min(q.lid === undefined ? 1 : q.lid, 1); q.smile = Math.min(q.smile || 0, -.10); } return q; }; }
   if (typeof HH !== 'undefined') HH.paleMade16 = api; if (typeof window !== 'undefined') window.PALEMADE16 = api; return api;

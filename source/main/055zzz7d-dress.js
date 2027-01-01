@@ -853,6 +853,7 @@ const GARB16 = (() => {
       const e = ask('model:' + name, dn, look, name, dist), cut = CLOTH16.known(dn, name); if (e && e.state === 1 && cut && dist < reach() * 1.15) return true;
       m.used = m.drawn = performance.now(); m.at = dist; if (dist < m.d) m.d = dist; if (dist < reach() * 1.15) api.whole++;   /* further off nothing is cut for them, so nobody need wait for it (a picture in the studio did, a minute each time) */ return false;
     };
+    api.dressed16 = dressed;   /* asked by 055zzzzzzze: one of the Pale is not shown in an old body while the new clothes are being cut */
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function (dn, name, dist, opts) { return taken = dressed(dn, name, dist, opts) && take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
     HH.on('drawHumanMesh:before', function (dn, age) { taken = null; mine = null; kids = null; years = age ?? 30; HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
     HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
