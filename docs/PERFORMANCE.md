@@ -569,3 +569,15 @@ Task 58 · `perf/iphone-58` · 1 Jan 2027. Keep device measurements separate fro
 - 2027-01-01 23:21 UTC · After 4e9c5c8, build, syntax and TIMING_ONLY checks pass for pacing, crowd order, cold mesh eviction, leaf uploads, save reuse and invalidation, and rendered-frame counts. Full browser test timed out at #secondKnock before assertions. Running #75 Weaver, Rescue, Hunt and Night probes. Next verify browser path, hardware remains #30.
 
 - 2027-01-01 23:25 UTC · bee3519 built. One-name, founder and pet rig checks passed. Controller opening timed out, Weaver and Rescue hit the 160 s harness limit (Rescue still building terrain). Hunt and Night running with software compositing. Development brief updated. Next retry startup, then confirm hardware #30.
+
+### Phone test procedure
+
+[S] The controls are in `source/main/055zzc-smooth-frame.js` and the phone limits are in `051-resistance-v1-3.js`. [M] `TIMING_ONLY=1 node tests/smooth-frame.cjs` uses the controller source with 60 Hz time stamps. The 38 and 39 fps cases now reach detail level 2 and fallback. At 40, 45 and 60 they keep full detail. This assumes detail never improves the input interval. The test cannot measure the GPU. In actual play, lowering detail may restore speed before fallback is needed.
+
+The regular sweep can discard bodies last used over 60 seconds ago above 40 MiB. The existing emergency limits still apply. Check a cut back to a crowd after one minute for rebuilds. In Settings, the counter now needs a render in the frame, including in the First Light input path. It measures game draws, not display presentation.
+
+The phone timer prepares only the edited blocks within 0.3 seconds of a scheduled save. Any mismatch forces the original encoding path. Hide and manual saves remain synchronous. The extra pair list lives only until the write or cancellation. Check `HH.quickSave16.reused` and reload after placing or replacing a block just before the save. No save format changed.
+
+For each device, play the same route in the same build, cold and after ten minutes, with automatic performance on. Record Settings → How smoothly it ran here for the supper, a village turn, the four walks in #75, and returning to the island. Track long pauses, sharpness, input response, reloads and lost progress separately. A browser simulation cannot verify heat, battery drain or Safari memory pressure.
+
+- 2027-01-01 23:29 UTC · 14e6e53 plus phone loading panel reuse in 001. Build and 400-update fixture pass. Hunt timed out loading like Rescue. Night reached its mission at 59 s with the new panel and shader preloading disabled, so this is not a speed comparison. Awaiting profile and Weaver retry. Physical iPhones pending.

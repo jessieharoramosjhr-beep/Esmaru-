@@ -53,6 +53,15 @@ function phoneWork() {
   assert.equal(HH.quickSave16.reused,1);
   assert.equal(HH.quickSave16.err,null);
 
+  // Repeated progress updates must not recreate the menu.
+  const world = read('001-physics.js');
+  run('let builds=0,bar;const scr={contains:b=>bar===b,classList:{contains:()=>false},querySelector:()=>bar};function showScreen(){builds++;bar={isConnected:true,style:{}}}');
+  run(world.slice(world.indexOf('let landscapeBar58'),world.indexOf('let startGeneration105')));
+  run("for(let i=1;i<=400;i++)loadingScreen('Building the landscape…',30+Math.round(i/400*68))");
+  assert.equal(run('builds'),1);
+  assert.equal(run('bar.style.width'),'98%');
+  run("bar.isConnected=false;loadingScreen('Building the landscape…',90);loadingScreen('Other stage',95)");
+  assert.equal(run('builds'),3);
   const phone = read('051-resistance-v1-3.js');
   run('const budget={people:24,meshes:72,meshBytes:64*1024**2,mostBytes:112*1024**2}, HU={cache:new Map()}, now=()=>100000, disposeHumanMesh66=m=>m.freed=true, F={drawn:new Set(),generation:1,cleanAt:100000}, enabled=()=>true,apply=()=>{},startGeneration105=1,camEx=0,camEz=0,CINE69={},CINE84={},frusSphere=()=>true,important=e=>e.priority;');
   run(phone.slice(phone.indexOf('  function trimMeshes('),phone.indexOf('  const mesh0 = meshFor;',phone.indexOf('  function trimMeshes('))));

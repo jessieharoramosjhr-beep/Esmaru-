@@ -1013,7 +1013,19 @@ function saveGame(msg){if(!running||demo94IsSandbox())return false;
 function loadSave(){return readSave()}
 
 /* ===================== START / LOOP ===================== */
-function loadingScreen(msg,p){showScreen(`<div class="panel"><h2>Preparing your world</h2><p id="loadmsg">${msg}</p><div class="bar"><u style="width:${p}%"></u></div></div>`,true)}
+// Landscape generation reports the same stage for hundreds of chunks. Keep
+// the panel and the controller focus intact while its bar advances.
+let landscapeBar58 = null;
+function loadingScreen(msg,p){
+  if (S.phone1202 && msg === 'Building the landscape…' && landscapeBar58?.isConnected &&
+      scr.contains(landscapeBar58) && !scr.classList.contains('hidden')) {
+    const width = p + '%';
+    if (landscapeBar58.style.width !== width) landscapeBar58.style.width = width;
+    return;
+  }
+  showScreen(`<div class="panel"><h2>Preparing your world</h2><p id="loadmsg">${msg}</p><div class="bar"><u style="width:${p}%"></u></div></div>`,true);
+  landscapeBar58 = S.phone1202 && msg === 'Building the landscape…' ? scr.querySelector('.bar u') : null;
+}
 let startGeneration105=0;
 function startGame(newMode,cont){
   const generation=++startGeneration105;
@@ -1045,7 +1057,7 @@ function startGame(newMode,cont){
         loadingScreen('Building the landscape…',30+Math.round(i/total*68));
         if(i<total)setTimeout(step,0);else finishStart(!!sv)};
       step()},30)},30)}
-function finishStart(loaded){mode=mode;applySettings();hideScreen();running=true;inMenu=false;paused=false;setHud(true);
+function finishStart(loaded){landscapeBar58=null;mode=mode;applySettings();hideScreen();running=true;inMenu=false;paused=false;setHud(true);
   $('#stats').style.display=isCreative()?'none':'grid';$('#mood').style.display='none';syncTerrainButton();terrainMode(false);refreshHotbar();checkGoals();renderGoals();clockT=0;resize();
   if(!loaded)toast('hello',isCreative()?'Sandbox. Open the Build Book to start building. Hold Menu for Creative tools.':'You rowed across from the mainland to escape the king. Your supplies are in the cask near the fire. Open it with Interact.',7000);if(!loaded)tutNewGame();
   if(matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches){try{$('#look').requestPointerLock()}catch(_){}}}
