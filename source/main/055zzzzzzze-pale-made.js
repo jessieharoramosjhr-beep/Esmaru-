@@ -32,14 +32,17 @@ const PALEMADE16 = (() => {
   /* the dead of the hearths from before the ship: those who were lost in the woods, the sea and the bad winters of a hundred years lie or walk under the island and were all Keilan [G, from docs/PALE-BITE.md and the hollows of 044] */
   const OLD = 9; let count = null, countAt = -1e9;
   const row = g => g ? FEATURES16.row((typeof LOOKS1125 !== 'undefined' && LOOKS1125[g] && LOOKS1125[g].alias) || g) : null;
+  /* Jessie, 1 Jan 2027: "at the beginning of the game, there is no settlers. So most of the bodies that you see at the beginning are going to be other pale ones that they started to eat", and "like they won't start to see, like, settlers start to get eaten until settlers actually come." In the story that is the day the first settlers' ship lands (029, landShip112); Mateo and the crew are not yet a people who go missing. A world without the story begins with its settlers */
+  api.settled = function () { try { if (typeof campaignOn70 === 'function' && campaignOn70()) { const C = typeof city112 === 'function' && city112(); return !!C && C.ships().some(s => s.status !== 'expected' && s.status !== 'lost'); } return villagers().some(e => e.v && !e.dead && !e.v.native63); } catch (_) { return false; } };
   api.crowd = function () {
-    const now = performance.now(); if (count && now - countAt < 20000) return count; countAt = now; const c = { keilan: OLD, castilian: 0, two: 0, f: 0, m: 0, ages: [], other: 0 };
-    const one = (e, v, dead) => { if (!v) return; const age = v.age ?? 30; if (age < 18) return; let g = null; try { g = HH.looks1125.groupOf(e); } catch (_) {} const k = v.islandBorn115 && !v.native63 ? 'two' : row(g); if (k) c[k]++; else if (g) c.other++; if (k || !g) { c[(v.dna && v.dna.sex || ((v.dna && v.dna.frame) ?? .5) < .5 ? 'f' : 'm') === 'm' ? 'm' : 'f']++; c.ages.push(age); } };
+    const now = performance.now(); if (count && now - countAt < 20000) return count; countAt = now; const c = { keilan: OLD, castilian: 0, two: 0, f: 0, m: 0, ages: [], other: 0, settled: api.settled() };
+    const one = (e, v, dead) => { if (!v) return; const age = v.age ?? 30; if (age < 18) return; let g = null; try { g = HH.looks1125.groupOf(e); } catch (_) {} const k = v.islandBorn115 && !v.native63 ? 'two' : row(g); if (k && k !== 'keilan' && !c.settled) return; if (k) c[k]++; else if (g) c.other++; if (k || !g) { c[(v.dna && v.dna.sex || ((v.dna && v.dna.frame) ?? .5) < .5 ? 'f' : 'm') === 'm' ? 'm' : 'f']++; c.ages.push(age); } };
     try { for (const e of villagers()) one(e, e.v); } catch (_) {}
     try { const q = typeof med71 === 'function' && med71(); if (q) for (const id in q.people) { const p = q.people[id]; if (!p || p.alive || p.role === 'pale' || !p.identity) continue; const i = p.identity; one({ v: i }, i, 1); } } catch (_) {}
     if (!c.ages.length) c.ages = [22, 27, 31, 36, 44, 52, 61]; return count = c;
   };
   const people = rn => { const c = api.crowd(), t = c.keilan + c.castilian + c.two; let u = rn() * t; if ((u -= c.keilan) < 0) return 'keilan'; return (u -= c.castilian) < 0 ? 'castilian' : 'two'; };
+  api.people = seed => people(rng(seed));
   const known = d => d.pale17 && d.pale17.people || null;
 
   /* ---------- 2. the person ---------- */
@@ -78,7 +81,7 @@ const PALEMADE16 = (() => {
  /* where the blood sank when they lay: the back, one side more; not where the bones pressed */
  float back=uBody>.5?smoothstep(-.05,.75,n.z+uK2.x*n.x*.6):smoothstep(.2,.9,n.z+uK2.x*n.x*.8)*.7,press=smoothstep(.36,.62,f3(p*vec3(13.,9.,13.)+31.));c*=exp(-back*press*uK2.y*vec3(.42,.98,.52));
  /* the vessels under a thin skin: temples, throat, chest, the insides of the arms, shins */
- float ve=vein(p*vec3(23.,15.,23.)+uSeed,.050)*m.z;c*=exp(-ve*uK.z*vec3(.58,.34,.19));
+ float ve=vein(p*vec3(25.,15.,25.)+uSeed,.026)*m.z*(.45+.75*n3(p*14.+40.));c*=exp(-ve*uK.z*vec3(.47,.35,.25));
  if(uBody<.5){vec4 z=texture2D(uM,v);vec3 b=texture2D(uB,v).rgb;float lip=smoothstep(1.10,1.34,toL(b).b/max(toL(b).r,1e-4))*z.a*(1.-own);
   c=mix(c,uP*vec3(.44,.39,.43)*(.62+.5*d)*(.80+.35*n3(p*vec3(420.,60.,420.))),lip*.86);      /* lips: slate, dry, cracked upright */
   float so=m.x*(.72+.5*pat);c*=exp(-so*vec3(.88,1.16,.96)*uK2.z);c*=exp(-smoothstep(.55,1.,m.x)*vec3(.16,.58,.50)*.42);      /* eyes in a hollow the colour of a bruise, red at the rim */
@@ -86,9 +89,9 @@ const PALEMADE16 = (() => {
  /* sores and scratches */
  vec3 g=p*64.;vec3 gi=floor(g),gf=g-gi-.5;float so2=step(.965,h3(gi+3.))*(1.-smoothstep(.12,.42,length(gf+(vec3(h3(gi),h3(gi+1.),h3(gi+2.))-.5)*.4+.25*(fine-.5))));c=mix(c,vec3(.090,.022,.013)*(.6+.8*fine),so2*.75*(1.-own));
  /* the dust and clay of the tubes: in patches, in every crease, thick at the knees, feet and hands */
- float du=f3(p*vec3(13.,8.,13.)+11.)*.55+n3(p*vec3(70.,34.,70.))*.27+n3(p*190.)*.18,di=smoothstep(.66-.42*m.w-.16*uK.y,1.10-.40*m.w-.16*uK.y,du+(1.-min(d,1.))*.30);vec3 clay=mix(vec3(.105,.068,.043),vec3(.052,.043,.037),n3(p*7.+2.))*(.75+.5*fine);c=mix(c,clay,di*.80*(1.-own));
+ float du=f3(p*vec3(13.,8.,13.)+11.)*.55+n3(p*vec3(70.,34.,70.))*.27+n3(p*190.)*.18,di=smoothstep(.62-.42*m.w-.16*uK.y,1.10-.40*m.w-.16*uK.y,du+(1.-min(d,1.))*.30);vec3 clay=mix(vec3(.105,.068,.043),vec3(.052,.043,.037),n3(p*7.+2.))*(.75+.5*fine);c=mix(c,clay,di*.80*(1.-own));
  /* blood that dried: round the mouth and down the chin, on the chest and the forearms of one that has fed. Brown-black where it is thick, rust at the edge */
- float dr=f3(p*vec3(120.,26.,120.)+2.)*.6+n3(p*58.+8.)*.4,bl=m.y*uK.x*1.75-dr*.92,b1=smoothstep(.02,.16,bl),b2=smoothstep(.20,.58,bl);c=mix(c,mix(c*vec3(.46,.25,.18),vec3(.060,.0165,.0098),.66),b1*.90);c=mix(c,vec3(.022,.0062,.0042)*(.7+.7*fine),b2*.94);
+ float dr=f3(p*vec3(120.,26.,120.)+2.)*.6+n3(p*58.+8.)*.4,cr=n3(p*210.)*.6+n3(p*470.)*.4,bl=m.y*uK.x*1.7-dr*1.06,b1=smoothstep(.02,.14,bl),b2=smoothstep(.16,.46,bl+(cr-.5)*.22);c=mix(c,mix(c*vec3(.44,.27,.21),vec3(.050,.0165,.0105),.62)*(.75+.5*cr),b1*.88);c=mix(c,vec3(.0165,.0060,.0044)*(.45+1.1*cr),b2*.95);
  c=mix(c,s*vec3(.62,.56,.54)+vec3(.012,.012,.010),own*(1.-b1*.7));      /* gums and teeth: bloodless and stained */
  gl_FragColor=vec4(toS(c)+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);}`;
   let pr = null, mask = null, nbuf = null, pbuf = null; api.glsl = [V, F]; api.anew = () => { pr = null; };      /* the two programs, and to read them again: for trying things in the studio */
@@ -138,7 +141,7 @@ const PALEMADE16 = (() => {
   /* a third fewer points of picture than the living: there are many of them, and they keep to the dark */
   MD.sizeOf = r => r.dn.cann ? small() ? 512 : 1024 : 0;
   /* hair that nobody combs: dust in it, the shine gone */
-  MD.tint = (r, h) => { if (!r.dn.cann) return; const dust = [.060, .046, .034]; for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); h.a = h.a.map(v => v * .22); h.b = h.b.map(v => v * .20); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
+  MD.tint = (r, h) => { if (!r.dn.cann) return; const dust = [.060, .046, .034]; for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); if (h.grey) h.grey = h.grey * .58; h.a = h.a.map(v => v * .22); h.b = h.b.map(v => v * .20); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
   /* what they died in has been on them ever since (055zzz7d and 055zzz7c draw it): how torn, how dirty, how bloody, whose */
   const RAG = new WeakMap(); GARB16.rag = dn => { if (!dn.face16) return null; const t = dn.pale16 && dn.pale16.t || 'feral'; let q = RAG.get(dn); if (q && q.t === t) return q.v; const s = state({ dn }), rn = rng((dn.face16.seed || 1) ^ 0x1F83D9AB); q = { t, v: new Float32Array([(t === 'feral' ? .62 : t === 'speaking' ? .36 : .22) + .34 * rn(), .45 + .5 * s.dirt, s.fed * .85, rn()]) }; RAG.set(dn, q); return q.v; };
   /* and the small things are lost: few still have their string of beads, nobody a shawl laid as it should be */
@@ -158,10 +161,12 @@ const PALEMADE16 = (() => {
   /* files: asked for as soon as one of them walks the island, or the player comes within sight of a mouth */
   let asked = false; api.fetch = () => { if (asked || !usable()) return; asked = true; MD.load().catch(x => { asked = false; bad(x, 'load'); }); };
   /* who is next: called by PEOPLE16 three times a second, first to say how far everybody is, then with leave to make one */
-  let next = null, nextD = 1e9, making = null;
+  let next = null, nextD = 1e9, making = null; const LAIN = { cdna: null, dead: false };
   PEOPLE16.near16 = function (far) {
     next = null; nextD = 1e9; if (!usable() || typeof ents === 'undefined') return; let any = false;
     for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (!isPale(e)) continue; any = true; const d = Math.hypot(e.x - camEx, e.z - camEz); if (d > far + 14) continue; if (!give(e)) continue; const dn = e.cdna, q = PEOPLE16.sets.get('made:' + dn.uid); if (q && q.state === 1) { if (d < q.d) q.d = d; q.used = performance.now(); } else if (!e.dead && d < nextD && making !== dn.uid) { next = e; nextD = d; } }
+    /* and those who lie there: nobody is another person dead than they were alive */
+    if (typeof props !== 'undefined') for (let i = 0; i < props.length; i++) { const p = props[i], dn = p.tid === 'body' && p.bodyDNA63; if (!dn || !dn.cann || !dn.face16 || (p.add16 || 0) > 165) continue; const d = Math.hypot(p.cx - camEx, p.cz - camEz); if (d > far) continue; any = true; const q = PEOPLE16.sets.get('made:' + dn.uid); if (q && q.state === 1) { if (d < q.d) q.d = d; q.used = performance.now(); } else if (d + 2 < nextD && making !== dn.uid) { LAIN.cdna = dn; next = LAIN; nextD = d + 2; } }
     if (any) api.fetch();
   };
   PEOPLE16.make16 = function (space) {
@@ -173,6 +178,12 @@ const PALEMADE16 = (() => {
   api.sample = function (n, o) {
     o = o || {}; const k = n + JSON.stringify(o); let e = SAMPLE.get(k); if (e) return e; const r0 = Math.random, rn = rng(n * 7919 + 13); Math.random = rn; e = { type: 'cannibal' }; try { cannibalDNA(e); } finally { Math.random = r0; }
     const d = e.cdna, t = o.tier || (rn() < .72 ? 'feral' : rn() < .6 ? 'speaking' : 'whole'); d.uid = 970000 + n; for (const q of ['study16', 'pale16']) delete d[q]; d.pale16 = { t, m: '', ate: -1, seen: {} }; const T = PALE16.TIER[t]; if (T) { d.fat = d.baseFat = T.fat; d.fit = T.fit; if (T.st) d.starve1 = T.st; else delete d.starve1; } e = { dna: d, age: 30, o }; SAMPLE.set(k, e); return e;
+  };
+  /* One of them whom the others have eaten, for a body on the ground (the mouths: 055zzzzzzzzk8; the tubes: row 100 of the work sheet). Made like the living ones, out of the customization and in what they wore in life.
+     The same number is the same person. uid: of the caller's own range. Returns { dna, age, people } or null while the files are still on their way: ask again later */
+  api.eaten = function (uid, o) {
+    if (!usable()) return null; api.fetch(); if (!MADE16.ready) return null; const r0 = Math.random, rn = rng(uid * 7919 + 29), e = { type: 'cannibal' }; Math.random = rn; try { cannibalDNA(e); } finally { Math.random = r0; }
+    const d = e.cdna; d.uid = uid; delete d.castId; delete d.study16; d.pale16 = { t: 'feral', m: '', ate: -1, seen: {} }; const T = PALE16.TIER.feral; if (T) { d.fat = d.baseFat = T.fat; d.fit = T.fit; if (T.st) d.starve1 = T.st; } try { if (!person(d, Object.assign({ key: 'eaten' + uid }, o))) return null; } catch (x) { bad(x, 'eaten'); return null; } return { dna: d, age: d.pale17.age, people: d.pale17.people };
   };
   /* is that one ready to be drawn? If not, it is being made. False only while there is something to wait for */
   api.here = function (d) {
