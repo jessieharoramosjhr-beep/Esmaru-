@@ -557,3 +557,9 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 1. **75**: 35 of the 37 missions, played through as an iPhone 13 and as a Chromebook the way the supper and Homeward were, and the waits that are known: a whole save (.04 to .07 s every half minute), the town's round every
    three seconds (up to .065 s), one step of a body that is a single loop (up to .04 s), a change of sharpness.
 2. **76**: small faults in the picture, seen while measuring.
+
+## iPhone 13/14 follow-up
+
+Task 58 · `perf/iphone-58` · 1 Jan 2027. Keep device measurements separate from simulated timing.
+
+- 2027-01-01 23:14 UTC · Claimed. Reproduce the 38–39 fps detail gap and 6.25× pixel jump in 055zzc, then address memory, save stalls, crowded scenes and mission checks (#75, devices #30). No gameplay edits yet.
