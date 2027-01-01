@@ -16,7 +16,7 @@ node tools/photo/shoot.cjs --close 8917                always close it: it uses 
   "cam": { "p": [0, 1.6, 4], "at": [0, 1, 0], "fov": 40 },
   "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 155 }] }
 ```
-`yaw` 0 of a person looks away from the camera, 180 at it. Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
+`yaw` 0 of a person looks away from the camera, 180 at it. A nameless Pale One is `"who": "Pale One 7"`: made by the character customization, and the same number is always the same one; `"Pale One 7 speaking"` for one who still speaks, `"Pale One 7 castilian f 60"` for a people, a sex and an age. Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
 
 ## 1b. Change the code and see it at once
 **Never close and open the studio, and never build, just to see a change** (Jessie, 31 Dec 2026: "the tool takes nearly a minute to reopen after every change, so cutting that out so updates show straight away would be the biggest win"). `--open` runs straight from `source/`. Save the file, ask for the next picture: the change is in it, a second at most is added. It says what it laid in; what cannot be laid into a running game makes it start again by itself, with the same shot. All of it: [Changes show at once](LIVE-CHANGES.md).
