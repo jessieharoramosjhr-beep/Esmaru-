@@ -597,3 +597,25 @@ For each device, play the same route in the same build, cold and after ten minut
 - 2027-01-02 05:40 UTC · Second round authorized for main on 2 Jan. Recheck repeated shader compilation in Weaver and phone workload, then retest, release both rounds and verify the push. Device QA remains #30.
 
 - 2027-01-02 05:43 UTC · 1.14.100 built on perf/iphone-58. Reuse shader stages, cancel queued copies, stop idle polling and sample actual draws for 60 fps recovery. Source fixtures pass (284 stage compiles instead of 328 for 164 programs, simulated heavy and light recovery). Bundle syntax, names, founder and pets pass. Phone-profile Weaver replay running, then WebGL and release checks.
+
+### Second phone pass · 2 Jan 2027 · 1.14.100
+
+Gameplay changes in [e13cc18](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/e13cc18b614d47545eb890261b8e472d21bae4cc), including the prior phone branch. Jessie requested both rounds on main. The WebGL loader now shares individual shader stages during a batch, leaves programs independent, skips a pending pair already linked successfully during play and stops the timer when the queue drains. The CPU recovery estimate now excludes polls without a render.
+
+[M] Replayed the same seeded Weaver walk as on 1 Jan, with the same Chromium launcher, iPhone profile, simulated 30 Hz callbacks and suppressed drawing. Both servers reported busy hosts. The earlier profile predates the preload list refresh, so the comparison includes that change. The run lengths and frame samples differ. These are observations, not controlled speed measurements.
+
+| Weaver observation | Before book refresh | 1.14.100 |
+|---|---:|---:|
+| Exact pairs absent from shipped book, out of 90 requests | 47 | 0 |
+| Ready programs taken | 25 | 65 |
+| Programs built on demand | 65 | 25 |
+| Measured post-warm-up frames | 18 | 44 |
+| Frames over 100 ms | 17 | 42 |
+| Median / longest browser time in ms | 461 / 1003 | 321 / 975 |
+| Page errors | 0 | 0 |
+
+The 25 on-demand links include requests made before the book is available and repeat uses. In this replay 34 stage compilations were reused and zero queued pairs cancelled. In the separate full-book fixture with one forced early request, 164 distinct programs used 284 compile calls instead of 328 and one queued duplicate was cancelled. The fixture also checks new work after idle, failed shaders, and recovery with alternating paints and polls.
+
+Reproduce with `TIMING_ONLY=1 node tests/smooth-frame.cjs`, `FROM=weaver WALK=1 SECS=16 node tools/perf/play.cjs`, then `node tools/perf/shader-book.cjs --check /tmp/esmaru-play/iphone-weaver-used.json` and `CHROME=/usr/bin/chromium node tools/perf/shader-book.cjs --link`. The replay still has substantial stalls here. Check garbage collection, plant scattering and character builds on hardware before changing scene detail. No iPhone hardware timing, full mission completion, heat or battery result. Follow-ups remain in #30 and #75.
+
+- 2027-01-02 05:48 UTC · 1.14.100 ready for main. All 164 WebGL links, release tag checks, bundle syntax, timing fixtures, module names, founder and pet tests passed. Claim released.
