@@ -13,12 +13,13 @@ class Group:
         s.mat, s.zone = mat, zone
         s.P, s.N, s.C, s.ST, s.I = [], [], [], [], []      # points, normals, chart number, place in the chart (metres), triangles
         s.UV = []                                           # place in a picture of its own (signs, books), else 0,0
+        s.vl = False                                        # its light is kept in its points, not in the picture of light: pots, clothes, plants, books
 
 class Kit:
     def __init__(s):
         s.groups, s.charts, s.zone, s.sheet = {}, [], 'G', 'hall'
         s.solids, s.floors, s.ramps, s.glass, s.lamps, s.places = [], [], [], [], [], {}
-        s.density = 12.0
+        s.density = 14.0
     def group(s, mat):
         k = (mat, s.zone)
         if k not in s.groups: s.groups[k] = Group(mat, s.zone)
@@ -114,6 +115,18 @@ class Kit:
             for j in range(sides):
                 a, b = q + 1 + j, q + 1 + (j + 1) % sides; n = np.cross(g.P[a] - c, g.P[b] - c); g.I.append((q, a, b) if np.dot(n, d) > 0 else (q, b, a))
 
+    # ---- a thing with a shape of its own (pots, clothes, books, plants): its light is kept in its points
+    def thing(s, P, I, mat, N=None, UV=None, at=(0, 0, 0), turn=0.0, scale=1.0, zone=None):
+        P, I = np.array(P, float) * scale, np.array(I, int).reshape(-1, 3)
+        if N is None:
+            N = np.zeros_like(P); f = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]])
+            for k in range(3): np.add.at(N, I[:, k], f)
+        N = np.array(N, float); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); c, q = math.cos(turn), math.sin(turn); R = np.array([[c, -q, 0], [q, c, 0], [0, 0, 1.]]); P, N = P @ R.T + np.array(at, float), N @ R.T
+        zone = (zone or s.zone) + '*'; k = (mat, zone); n = 1
+        while k in s.groups and len(s.groups[k].P) + len(P) > 64000: n += 1; k = (mat, zone + str(n))
+        if k not in s.groups: s.groups[k] = Group(mat, k[1]); s.groups[k].vl = True
+        g = s.groups[k]; i = len(g.P); m = len(P); g.P += list(P); g.N += list(N); g.C += [0] * m; g.ST += [(0, 0)] * m; g.UV += [tuple(u) for u in UV] if UV is not None else [(0, 0)] * m; g.I += [tuple(t) for t in (I + i).tolist()]
+
     # ---- glass: kept by itself, it is drawn last and lets the light through
     def pane(s, a, b, c, d, kind='case'):
         s.glass.append(([tuple(map(float, q)) for q in (a, b, c, d)], kind, s.zone))
@@ -132,6 +145,63 @@ def flutes(x, y, half, n=5, deep=.045, land=.25, steps=7, sides='snew'):
     side(x - half, y - half, 1, 0, 0, -1, 's' in sides); side(x + half, y - half, 0, 1, 1, 0, 'e' in sides)
     side(x + half, y + half, -1, 0, 0, 1, 'n' in sides); side(x - half, y + half, 0, -1, -1, 0, 'w' in sides)
     return out
+
+def simplify(P, I, cell):
+    """fewer faces: the points of one small cube become one"""
+    P, I = np.array(P, float), np.array(I); _, k, c = np.unique(np.floor(P / cell).astype(int), axis=0, return_inverse=True, return_counts=True); k = k.reshape(-1); Q = np.zeros((len(c), 3))
+    for a in range(3): Q[:, a] = np.bincount(k, P[:, a]) / c
+    T = k[I]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]; return Q, T
+
+def coarser(P, N, I, cell):
+    """the same for what is far away, without a new point: each small cube (and side it looks to) keeps one of its points"""
+    P, N, I = np.array(P, float), np.array(N, float), np.array(I); key = np.concatenate([np.floor(P / cell).astype(int), (np.abs(N) > .5) * np.sign(N).astype(int)], 1); _, f, k = np.unique(key, axis=0, return_index=True, return_inverse=True); T = f[k.reshape(-1)[I]]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]; return np.unique(T, axis=0) if len(T) else T
+
+def lathe(prof, n=40, wob=0.0, seed=1, uvbox=(0, 0, 1, 1)):
+    """a pot, a cup, a foot: an outline turned round. prof: (radius, height) from the middle of the bottom, up the outside, and down the inside. wob: made by hand, never quite round"""
+    r = np.random.default_rng(seed); a = np.linspace(0, 2 * math.pi, n + 1); ph = r.random(4) * 6.28; P, UV, I = [], [], []; L = np.r_[0, np.cumsum([math.hypot(prof[i + 1][0] - prof[i][0], prof[i + 1][1] - prof[i][1]) for i in range(len(prof) - 1)])]; L /= L[-1]
+    for i, (q, z) in enumerate(prof):
+        w = 1 + wob * (np.sin(2 * a + ph[0]) * .6 + np.sin(3 * a + ph[1] + z * 9) * .4); zz = z + wob * .25 * np.sin(a + ph[2]) * q
+        P += list(np.stack([np.cos(a) * q * w, np.sin(a) * q * w, np.broadcast_to(zz, a.shape)], 1)); UV += [(uvbox[0] + (uvbox[2] - uvbox[0]) * t / (2 * math.pi), uvbox[1] + (uvbox[3] - uvbox[1]) * L[i]) for t in a]
+    m = n + 1
+    for i in range(len(prof) - 1):
+        for j in range(n): q = i * m + j; I += [(q, q + 1, q + m + 1), (q, q + m + 1, q + m)]
+    P, I = np.array(P), np.array(I); N = np.zeros_like(P); f = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]])
+    for k in range(3): np.add.at(N, I[:, k], f)
+    for i in range(len(prof)): N[i * m] = N[i * m + n] = N[i * m] + N[i * m + n]                 # the seam closes
+    return P, I, N, UV
+
+def ballmesh(r, n=10):
+    P, I = [], []
+    for i in range(n // 2 + 1):
+        t = math.pi * i / (n // 2)
+        for j in range(n + 1): p = 2 * math.pi * j / n; P.append((r * math.sin(t) * math.cos(p), r * math.sin(t) * math.sin(p), -r * math.cos(t)))
+    m = n + 1
+    for i in range(n // 2):
+        for j in range(n): q = i * m + j; I += [(q, q + 1, q + m + 1), (q, q + m + 1, q + m)]
+    P = np.array(P); return P, np.array(I), P / r
+
+def tube(pts, r, n=8, closed=False):
+    """a cord, a branch, a bone: a round line of changing thickness"""
+    pts = np.array(pts, float); m = len(pts); r = np.broadcast_to(np.array(r, float), (m,)); P, N, I = [], [], []; u = None
+    for i in range(m):
+        d = pts[(i + 1) % m if closed else min(i + 1, m - 1)] - pts[i - 1 if closed else max(i - 1, 0)]; d = d / (np.linalg.norm(d) or 1)
+        if u is None: u = np.cross(d, (0, 0, 1.)) if abs(d[2]) < .9 else np.cross(d, (1., 0, 0))
+        u = u - d * np.dot(u, d); u /= np.linalg.norm(u) or 1; v = np.cross(d, u)
+        for j in range(n + 1): t = 2 * math.pi * j / n; w = u * math.cos(t) + v * math.sin(t); P.append(pts[i] + w * r[i]); N.append(w)
+    k = n + 1
+    for i in range(m if closed else m - 1):
+        for j in range(n): q, o = i * k + j, ((i + 1) % m) * k + j; I += [(q, q + 1, o + 1), (q, o + 1, o)]
+    return np.array(P), np.array(I), np.array(N)
+
+def boxmesh(x0, y0, z0, x1, y1, z1, uv=None):
+    """a small box with sharp edges; uv: where its face to the south (the back of a book) lies in its picture, the other sides take one point of it"""
+    P, N, UV, I = [], [], [], []; F = [((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1), (0, -1, 0)), ((x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (0, 1, 0)), ((x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (-1, 0, 0)), ((x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1), (1, 0, 0)), ((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1), (0, 0, 1)), ((x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0), (0, 0, -1))]
+    for k, f in enumerate(F):
+        q = len(P); P += f[:4]; N += [f[4]] * 4; I += [(q, q + 1, q + 2), (q, q + 2, q + 3)]
+        if uv is None: UV += [(0, 0)] * 4
+        elif k == 0: UV += [(uv[0], uv[1]), (uv[2], uv[1]), (uv[2], uv[3]), (uv[0], uv[3])]
+        else: c = (uv[4], uv[5]) if k == 4 and len(uv) > 4 else ((uv[0] + uv[2]) / 2, uv[1] + (uv[3] - uv[1]) * .06); UV += [c] * 4
+    return P, I, N, UV
 
 def pack(charts, sheets):
     """charts onto pictures. sheets: {name: size}. gives for each chart (sheet, x, y, points a metre along, up) in points"""

@@ -1,0 +1,8 @@
+const fs=require('fs');
+module.exports=async({page,ev})=>{ const O='/tmp/claude-0/s/476766841699/scratchpad/isl/';
+ const r=await page.evaluate(()=>window.__fix111.ev(`(()=>{ try{ const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+  tcGrid112(); const H=new Float32Array((SX+1)*(SZ+1)); for(let z=0;z<=SZ;z++)for(let x=0;x<=SX;x++)H[x+z*(SX+1)]=TC112.hg?TC112.hg[x+z*(SX+1)]:-9;
+  const M=tcMB112(); const sun=M.sun; M.sun=null; const r=tcCityStatic112(M); const V=new Float32Array(M.V);
+  const caves=TC112.caves.map(c=>({id:c.id,mx:c.mx,mz:c.mz,dx:c.dx,dz:c.dz,yaw:c.yaw,g:c.g,kF:c.kF,sea:c.sea,river:!!c.river,closed:!!c.closed,deck:cbNeedsDeck113(c),d:(()=>{try{return cbDeck113(c)}catch(e){return null}})()}));
+  return JSON.stringify({SX,SZ,SEA,seed:SEED,h:b64(H),v:b64(V),u:b64(new Uint8Array(r.U)),caves,keys:Object.keys(r),trees:(r.trees||[]).slice(0,3),nt:(r.trees||[]).length,sites:r.sites,crane:r.crane,lamps:(M.lamps||[]).length,cars:(M.cars||[]).slice(0,2),ncars:(M.cars||[]).length,treesAll:r.trees,lampsAll:M.lamps,carsAll:M.cars,canopies:treeCanopies.map(t=>[t.x,t.y,t.z,t.r||0])}); }catch(e){return 'ERR '+e.stack} })()`));
+ if(r.startsWith('ERR'))return r; const j=JSON.parse(r); fs.writeFileSync(O+'h.f32',Buffer.from(j.h,'base64')); fs.writeFileSync(O+'city.f32',Buffer.from(j.v,'base64')); fs.writeFileSync(O+'u.u8',Buffer.from(j.u,'base64')); delete j.h; delete j.v; delete j.u; fs.writeFileSync(O+'isl.json',JSON.stringify(j)); delete j.treesAll; delete j.lampsAll; delete j.carsAll; delete j.canopies; return JSON.stringify(j); };

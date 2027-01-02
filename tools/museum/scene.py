@@ -20,6 +20,10 @@ MATS = {
  'frame':   dict(c=(.045, .038, .032), r=.45, metal=.4), 'walnut': dict(c=(.13, .068, .036), r=.45, tex='walnut', m=1.2), 'panel': dict(c=(.07, .05, .038), r=.55, tex='walnut', m=1.2),
  'soil':    dict(c=(.06, .042, .03), r=1), 'velvet': dict(c=(.012, .05, .045), r=.95), 'linen': dict(c=(.52, .46, .37), r=.95),
  'emit':    dict(c=(1, .86, .68), r=1, emit=14),
+ 'case':    dict(c=(.085, .066, .052), r=.38, metal=.55), 'letter': dict(c=(.17, .105, .055), r=.36, metal=.8), 'rail': dict(c=(.56, .56, .56), r=.28, metal=1), 'mirror': dict(c=(.92, .93, .92), r=.02, metal=1),
+ 'rock':    dict(c=(.50, .43, .345), r=.8, tex='flute', m=1.6), 'pots': dict(c=(.66, .63, .58), r=.55), 'ink': dict(c=(.05, .045, .04), r=.7),
+ # these take their colour from a picture of their own (pictures.py)
+ 'dress': dict(c=(.16, .09, .05), r=.82, own='dress'), 'things': dict(c=(.3, .2, .12), r=.55, own='things'), 'pot': dict(c=(.25, .10, .05), r=.52, own='things'), 'seat': dict(c=(.2, .16, .12), r=.6, own='things'), 'leaf': dict(c=(.06, .12, .025), r=.5, own='things'), 'books': dict(c=(.12, .09, .07), r=.62, own='books'), 'signs': dict(c=(.7, .68, .62), r=.5, own='signs'),
 }
 
 def image(name, kind):
@@ -30,6 +34,9 @@ def material(name):
     d = MATS.get(name) or dict(c=(.5, .5, .5), r=.6); m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']
     b.inputs['Base Color'].default_value = (*d['c'], 1); b.inputs['Roughness'].default_value = d['r']; b.inputs['Metallic'].default_value = d.get('metal', 0)
     if d.get('emit'): b.inputs['Emission Color'].default_value = (*d['c'], 1); b.inputs['Emission Strength'].default_value = d['emit']
+    own = os.path.join(TEX, f"{d.get('own')}.png")
+    if d.get('own') and TEX and os.path.exists(own):
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(own, check_existing=True); u = N.new('ShaderNodeUVMap'); u.uv_map = 'U'; L.new(u.outputs[0], t.inputs[0]); L.new(t.outputs['Color'], b.inputs['Base Color'])
     if d.get('tex') and image(d['tex'], 'col'):
         u = N.new('ShaderNodeUVMap'); u.uv_map = 'W'; s = N.new('ShaderNodeVectorMath'); s.operation = 'SCALE'; s.inputs['Scale'].default_value = 1 / d['m']; L.new(u.outputs[0], s.inputs[0])
         t = N.new('ShaderNodeTexImage'); t.image = image(d['tex'], 'col'); L.new(s.outputs[0], t.inputs[0]); mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
@@ -61,15 +68,20 @@ def sky(s, strength=1.0):
 
 def put(K, s, glass=True, where=None, lampk=1.0):
     """every group of faces as one object. where: the packed light map places"""
-    obs = []
+    obs = []; many = []
     for (mat, zone), g in K.groups.items():
         P, N, I = np.array(g.P, float), np.array(g.N, float), np.array(g.I); uv = {'W': world_uv(P, N)}
+        if MATS.get(mat, {}).get('own'): U = np.array(g.UV, float); uv['U'] = np.stack([U[:, 0], 1 - U[:, 1]], 1)
+        if where and g.vl: many.append((mat, P, N, I)); continue
         if where:
             lm = np.zeros((len(P), 2)); ST, C = np.array(g.ST, float), g.C
-            sheets = set()
-            for i, c in enumerate(C): w = where[c]; lm[i] = ((w[1] + ST[i, 0] * w[3]), (w[2] + ST[i, 1] * w[4])); sheets.add(w[0])
-            uv['LM'] = lm; g.sheets = sheets; g.lm = lm
+            for i, c in enumerate(C): w = where[c]; lm[i] = ((w[1] + ST[i, 0] * w[3]), (w[2] + ST[i, 1] * w[4]))
+            uv['LM'] = lm
         obs.append(mesh(f'{mat}|{zone}', P, I, N, uv, material(mat)))
+    if many:                                                                                        # all the small things as one, their points in the order of the groups: bake.py reads their light from it
+        me = bpy.data.meshes.new('things'); o = np.cumsum([0] + [len(m[1]) for m in many]); me.from_pydata(np.concatenate([m[1] for m in many]).tolist(), [], np.concatenate([m[3] + k for m, k in zip(many, o)]).tolist()); names = sorted({m[0] for m in many})
+        for n in names: me.materials.append(material(n))
+        me.polygons.foreach_set('material_index', np.concatenate([np.full(len(m[3]), names.index(m[0])) for m in many])); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices(np.concatenate([m[2] for m in many]).tolist()); ob = bpy.data.objects.new('things', me); s.collection.objects.link(ob)
     if glass:
         for kind in ('window', 'door', 'guard', 'case'):
             Q = [q for q, k, z in K.glass if k == kind]

@@ -178,7 +178,7 @@ def portal(K, p, q, z):
     K.box(p - .0, f - .14, z + CLEAR + .1, q + .0, f, z + CLEAR + .5, 'stone', skip='n', dens=14); K.box(p, f - .07, z + CLEAR - .08, q, f, z + CLEAR + .1, 'stone', skip='nu', dens=14)   # two steps of a cornice
     for i in range(5): K.lamps.append(('can', x0 + .9 + i * (x1 - x0 - 1.8) / 4, -.24, z + h, 60)); K.lamps.append(('can', x0 + .9 + i * (x1 - x0 - 1.8) / 4, .5, z + h, 40))
     # the track and the two fixed panes; the two that slide are made by the game (they move), and stand closed in the light map
-    K.box(x0, y - .06, z + h - .1, x1, y + .06, z + h, 'frame', skip='u', dens=6); K.box(x0, y - .05, z, x1, y + .05, z + .012, 'steel', skip='d', dens=6)
+    K.box(x0, y - .06, z + h - .1, x1, y + .06, z + h, 'frame', skip='u', dens=6); K.box(x0, y - .016, z, x1, y + .016, z + .004, 'steel', skip='d', dens=6)
     w = PORTAL['leaf']
     for a, b in ((x0, x0 + w), (x1 - w, x1)):
         K.box(a, y + .012, z + .012, b, y + .045, z + .1, 'steel', dens=6); K.pane((a + .01, y + .03, z + .1), (b - .01, y + .03, z + .1), (b - .01, y + .03, z + h - .1), (a + .01, y + .03, z + h - .1), 'door'); K.solid(a, y - .05, z, b, y + .09, z + h, 'window')

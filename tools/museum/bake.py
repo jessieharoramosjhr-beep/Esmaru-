@@ -5,7 +5,7 @@ an edge). `probe` is the light in the air, for people: small cubes every two met
 Long work: run it in the background, and one sheet by itself when only that changed."""
 import sys, os, json, time, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy
-import scene, building
+import scene, building, exhibits
 from geo import Kit, pack
 SHEETS = {'hall': 2048, 'floor': 2048}
 PSTEP = 2.0
@@ -22,7 +22,7 @@ def probes(K):
 
 def main(out, n=32, *only):
     os.makedirs(out, exist_ok=True); n = int(n); s = scene.fresh(n); s.cycles.use_denoising = False; s.render.bake.margin = 0; K = building.build(); where, used = pack(K.charts, SHEETS); print('scale', used, flush=True)
-    for d in scene.MATS.values(): d.update(metal=0, r=1, tex=None)                         # plain colours: the light does not need the grain
+    for d in scene.MATS.values(): d.update(metal=0, r=1, tex=None, own=None)                         # plain colours: the light does not need the grain
     scene.put(K, s, glass=False, where=where); scene.sky(s); scene.ground(s); obs = [o for o in s.collection.objects if '|' in o.name]
     for o in obs: o.select_set(False)
     def run(name, ob, size):
@@ -39,6 +39,9 @@ def main(out, n=32, *only):
             l = o.data.uv_layers['LM']; uv = np.empty(len(l.data) * 2, np.float32); l.data.foreach_get('uv', uv); l.data.foreach_set('uv', uv / size); o.data.uv_layers.active = l; l.active_render = True; o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]; bpy.ops.object.join(); ob = bpy.context.view_layer.objects.active; ob.name = 'sheet ' + name; ob.data.uv_layers.active = ob.data.uv_layers['LM']
         if not only or name in only: run(name, ob, size)
+    if (not only or 'things' in only) and 'things' in bpy.data.objects:
+        ob = bpy.data.objects['things']; me = ob.data; L = me.color_attributes.new('L', 'FLOAT_COLOR', 'POINT'); me.color_attributes.active_color = L; bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; s.cycles.samples = n * 3; t0 = time.time()
+        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, target='VERTEX_COLORS'); a = np.empty(len(me.vertices) * 4, np.float32); me.color_attributes['L'].data.foreach_get('color', a); np.save(f'{out}/things.npy', a.reshape(-1, 4)); print('baked things', len(me.vertices), '%.0f s' % (time.time() - t0), flush=True)
     if not only or 'probe' in only:
         L = probes(K); V, F, UV = [], [], []; W = 96 * 2; e = .06; D = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
         for i, c in enumerate(L):
