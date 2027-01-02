@@ -20,6 +20,10 @@ and the scripts U32 Please Do Not Touch and U33 1217. Research filled only what 
 ## The signs
 - **[J]** X01.02 to X01.17 word for word. **[G]** The others say only what a thing is and that it is ancient: *Vasija antigua / Ancient vessel*, *Herramientas antiguas de hueso / Ancient bone tools*, *Adornos antiguos / Ancient ornaments*, *Piedra antigua tallada / Ancient carved stone*, *Vestido antiguo. Hoja de palma / Ancient dress. Palm leaf*, *Vestido antiguo. Piel de cabra y palma / Ancient dress. Goatskin and palm*. They wait for Jessie's read.
 
+## The number and the bump
+- **Ink in skin.** Tattoo pigment is put into the papillary (upper) layer of the dermis, and what lies deeper reflects relatively more blue than red, so it looks cooler ([Cosmetics 2024, permanent make-up](https://www.mdpi.com/2079-9284/11/5/160)). With the years it goes duller, bluer and softer at the edge ([Medscape, tattoos](https://www.emedicine.com/derm/topic563.htm)). **[S]**, from search summaries of both pages. So: fresh, sharp, almost black with a little blue-grey. **[G]**
+- **The bump.** Chips for pets are usually 11 to 13 mm long and 2 mm thick, in a glass tube ([Wikipedia, microchip implant](https://www.wikipedia.com/wiki/Chipped)); makers sell 2.12 x 12 mm and thinner ones down to 1.25 mm ([Avery Dennison](https://rfid.averydennison.com/en/home/industry-segments/industrial/animal-identification/intrace.html)). **[S]**, from search summaries. The script says a grain of barley. No source with plain measurements of one was found; the game takes 9 x 4 mm. **[G]** What it is, nobody in the game ever says.
+
 ## Gaps
 - Not found: a real museum's rule for how dress forms without heads are sized; ours are her own body.
 - The mark is the one in Jessie's picture (three strokes in a ring) until Jessie chooses. It is close to a car maker's sign and to a rune that was misused in the 1930s and 40s; a shape of the island's own would be safer.
