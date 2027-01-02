@@ -595,3 +595,5 @@ For each device, play the same route in the same build, cold and after ten minut
 - 23:40 UTC · Review only on `perf/iphone-58`. Automatic approval review blocked the production push because the remaining hardware and mission checks are open and release permission was not explicit. No new gameplay deployed. Verify #30 and #75, obtain release approval and integrate the branch after checking current main.
 
 - 2027-01-02 05:40 UTC · Second round authorized for main on 2 Jan. Recheck repeated shader compilation in Weaver and phone workload, then retest, release both rounds and verify the push. Device QA remains #30.
+
+- 2027-01-02 05:43 UTC · 1.14.100 built on perf/iphone-58. Reuse shader stages, cancel queued copies, stop idle polling and sample actual draws for 60 fps recovery. Source fixtures pass (284 stage compiles instead of 328 for 164 programs, simulated heavy and light recovery). Bundle syntax, names, founder and pets pass. Phone-profile Weaver replay running, then WebGL and release checks.

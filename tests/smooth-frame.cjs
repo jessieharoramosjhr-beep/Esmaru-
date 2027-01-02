@@ -8,6 +8,24 @@ function phoneTiming() {
   const vm = require('node:vm'), assert = require('node:assert/strict');
   const source = fs.readFileSync(path.join(__dirname, '../source/main/055zzc-smooth-frame.js'), 'utf8');
   const controller = source.slice(source.indexOf('(function ()'), source.indexOf('  /* perfApply sets'));
+  // Half the callbacks poll buttons. A 20 ms draw still costs 20 ms.
+  const paced = vm.createContext({});
+  vm.runInContext(`let window={devicePixelRatio:3},navigator={userAgent:'iPhone'},S={phone1202:true},
+    DR={level:2},running=true,inMenu=false,HH={},lisunaOpening={},cv={},innerWidth=844,innerHeight=390,
+    rScale,resize=()=>{},perfApply=()=>{},perfTick=()=>{},clock=0,performance={now:()=>clock},frame0Stub,frame=()=>frame0Stub();
+    ${controller}
+    let drawMs=20;
+    // Stand in for the render wrapper installed later in the module.
+    frame0Stub = () => { if (Z.frame%2===0) { drew=true; clock+=drawMs; perfTick(1/30); } };
+    resize(); Z.pace30=true;
+    for(let n=1;n<=1920;n++) frame(n*1000/60);
+    globalThis.afterHeavy=Z.pace30;
+    drawMs=7;
+    for(let n=1921;n<=2040;n++) frame(n*1000/60);
+    globalThis.afterLight=Z.pace30;
+  })();`, paced);
+  assert.equal(paced.afterHeavy,true);
+  assert.equal(paced.afterLight,false);
   for (const fps of [60, 45, 40, 39, 38, 36, 30]) {
     const context = vm.createContext({ fps });
     vm.runInContext(`let window={devicePixelRatio:3},navigator={userAgent:'iPhone'}, S={phone1202:true,quality:1},
@@ -90,6 +108,48 @@ function phoneWork() {
   console.log('PASS phone save reuse and invalidation, cold meshes, crowd order, leaf uploads and painted frames');
 }
 phoneWork();
+// Exercise the real queue and shipped texts. The WebGL --link test separately
+// checks each pair on a real context. Count API calls here, independent of speed.
+function shaderWork() {
+  const vm = require('node:vm'), assert = require('node:assert/strict');
+  const book = require('../game/story/shader-book.json');
+  const pairs = book.pairs.map(pair=>pair.map(i=>book.text[i]));
+  let timer = null, compiles = 0, links = 0, checks = 0;
+  const gl = {
+    VERTEX_SHADER:1, FRAGMENT_SHADER:2, LINK_STATUS:3, COMPILE_STATUS:4,
+    getExtension:()=>null, createProgram:()=>({shaders:[]}), createShader:type=>({type}),
+    shaderSource:(shader,src)=>{shader.src=src;}, compileShader:()=>compiles++,
+    attachShader:(p,s)=>p.shaders.push(s), linkProgram:()=>links++,
+    getProgramParameter:(p,type)=>type===3 ? p.shaders.every(s=>s.src!=='invalid') : 0,
+    getAttachedShaders:p=>p.shaders, getShaderParameter:s=>{checks++;return s.src!=='invalid';},
+    getShaderInfoLog:()=> 'bad shader', getProgramInfoLog:()=> '', deleteProgram:()=>{}
+  };
+  const context = vm.createContext({location:{search:''},performance,document:{getElementById:()=>null},
+    fetch:()=>new Promise(()=>{}),setInterval:fn=>{assert.equal(timer,null);timer=fn;return 1;},
+    clearInterval:()=>{timer=null;},setTimeout:()=>1});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../source/main/000-b-shader-book.js'),'utf8'),context);
+  const a = context.SHADE16;
+  a.start(gl);
+  assert.equal(a.add(pairs),pairs.length);
+  const drain = () => { for(let i=0;timer && i<200;i++) timer(); assert.equal(timer,null); assert.equal(a.left(),0); };
+  // Ask before the first warm-up tick. No second build when that pair comes up.
+  const first = a.cold(...pairs[0]);
+  drain();
+  assert.equal(links,pairs.length);
+  assert.equal(a.stats.cancelled,1);
+  const expected = new Set(pairs.map(p=>p[0])).size + new Set(pairs.map(p=>p[1])).size;
+  assert.equal(compiles,expected);
+  assert.equal(checks,0);
+  const programs = new Set([first.p]);
+  for (const pair of pairs.slice(1)) programs.add(a.take(...pair).p);
+  assert.equal(programs.size,pairs.length);
+  assert.equal(a.pool.size,0);
+  console.log('PASS',links,'distinct programs,',compiles,'shader compiles vs',links*2,'without stage reuse');
+  a.add([['late v','late f']]); drain();
+  assert.ok(a.take('late v','late f').p);
+  assert.throws(()=>a.cold('invalid','ok'),/bad shader/);
+}
+shaderWork();
 if (process.env.TIMING_ONLY === '1') process.exit(0);
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

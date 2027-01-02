@@ -50,6 +50,9 @@
   function setScale(v) { v = q05(Math.max(minScale(), Math.min(maxScale(), v))); if (v === Z.s) return false; Z.s = v; scaleCanvas(); return true; }
 
   /* the frame clock: real interval between frames and the CPU time of each frame */
+  // While pacing at 30, intervening button polls can cost almost nothing.
+  // Only a draw tells us whether there is headroom to retry 60.
+  let drew = false;
   const frame0 = frame;
   frame = function (ts) {
     const t0 = performance.now();
@@ -63,8 +66,9 @@
       if(dt>0)perfTick(dt);
       Z.openAt=ts;
     }else Z.openAt=0;
+    drew = false;
     frame0.call(this, ts);
-    Z.work = Z.work * .9 + (performance.now() - t0) * .1;
+    if (drew) Z.work = Z.work * .9 + (performance.now() - t0) * .1;
   };
   /* phones: 60 fps unless the floor cannot hold 40 */
   if (window.EsmaruPerf131) { const acc0 = EsmaruPerf131.acceptFrame;
@@ -177,6 +181,7 @@
   }
   const render0 = render;
   render = function () {
+    drew = true;
     if(Z.pendingResize){Z.pendingResize=false;resize()}
     if (!on() || !running) return render0.apply(this, arguments);
     blendIn();

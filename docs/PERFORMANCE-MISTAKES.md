@@ -269,3 +269,9 @@ Add it to the section it belongs to, in this form: what was wrong (with the numb
 [M] Weaver on the 1 Jan source profile requested 90 shader pairs. The shipped book lacked 47 of those requests. Shader status queries took 60.8% of sampled time on the busy software renderer, including animal programs. A shader that changes indirectly through a shared lighting helper can also invalidate the book. Check the actual pairs with `tools/perf/shader-book.cjs --check`, renew existing variants before adding new pairs, then compile and link every pair. Coverage does not guarantee a program finishes warming before its first draw.
 
 `CHROME=/usr/bin/chromium node tools/perf/shader-book.cjs --link` checks all pairs, including variants outside the current mission. Five old pairs were already invalid when tried verbatim. Keep invalid pairs out of the preload list. Check other browser implementations on device too.
+
+## Shader work and the recovery clock (58, 2 Jan 2027)
+
+[M] The shipping list held 164 program pairs but only 284 distinct vertex and fragment stages. Link each program independently so uniforms and disposal remain local. Reuse stages within a warm-up batch only. If a pair is needed before the queue reaches it, cancel the queued build after successful on-demand linking. Stop polling when the queue drains and restart on new work. Check link status first and query individual compile errors only on failure. [S] [WebGL best practices on shader compilation](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices#compile_shaders_and_link_programs_in_parallel).
+
+[M] A 30 fps phone may still receive 60 callbacks. Counting a skipped draw as cheap CPU work made a 20 ms draw appear to fit the 12 ms recovery threshold. Only update the recovery estimate on a draw. Keep input polling independent. Test alternating callbacks, then drop the simulated draw cost to 7 ms to check recovery.
