@@ -593,3 +593,5 @@ For each device, play the same route in the same build, cold and after ten minut
 - 2027-01-01 23:40 UTC · 1.14.99 at 49f019c · WebGL 164/164 links passed, 0 of 90 Weaver requests missing. Release build with esbuild 0.25.12, bundle syntax, timing and workload fixtures, name, founder and pet checks passed. No post-refresh mission timing. Review on devices (#30) and repeat #75, including Rescue and Hunt. Claim released.
 
 - 23:40 UTC · Review only on `perf/iphone-58`. Automatic approval review blocked the production push because the remaining hardware and mission checks are open and release permission was not explicit. No new gameplay deployed. Verify #30 and #75, obtain release approval and integrate the branch after checking current main.
+
+- 2027-01-02 05:40 UTC · Second round authorized for main on 2 Jan. Recheck repeated shader compilation in Weaver and phone workload, then retest, release both rounds and verify the push. Device QA remains #30.
