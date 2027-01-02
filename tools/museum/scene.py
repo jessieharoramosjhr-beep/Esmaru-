@@ -21,7 +21,7 @@ MATS = {
  'soil':    dict(c=(.06, .042, .03), r=1), 'velvet': dict(c=(.012, .05, .045), r=.95), 'linen': dict(c=(.52, .46, .37), r=.95),
  'emit':    dict(c=(1, .86, .68), r=1, emit=14),
  'case':    dict(c=(.085, .066, .052), r=.38, metal=.55), 'letter': dict(c=(.17, .105, .055), r=.36, metal=.8), 'rail': dict(c=(.56, .56, .56), r=.28, metal=1), 'mirror': dict(c=(.92, .93, .92), r=.02, metal=1),
- 'rock':    dict(c=(.50, .43, .345), r=.8, tex='flute', m=1.6), 'pots': dict(c=(.66, .63, .58), r=.55), 'ink': dict(c=(.05, .045, .04), r=.7),
+ 'rock':    dict(c=(.50, .43, .345), r=.8, tex='flute', m=1.6), 'water16': dict(c=(.02, .085, .105), r=.12), 'basalt': dict(c=(.10, .095, .09), r=.86, own='things'), 'pots': dict(c=(.66, .63, .58), r=.55), 'ink': dict(c=(.05, .045, .04), r=.7),
  # these take their colour from a picture of their own (pictures.py)
  'dress': dict(c=(.16, .09, .05), r=.82, own='dress'), 'things': dict(c=(.3, .2, .12), r=.55, own='things'), 'pot': dict(c=(.25, .10, .05), r=.52, own='things'), 'seat': dict(c=(.2, .16, .12), r=.6, own='things'), 'leaf': dict(c=(.06, .12, .025), r=.5, own='things'), 'books': dict(c=(.12, .09, .07), r=.62, own='books'), 'signs': dict(c=(.7, .68, .62), r=.5, own='signs'),
 }

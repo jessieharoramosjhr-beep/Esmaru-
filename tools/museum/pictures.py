@@ -18,7 +18,7 @@ SIGNS = {
  'mill': ('Por favor, no tocar.', 'Please do not touch.'),                                                                                      # X01.16
  'amulet': ('Amuleto antiguo, para la suerte. Hallado en una tumba cristiana.', 'Ancient amulet, for luck. Found in a Christian grave.'),       # X01.17
  'palm': ('Vestido antiguo. Hoja de palma.', 'Ancient dress. Palm leaf.'), 'hide': ('Vestido antiguo. Piel de cabra y palma.', 'Ancient dress. Goatskin and palm.'),
- 'pot': ('Vasija antigua.', 'Ancient vessel.'), 'tools': ('Herramientas antiguas de hueso.', 'Ancient bone tools.'), 'beads': ('Adornos antiguos.', 'Ancient ornaments.'), 'rock': ('Piedra antigua tallada.', 'Ancient carved stone.'),
+ 'pot': ('Vasija antigua.', 'Ancient vessel.'), 'tools': ('Herramientas antiguas de hueso.', 'Ancient bone tools.'), 'beads': ('Adornos antiguos.', 'Ancient ornaments.'), 'rock': ('Piedra antigua tallada.', 'Ancient carved stone.'), 'island': ('La isla antigua.', 'The ancient island.'),
 }
 WORDS = {'luck': ('Suerte', 'Luck'), 'tickets': ('Entradas', 'Tickets'), 'security': ('Seguridad', 'Security'), 'staff': ('Solo personal', 'Staff only')}
 CC0 = {'chair': ('chair.lounge-midcentury.0', 512), 'coffee': ('table.coffee-round.0', 512), 'side': ('table.side-tall.0', 256), 'armchair': ('chair.arm-classic.0', 512), 'sofa': ('sofa.two-seat.0', 512)}
@@ -46,6 +46,22 @@ def clay(n, col, seed, band=False, smoke=False):
                 else: d.line([(x + k * .2, y0), (x + k * .2, y1)], fill=(58, 30, 20), width=3); d.line([(x + k * .6, y0), (x + k * .6, y1)], fill=(58, 30, 20), width=3)
     return p
 
+def basalt(n, seed, col=(92, 86, 80), holes=.5, lichen=.5):
+    """grey-brown basalt: full of small gas holes, rust in the cracks, a little pale lichen"""
+    a, b, c, d = noise(n, 3, seed), noise(n, 14, seed + 1), noise(n, 60, seed + 2, 2), noise(n, 5, seed + 3); im = np.array(col, float)[None, None] * (1 + a * .09 + b * .07 + c * .06)[..., None]; h = (c * .7 + noise(n, 34, seed + 4, 2) * .7 - 1.15).clip(0, .6) * holes; im *= (1 - h * 1.3)[..., None]; r = (b - 1.1).clip(0, 1)[..., None] * .35; im = im * (1 - r) + np.array((112, 74, 48)) * r; l = ((d * .6 + b * .6 - 1.35) * 2).clip(0, 1)[..., None] * lichen; im = im * (1 - l) + np.array((150, 148, 128)) * l; return Image.fromarray(im.clip(0, 255).astype(np.uint8))
+def rush(n, seed):
+    """a plaited mat: flat strands over and under, two by two"""
+    r = np.random.default_rng(seed); k = 16; c = n // k; y, x = np.mgrid[0:n, 0:n]; i, j = x // c, y // c; over = (i + j) % 2 == 0; u = np.where(over, (y % c) / c, (x % c) / c); v = np.where(over, (x % c) / c, (y % c) / c); t = np.where(over, r.random((k + 1, 1))[j, 0], r.random((1, k + 1))[0, i]); s = (np.sin(u * math.pi) ** .45) * (.62 + .38 * np.sin(v * math.pi) ** .5) * (1 + .10 * np.sin(u * 40 + t * 9)) * (.82 + .3 * t) * (1 + .05 * noise(n, 30, seed, 2)); return Image.fromarray((np.array((150, 122, 80))[None, None] * s[..., None]).clip(0, 255).astype(np.uint8))
+def earth(n, seed, col=(112, 84, 60)):
+    a, b, c = noise(n, 3, seed), noise(n, 18, seed + 1), noise(n, 80, seed + 2, 1); im = np.array(col, float)[None, None] * (1 + a * .08 + b * .07 + c * .07)[..., None]; p = (c - 1.9).clip(0, 1)[..., None] * .5; im = im * (1 - p) + np.array((150, 130, 104)) * p; return Image.fromarray(im.clip(0, 255).astype(np.uint8))
+def goat(n, seed):
+    """a goat's coat: short hair all one way, white with brown"""
+    h = noise(n, 60, seed, 2, ay=.12); a = noise(n, 2, seed + 1); t = (a * 1.6 + h * .25).clip(0, 1)[..., None]; im = np.array((206, 190, 162)) * (1 - t) + np.array((104, 64, 40)) * t; return Image.fromarray((im * (1 + h * .10)[..., None]).clip(0, 255).astype(np.uint8))
+def grains(n, seed):
+    """roasted barley, seen from above"""
+    r = np.random.default_rng(seed); p = Image.new('RGB', (n, n), (70, 44, 24)); d = ImageDraw.Draw(p)
+    for _ in range(n * 5): x, y, a = r.random() * n, r.random() * n, r.random() * 3.14; l = n / 26; k = r.uniform(.7, 1.15); dx, dy = math.cos(a) * l / 2, math.sin(a) * l / 2; d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=tuple(int(q * k) for q in (168, 116, 64)), width=max(2, int(l * .42))); d.line([(x - dx * .7, y - dy * .7), (x + dx * .7, y + dy * .7)], fill=tuple(int(q * k) for q in (122, 78, 40)), width=1)
+    return p
 def sheet(out, name, size, items):
     """items: [(key, picture)] laid out as they come, row by row, the tall ones first"""
     im = Image.new('RGB', size, (90, 80, 70)); x = y = h = 0
@@ -93,6 +109,7 @@ def main(out, cc0):
     d.save(f'{out}/dress.png')
     L = [(k, Image.open(f'{cc0}/{f}.col.png').convert('RGB').resize((n, n), Image.LANCZOS)) for k, (f, n) in CC0.items()]
     L += [('clay', clay(512, (132, 74, 48), 3, smoke=True)), ('clayb', clay(512, (146, 84, 52), 11, True, True)), ('bone', clay(256, (206, 190, 156), 21)), ('shell', clay(256, (222, 210, 192), 31)), ('bead', clay(128, (112, 40, 26), 41)), ('gold', Image.new('RGB', (64, 64), (196, 150, 70))), ('cord', clay(128, (74, 50, 34), 51)), ('steel', Image.new('RGB', (64, 64), (150, 150, 152))), ('green', clay(256, (28, 66, 58), 61)), ('leaf', clay(256, (58, 92, 34), 71)), ('leaf2', clay(256, (92, 118, 46), 81)), ('bark', clay(256, (98, 76, 54), 91)), ('paper', clay(64, (206, 196, 176), 101)), ('red', clay(128, (150, 34, 30), 111)), ('darkhide', clay(512, (70, 44, 31), 121)), ('skin', clay(128, (150, 104, 78), 131))]
+    L += [('basalt', basalt(512, 101)), ('mill', basalt(512, 131, (104, 98, 92), .9, 0)), ('rush', rush(512, 141)), ('earth', earth(512, 151)), ('goat', goat(256, 161)), ('grain16', grains(256, 171)), ('ash', earth(256, 181, (96, 92, 88)))]
     sheet(out, 'things', (2048, 2048), L); sheet(out, 'signs', (2048, 2048), [(f'sign-{k}', sign(*v)) for k, v in SIGNS.items()] + [(f'word-{k}', word(*v)) for k, v in WORDS.items()])
     b, n = books(); b.save(f'{out}/books.png'); BOX['books'] = n; json.dump(BOX, open(f'{out}/box.json', 'w'))
     print(n, 'books', len(BOX), 'places')

@@ -12,7 +12,7 @@ def box(k): return BOX.get(k, (0, 0, 1, 1))
 def into(uv, k): b = box(k); uv = np.array(uv, float); return np.stack([b[0] + uv[:, 0] * (b[2] - b[0]), b[1] + uv[:, 1] * (b[3] - b[1])], 1)
 def one(k, n): b = box(k); return np.tile([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], (n, 1))
 def fold(uv): uv = np.abs(np.mod(np.array(uv, float), 2)); return np.where(uv > 1, 2 - uv, uv)       # a picture that goes back and forth, without an edge
-def plan(P): P = np.array(P, float); return np.stack([P[:, 0], -P[:, 2], P[:, 1]], 1)                 # from the game's measures (up is y) to the plan's; a person faces south
+def plan(P): P = np.array(P, float); return np.stack([-P[:, 0], P[:, 2], P[:, 1]], 1)                 # from the game's measures (up is y, a person looks to -z) to the plan's; a person faces south
 def noise3(P, f, seed, oct=4):
     r = np.random.default_rng(seed); o = 0; a = 1
     for _ in range(oct):
@@ -73,7 +73,7 @@ def cape(K, x, y, z, turn, lift=.12):
             w = .075 + (.205 - .075) * s + .085 * max(0, v - .2); d = .070 + (.115 - .070) * s + .10 * max(0, v - .2); g = max(0, v - .14); f = g * (.030 * math.sin(a * 7 + 1.2 * math.sin(a * 2)) + .020 * math.sin(a * 13 + 2)) + g * g * .02 * math.sin(a * 5 - 1)
             hem = .05 * math.sin(a * 2.3 + 1) + .018 * math.sin(a * 9) + .008 * math.sin(a * 23); q = (w + f, d + f); sh = 0 if v < .14 else .0; y0 = h - max(0, v - .75) * hem * 2; drop = -.045 * s * abs(math.sin(a)) * (1 if v < .5 else 1)
             P.append((math.sin(a) * q[0], y0 + drop, -math.cos(a) * q[1] * (-1 if False else 1) + .0)); UV.append((a * .55, v * 1.35))
-    P = np.array(P); P[:, 2] *= 1; I = []
+    P = np.array(P) * (-1, 1, -1); I = []
     for j in range(m - 1):
         for i in range(n - 1): q = j * n + i; I += [(q, q + 1, q + n + 1), (q, q + n + 1, q + n)]
     I = np.array(I); N = np.zeros_like(P); f = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]])
@@ -86,7 +86,7 @@ def cape(K, x, y, z, turn, lift=.12):
         k = int((a + 2.62) / 5.24 * (n - 1))
         for j in range(4, m - 1, 2):
             p = P[j * n + k] + N[j * n + k] * .003; q = P[j * n + k + 2] + N[j * n + k + 2] * .003 + (0, -.008, 0); t, i, nn = tube([p, (p + q) / 2 + N[j * n + k] * .002, q], .0016, 4); K.thing(plan(t), i, 'things', plan(nn), one('bone', len(t)), at=at, turn=turn)
-    p, q = P[3 * n], P[3 * n + n - 1]; t, i, nn = tube([p, (p * .6 + q * .4) + (0, -.02, .03), (p * .4 + q * .6) + (0, -.02, .03), q], .004, 6); K.thing(plan(t), i, 'things', plan(nn), one('cord', len(t)), at=at, turn=turn)
+    p, q = P[3 * n], P[3 * n + n - 1]; t, i, nn = tube([p, (p * .6 + q * .4) + (0, -.02, -.03), (p * .4 + q * .6) + (0, -.02, -.03), q], .004, 6); K.thing(plan(t), i, 'things', plan(nn), one('cord', len(t)), at=at, turn=turn)
     P, N, T = bust(); K.thing(plan(P * (1.05, 1.03, 1.05)), T, 'linen', plan(N), at=at, turn=turn); p, i, n = tube([(0, 0, .03), (0, 0, .75 + lift)], .018, 10); K.thing(p, i, 'steel', n, at=(x, y, z)); p, i, n, _ = lathe([(0, 0), (.19, 0), (.19, .012), (.17, .02), (.03, .03), (.018, .05)], 32); K.thing(p, i, 'steel', n, at=(x, y, z))
 
 # ------------------------------------------------------------------------------------------------ small things
@@ -250,7 +250,7 @@ def desk(K, x0, y0, x1, y1, z, key, h=1.08):
     for x in (x0 + 1.0, x0 + 2.6): K.box(x, y0 + .35, z + h, x + .22, y0 + .55, z + h + .012, 'frame', dens=8); K.box(x - .15, y0 + .44, z + h + .09, x + .37, y0 + .462, z + h + .42, 'frame', dens=8); K.box(x + .1, y0 + .44, z + h, x + .13, y0 + .46, z + h + .12, 'frame', dens=6)
 
 def words(K, text, x, y, z, size, turn=0.0, mat='ink', face='inter-latin-600-normal', deep=.004, mid=True, space=0.0):
-    import letters; P, I, N, w = letters.words(text, face, size, space, deep, 4 if size < .2 else 6, mid); K.thing(P, I, mat, N, at=(x, y, z), turn=turn); return w
+    import letters; P, I, N, w = letters.words(text, face, size, space, deep, 2 if size < .12 else 3 if size < .2 else 5, mid); K.thing(P, I, mat, N, at=(x, y, z), turn=turn); return w
 
 # ------------------------------------------------------------------------------------------------ where everything stands
 def porch(K):
@@ -302,7 +302,13 @@ def boards(K):
     """X01.02 and X01.03, in big letters. They stand on the edge of the floor above the first room, towards whoever comes in from the porch, and by the city doors"""
     K.zone = 'L2'; e = B.VOID; y = e[3] - .125
     K.zone = 'words'
-    words(K, 'EL PUEBLO DESAPARECIDO', 24, y, 12 - .50, .34, 0, 'letter', 'cinzel-latin-600-normal', .02, space=.06); words(K, 'THE VANISHED PEOPLE', 24, y, 6 - .50, .34, 0, 'letter', 'cinzel-latin-600-normal', .02, space=.06)
+    words(K, 'EL PUEBLO DESAPARECIDO', 24, y, 12 - .52, .42, 0, 'letter', 'cinzel-latin-600-normal', .02, space=.06); words(K, 'THE VANISHED PEOPLE', 24, y, 6 - .52, .42, 0, 'letter', 'cinzel-latin-600-normal', .02, space=.06)
+    # X01.02: the first thing over her head when she comes in from the sea porch, on a beam of stone between two piers
+    K.zone = 'L1'; K.box(18.62, 7.84, 10.42, 29.38, 8.06, 11.28, 'stone', dens=14, skip='u'); K.zone = 'words'
+    words(K, 'MUSEO NACIONAL DE ESMARU', 24, 7.84, 10.86, .31, 0, 'letter', 'cinzel-latin-600-normal', .016, space=.08); words(K, 'Bienvenidos.    Esmaru National Museum. Welcome.', 24, 7.84, 10.57, .15, 0, 'letter', 'inter-latin-600-normal', .008, space=.02)
+    # X01.03, all of it: a white wall over the way into the reading room, as in the picture of the first hall
+    K.zone = 'L1'; K.box(12.02, 16.66, 5.28, 12.16, 21.34, 9.30, 'plaster', dens=14); K.solid(12.02, 16.66, 5.28, 12.16, 21.34, 9.30, 'wall'); K.zone = 'words'; x = 12.16; q = math.pi / 2
+    for t, z, h, f, d in (('EL PUEBLO DESAPARECIDO', 8.55, .235, 'cinzel-latin-600-normal', .012), ('Los keilan vivieron en esta isla.', 8.16, .15, 'inter-latin-400-normal', .005), ('Nadie sabe qué fue de ellos.', 7.92, .15, 'inter-latin-400-normal', .005), ('THE VANISHED PEOPLE', 7.18, .235, 'cinzel-latin-600-normal', .012), ('The Keilan once lived on this island.', 6.80, .15, 'inter-latin-400-normal', .005), ('Nobody knows what became of them.', 6.56, .15, 'inter-latin-400-normal', .005)): words(K, t, x, 19, z, h, q, 'ink', f, d, space=.02)
 
 def amulet(K, x, y, z, turn=.25):
     """her father's bone piece: a flat piece of bone, rounded by years of fingers, his mark cut in it, on its old cord"""
@@ -325,6 +331,154 @@ def upper(K):
                 for dx in (-1.3, 1.3): necklace(K, cx + dx, cy + .06, top, 0, 1, ('bone', 'bone', 'bead'), 'mark')
             elif k == 3: [pot(K, cx - 1 + j, cy + .05, top, .24 + .05 * (j % 2), j % 3, ('clay', 'clayb')[j % 2], 40 + j) for j in range(3)]; plate(K, cx, cy - .56, top, 0, 'pot', .24)
             elif k == 4: [necklace(K, cx - 1 + j, cy + .05, top, 0, 1, (('bead', 'bone', 'bead'), ('shell', 'cord', 'shell'), ('bone', 'bead', 'gold'))[j], ('drop', 'mark', 'drop')[j]) for j in range(3)]; plate(K, cx, cy - .56, top, 0, 'beads', .24)
+
+# ------------------------------------------------------------------------------------------------ the Keilan house (X01.16)
+def rigged(name, parts=None):
+    """like worn(), with the joints each point hangs on"""
+    if name == 'body': V = np.frombuffer(open(f'{GAME}/lisuna/body.bin', 'rb').read(), VT + [('m', 'i1', 4)]); I = np.frombuffer(open(f'{GAME}/lisuna/body.idx', 'rb').read(), '<u2'); return [(V['p'].astype(float), V['n'][:, :3] / 127, None, I.reshape(-1, 3), V['j'], V['w'])]
+    j = json.load(open(f'{GAME}/lisuna/wear.json')); b = open(f'{GAME}/lisuna/wear.bin', 'rb').read(); n = j['points']; V = np.frombuffer(b[:n * 32], VT); I = np.frombuffer(b[n * 32:], '<u2'); o = []
+    for k in {'palm': ('palm', 'skirt', 'sash', 'kit'), 'hide': ('hide', 'skirt', 'sash')}[name]: a, c = j['parts'][k]; u, i = np.unique(I[a:a + c], return_inverse=True); o.append((V['p'][u].astype(float), V['n'][u][:, :3] / 127, into(V['uv'][u], 'wear'), i.reshape(-1, 3), V['j'][u], V['w'][u]))
+    return o
+
+UP = {11: 0, 12: 11, 1: 12, 13: 1, 14: 13, 2: 14, 15: 2, 16: 13, 17: 13, 3: 16, 5: 17, 4: 3, 6: 5, 18: 4, 20: 6, 19: 18, 21: 20, 7: 0, 9: 0, 8: 7, 10: 9, 22: 8, 24: 10, 23: 22, 25: 24}
+def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c.real]])
+def turnto(a, b):
+    """the shortest turn that lays direction a on b"""
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b); v = np.cross(a, b); c = a @ b; k = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + k + k @ k / (1 + c)
+def kneeling(hands, lean=.82, sit=.46):
+    """the joints of somebody on both knees, leaning over a stone. hands: where the left and the right wrist are (the game's measures, seen from between the knees on the floor)"""
+    O = np.array(json.load(open(f'{GAME}/lisuna/lead.json'))['origins']); W = {}; J = {}; shin = O[8][1] - O[22][1]; hip = .062 + math.cos(sit) * (O[7][1] - O[8][1]); J[0] = np.array((0, hip + O[0][1] - O[7][1], math.sin(sit) * (O[7][1] - O[8][1]) + .0)); W[0] = rx(-.24)
+    for k, a in ((11, -lean * .62), (12, -lean * .80), (1, -lean * .86), (13, -lean), (14, -lean), (2, -lean - .30), (15, -lean - .30), (16, -lean), (17, -lean), (7, sit), (9, sit), (8, -math.pi / 2 + .02), (10, -math.pi / 2 + .02), (22, -math.pi + .32), (24, -math.pi + .32), (23, -math.pi + .25), (25, -math.pi + .25)): W[k] = rx(a)
+    for k in (11, 12, 1, 13, 14, 2, 15, 16, 17, 3, 5, 7, 9, 8, 10, 22, 24, 23, 25): u = UP[k]; J[k] = J[u] + W[u] @ (O[k] - O[u])
+    for s, (a, b, t, h) in ((-1, (3, 4, 18, 19)), (1, (5, 6, 20, 21))):
+        A = J[a]; H = np.array(hands[0 if s < 0 else 1], float); l1, l2 = np.linalg.norm(O[b] - O[a]), np.linalg.norm(O[h] - O[b]); d = H - A; L = min(np.linalg.norm(d), (l1 + l2) * .995); d /= np.linalg.norm(d); H = A + d * L; x = (l1 * l1 - l2 * l2 + L * L) / (2 * L); q = np.array((s * .9, -.35, .55)); q -= d * (q @ d); q /= np.linalg.norm(q); E = A + d * x + q * math.sqrt(max(l1 * l1 - x * x, 0))
+        W[a] = turnto(O[b] - O[a], E - A); W[b] = W[t] = turnto(O[h] - O[b], H - E); J[b] = E; J[t] = E + W[b] @ (O[t] - O[b]); J[h] = H; f = W[b] @ (O[h] - O[b]); g = f / np.linalg.norm(f) + np.array((-s * .25, .35, -.55)); W[h] = turnto(f, g) @ W[b]
+    return O, W, J
+def lay(P, N, j, w, O, W, J):
+    w = w / np.maximum(w.sum(1, keepdims=True), 1).astype(float); p, n = np.zeros_like(P), np.zeros_like(P)
+    for k in range(4):
+        for b in np.unique(j[:, k]): m = (j[:, k] == b) & (w[:, k] > 0); p[m] += w[m, k][:, None] * ((P[m] - O[b]) @ W[b].T + J[b]); n[m] += w[m, k][:, None] * (N[m] @ W[b].T)
+    return p, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+def figure(K, x, y, z, turn, hands, wear='hide'):
+    """a shop window figure without a face, kneeling: her own measures, smooth, in the clothes of the game"""
+    R = kneeling(hands); at = (x, y, z)
+    for P, N, UV, T, j, w in rigged('body'):
+        head = ((j == 2) | (j == 15)) * w; head = head.sum(1) / np.maximum(w.sum(1), 1) > .55; T = T[~head[T].any(1)]; u, i = np.unique(T, return_inverse=True); k = np.interp(P[u][:, 1], [.78, .84, 1.30, 1.38], [.005, .012, .012, .004]) * (np.abs(P[u][:, 0]) < .17); p, n = lay(P[u] - N[u] * np.maximum(k, .003)[:, None], N[u], j[u], w[u], *R); p, i = simplify(p, i.reshape(-1, 3), .0115); K.thing(plan(p), i, 'linen', at=at, turn=turn)
+    O, W, J = R; P, I, N = ballmesh(1, 26); t = (P[:, 1] + 1) / 2; P = P * np.stack([.050 + .024 * t ** .6, 0 * t + .118, .060 + .034 * t ** .7], 1); P = P[:, [0, 1, 2]] + (0, .112, -.002 + 0); P[:, 2] -= .016 * (1 - t) ** 2; K.thing(plan(P @ W[2].T + J[2]), I, 'linen', at=at, turn=turn)
+    q = [J[14] + W[14] @ (0, -.005, .006), J[2] + W[2] @ (0, .0, .008), J[2] + W[2] @ (0, .05, .022)]; p, i, n = tube(plan(np.array(q)), [.052, .046, .036], 18); K.thing(p, i, 'linen', n, at=at, turn=turn)
+    for P, N, UV, T, j, w in rigged(wear):
+        p, n = lay(P, N, j, w, *R); low = P[:, 1] < .90                                          # the skirt lies over the thighs
+        for a, b, ra, rb in ((7, 8, .112, .080), (9, 10, .112, .080), (8, 22, .066, .05), (10, 24, .066, .05)):
+            d = J[b] - J[a]; L = d @ d; t = ((p - J[a]) @ d / L).clip(0, 1); q = p - J[a] - t[:, None] * d; m = np.linalg.norm(q, axis=1); R1 = ra + (rb - ra) * t; k = low & (m < R1); p[k] += q[k] / np.maximum(m[k], 1e-4)[:, None] * (R1 - m)[k][:, None]
+        p[:, 1] = np.maximum(p[:, 1], .006); K.thing(plan(p), T, 'dress', plan(n), UV, at=at, turn=turn)
+
+def broken(r, hw, hh, hd, wear=.2):
+    """one broken stone of a dry wall: eight corners out of true, worn edges"""
+    C = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float); S = C * (hw, hd, hh) * (1 - r.uniform(0, .24, (8, 3))); b = min(hw, hh, hd) * wear; P, N, I, at = [], [], [], {}
+    for ax in range(3):
+        for s in (-1, 1):
+            k = [i for i in range(8) if C[i][ax] == s]; n = np.eye(3)[ax] * s
+            for i in k: p = S[i].copy(); g = C[i].copy(); g[ax] = 0; p -= g * b * r.uniform(.7, 1.3); at[(i, ax)] = len(P); P.append(p); m = n + g * .28; N.append(m / np.linalg.norm(m))
+            a, c, d, e = [at[(i, ax)] for i in k]; q = [(a, c, e), (a, e, d)]; f = np.cross(P[c] - P[a], P[e] - P[a]); I += q if f @ n > 0 else [t[::-1] for t in q]
+    def face(t):
+        f = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]]); m = sum(P[k] for k in t); I.append(t if f @ m > 0 else t[::-1])
+    for i in range(8):
+        for ax in range(3):
+            o = i ^ (4 >> ax)                                                                 # the next corner along this side
+            if o > i: u, v = [q for q in range(3) if q != ax]; face((at[(i, u)], at[(o, u)], at[(o, v)])); face((at[(i, u)], at[(o, v)], at[(i, v)]))
+        face((at[(i, 0)], at[(i, 1)], at[(i, 2)]))
+    P, N = np.array(P), np.array(N); q = np.abs(N).argmax(1); return P, np.array(I), N, np.where((q == 0)[:, None], P[:, 1:], np.where((q == 1)[:, None], P[:, [0, 2]], P[:, :2]))
+
+def basket(K, x, y, z, r, h, seed=1): P, I, N, UV = lathe([(0, 0), (.72, .0), (.9, .1), (1, .45), (.97, .8), (.93, 1), (.89, 1), (.93, .8), (.95, .45), (.85, .12), (0, .05)], 30, .02, seed); K.thing(P * (r, r, h), I, 'things', None, into(fold(np.array(UV) * (4, 1.2)), 'rush'), at=(x, y, z))
+
+def house(K):
+    """a Keilan house, built again inside the museum: a round wall of broken basalt without mortar, pine beams, brushwood and beaten earth on top, cut open towards whoever comes by (docs/VILLAGE-REALISM.md).
+    In it somebody without a face kneels at the mill. The mill's upper stone is a piece of its own: it turns"""
+    z = LV['L1']; cx, cy = 25.6, 28.1; R0 = 1.98; r = np.random.default_rng(16); A = lambda a, q: (cx + math.sin(a) * q, cy + math.cos(a) * q)        # a: from the north, round by the east
+    K.zone = 'L1:house'; end = math.radians(128)
+    top = lambda a: .46 + 1.44 * (1 - min(1, max(0, (abs(a) - math.radians(84)) / (end - math.radians(84)))) ** 1.15)                                  # towards its two ends the wall comes down in steps, like a wall that was left unfinished
+    zz = 0; row = 0
+    while zz < 1.84:
+        hh = r.uniform(.115, .20)
+        for side, q0 in ((0, R0 + .12), (1, R0 + .38)):
+            a = -end + r.uniform(0, .08)
+            while a < end:
+                w = r.uniform(.17, .46) if r.random() > .2 else r.uniform(.10, .18); b = a + w / q0; m = (a + b) / 2
+                if zz + hh * .5 < top(m) and b < end + .05:
+                    P, I, N, U = broken(r, w / 2 * 1.02, hh / 2 * r.uniform(.96, 1.12), .145); p = A(m, q0 + r.uniform(-.022, .022)); K.thing(P, I, 'basalt', N, into(fold(U * 1.5 + r.random(2) * 2), 'basalt'), at=(*p, z + zz + hh / 2), turn=-m + r.uniform(-.05, .05))
+                a = b + .004
+        zz += hh * .985; row += 1
+    # what is between the two faces of the wall: small stones and earth, so that no light comes through
+    n = 64; P, I = [], []
+    for i in range(n + 1):
+        a = -end + .03 + (2 * end - .06) * i / n; h = max(.1, top(a) - .13)
+        for q, t in ((R0 + .13, 0), (R0 + .13, h), (R0 + .37, h), (R0 + .37, 0)): P.append((*A(a, q), z + t))
+    for i in range(n):
+        for k in range(3): q = i * 4 + k; I += [(q, q + 4, q + 5), (q, q + 5, q + 1)]
+    K.thing(P, np.array(I)[:, ::-1], 'soil'); k = 15
+    for i in range(k): a = -end + 2 * end * (i + .5) / k; p = A(a, R0 + .25); K.solid(p[0] - .24, p[1] - .24, z, p[0] + .24, p[1] + .24, z + top(a), 'stone')
+    # the floor: beaten earth, with a thin edge of bronze where the museum's own begins
+    K.zone = 'L1:home'; m, n = 14, 60; P, UV, I = [], [], []
+    for j in range(m):
+        for i in range(n + 1): a = 2 * math.pi * i / n; q = (R0 + .06) * j / (m - 1) * (1 if abs((a + math.pi) % (2 * math.pi) - math.pi) < end else 1.14); x, y = A(a, q); P.append((x, y, z + .022 + .008 * math.sin(x * 5 + y * 3) * (j < m - 1))); UV.append((x * .8, y * .8))
+    for j in range(m - 1):
+        for i in range(n): q = j * (n + 1) + i; I += [(q, q + n + 1, q + n + 2), (q, q + n + 2, q + 1)]
+    f = np.cross(np.array(P[I[100][1]]) - P[I[100][0]], np.array(P[I[100][2]]) - P[I[100][0]]); I = np.array(I); I = I if f[2] > 0 else I[:, ::-1]; K.thing(P, I, 'things', None, into(fold(UV), 'earth')); e = [(*A(a, (R0 + .06) * 1.14), z + .016) for a in np.linspace(end, 2 * math.pi - end, 40)]; p, i, n2 = tube(e, .013, 6); K.thing(p, i, 'bronze', n2)
+    # the roof: one beam from the back wall to a forked post, pine poles from the wall up to it, brushwood across them, and earth over the back half only, so that one sees how it was made
+    K.zone = 'L1:roof'; log = lambda L, q, seed, mat='bark', k=9: (lambda t: K.thing(t[0], t[1], 'things', t[2], into(fold(np.stack([np.arange(len(t[0])) % (k + 1) / k * 2, t[0] @ (.6, .7, .5) * .9], 1)), mat)))(tube(L, q, k))
+    h0, h1 = 1.74, 2.58; post = (cx + .62, cy - 1.30); log([(*post, z), (post[0] + .02, post[1], z + 1.1), (post[0] - .01, post[1] + .02, z + 2.34)], [.066, .056, .05], 1); [log([(post[0] - .01, post[1] + .02, z + 2.26), (post[0] + s * .10, post[1] + .03, z + 2.44), (post[0] + s * .13, post[1] + .03, z + 2.62)], [.05, .042, .034], 2) for s in (-1, 1)]; K.solid(post[0] - .1, post[1] - .1, z, post[0] + .1, post[1] + .1, z + 2.6, 'post')
+    beam = lambda t: np.array((cx - .05 + .67 * t, cy + 2.28 - 3.95 * t, z + 1.93 + .60 * min(1, t * 1.6) - .02 * t)); log([beam(t) for t in np.linspace(0, 1, 7)], [.095, .09, .088, .083, .08, .075, .07], 3)
+    for k, a in enumerate(np.radians(np.arange(-112, 113, 9.3))):
+        if abs(a) < .12: continue
+        s = A(a, R0 + .33); t = min(1, max(.16, .18 + .30 * (1 - math.cos(a)) + .12 * abs(a) / 2)); e = beam(t) + (0, 0, .075); d = np.array((s[0], s[1], z + h0 + .03)); mid = (d + e) / 2 + (0, 0, r.uniform(.03, .07)); out = d + (d - e) * .11; log([out, d, mid, e + (e - d) * .03], np.array([.030, .036, .033, .026]) * r.uniform(.85, 1.2), 10 + k, k=7)
+    hgt = lambda x, y, a, q: z + h0 + .10 + (h1 - h0 + .02) * max(0, 1 - q / 2.42) ** .85
+    for k, q in enumerate(np.arange(.25, 2.50, .062)):                                                                                                  # brushwood
+        w = math.radians(103 - 16 * (q < .8)) * r.uniform(.90, 1.0); a = -w
+        while a < w:
+            b = min(w, a + r.uniform(.5, 1.3) * 1.3 / max(q, .6)); L = [(*A(t, q + r.uniform(-.02, .02)), hgt(0, 0, t, q) + r.uniform(-.006, .010)) for t in np.linspace(a - .04, b, max(4, int((b - a) * q / .16)))]; log(L, np.linspace(.0085, .005, len(L)) * r.uniform(.8, 1.3), 90 + k, 'rush' if r.random() < .3 else 'bark', 4); a = b
+    n, m = 90, 26; P, UV, I = [], [], []; S0 = math.radians(74)                                                                                          # earth and turf
+    for sgn in (1, -1):
+        for j in range(m):
+            for i in range(n + 1):
+                a = -S0 + 2 * S0 * i / n; a += .05 * math.sin(j * .9 + (i > n / 2) * 2) * (abs(i - n / 2) > n / 2 - 3); q = .05 + 2.50 * j / (m - 1); x, y = A(a, q); rim = min(1, min(i, n - i) / 4, (m - 1 - j) / 2 + .0); t = .03 + (.10 * rim ** .5 + .03 * math.sin(x * 4.1 + 1) * math.sin(y * 3.3) + .012 * math.sin(x * 17) * math.sin(y * 19 + 2)) * (sgn > 0); P.append((x, y, hgt(0, 0, a, q) + t)); UV.append((x * .9, y * .9))
+        o = 0 if sgn > 0 else m * (n + 1)
+        for j in range(m - 1):
+            for i in range(n): q = o + j * (n + 1) + i; T = [(q, q + n + 1, q + n + 2), (q, q + n + 2, q + 1)]; I += T if sgn > 0 else [t[::-1] for t in T]
+    P = np.array(P); q = I[200]; I = np.array(I); I = I if np.cross(P[q[1]] - P[q[0]], P[q[2]] - P[q[0]])[2] > 0 else I[:, ::-1]; K.thing(P, I, 'things', None, into(fold(UV), 'earth'))
+    # the mill: the lower stone lies still, the upper one (a piece of its own) turns on it
+    mx, my = cx - .52, cy - .62; K.zone = 'L1:home'; st = lambda prof, s, zone, zz, dx=0: (lambda t: K.thing(t[0], t[1], 'basalt', None, into(fold(np.array(t[0])[:, :2] * 2.1 + np.array(t[0])[:, 2:] * (1.3, 1.7)), 'mill'), at=(mx, my, z + zz), zone=zone))(lathe(prof, 44, .012, s))
+    st([(0, 0), (.285, 0), (.302, .03), (.298, .085), (.28, .101), (0, .101)], 5, 'L1:home', .012); flour = lathe([(.215, .0), (.262, .0055), (.286, .001)], 44, .05, 9); K.thing(flour[0], flour[1], 'things', None, one('shell', len(flour[0])), at=(mx, my, z + .112))
+    st([(.035, .06), (.040, .098), (.060, .104), (.19, .098), (.222, .084), (.230, .05), (.226, .004), (.20, .0)], 6, 'L1:mill', .118); p, i, n2 = tube([(.172, 0, .05), (.172, 0, .17), (.170, .003, .245), (.170, .003, .252)], [.019, .018, .020, .010], 10); K.thing(p, i, 'things', n2, into(fold(np.stack([np.arange(len(p)) / 11, p[:, 2] * 5], 1)), 'bark'), at=(mx, my, z + .118), turn=.5, zone='L1:mill')
+    K.places['mill'] = dict(x=mx, y=my, z=z + .118, r=.23, peg=[.172, .5], kneel=[mx, my - .70], figure=[mx, my + .40]); K.solid(mx - .3, my - .3, z, mx + .3, my + .3, z + .24, 'low')
+    px, py = .172 * math.cos(.5), .172 * math.sin(.5); fx, fy = mx, my + .40
+    # the figure looks south; seen from it, the peg is on its left. its own measures: x to its right, -z ahead
+    figure(K, fx, fy, z + .02, 0, ((-px - .02, .42, py - .40 + .06), (.17, .285, -.40 + .15))); K.solid(fx - .27, fy - .2, z, fx + .27, fy + .55, z + 1.0, 'figure')
+    # round the mill: the bowl of roasted barley, a basket, the sign
+    K.zone = 'L1:home'; P, I, N, UV = lathe([(0, 0), (.07, .002), (.135, .05), (.15, .085), (.143, .086), (.125, .052), (.06, .016), (0, .014)], 34, .03, 4); K.thing(P, I, 'pot', N, into(UV, 'clay'), at=(mx + .50, my + .30, z + .02)); P, I, N, UV = lathe([(.137, .0), (.10, .012), (.05, .024), (0, .029)], 26, .05, 6); K.thing(P, I, 'things', None, into(fold(P[:, :2] * 9), 'grain16'), at=(mx + .50, my + .30, z + .083)); basket(K, mx - .58, my + .42, z + .02, .17, .24, 3); plate(K, mx + .46, my - .30, z + .022, .25, 'mill', .34)
+    # the hearth in the middle of the floor, cold
+    hx, hy = cx + .62, cy + .10
+    for k in range(11): a = k / 11 * 6.283 + .2; P, I, N, U = broken(r, r.uniform(.07, .11), r.uniform(.05, .075), .065, .3); K.thing(P, I, 'basalt', N, into(fold(U * 2 + r.random(2)), 'basalt'), at=(hx + math.cos(a) * .36, hy + math.sin(a) * .36, z + .07), turn=a + math.pi / 2)
+    P, I, N, UV = lathe([(.30, 0), (.2, .025), (.08, .035), (0, .03)], 26, .12, 8); K.thing(P, I, 'things', None, into(fold(P[:, :2] * 2), 'ash'), at=(hx, hy, z + .024)); [log([(hx + math.cos(a) * .26, hy + math.sin(a) * .26, z + .07), (hx - math.cos(a) * .10, hy - math.sin(a) * .10, z + .09)], [.026, .020], 60 + k, 'ash') for k, a in enumerate((.3, 1.5, 2.9, 4.4))]; K.solid(hx - .42, hy - .42, z, hx + .42, hy + .42, z + .14, 'low')
+    # the back: a rush mat with skins on it, pots against the wall
+    def sheet_(x, y, w, d, zz, pic, turn, wob, sc): n, m = 30, 22; u, v = np.meshgrid(np.linspace(-.5, .5, n), np.linspace(-.5, .5, m)); e = 1 + wob * (.10 * np.sin(3 * np.arctan2(v, u) + 1) + .05 * np.sin(7 * np.arctan2(v, u))); P = np.stack([(u * w * e).ravel(), (v * d * e).ravel(), (zz + .006 * np.sin(u * 9 + 1) * np.cos(v * 7) + wob * .016 * (np.sin(u * 13) * np.sin(v * 11) + 1)).ravel()], 1); i = (np.arange(n - 1)[None] + np.arange(m - 1)[:, None] * n).ravel(); I = np.concatenate([np.stack([i, i + 1, i + n + 1], 1), np.stack([i, i + n + 1, i + n], 1)]); K.thing(P, I, 'things', None, into(fold(P[:, :2] * sc), pic), at=(x, y, z), turn=turn)
+    sheet_(cx - .35, cy + 1.20, 1.75, .95, .034, 'rush', .10, 0, 1.9); sheet_(cx - .55, cy + 1.22, 1.15, .78, .052, 'goat', .2, 1, .9); sheet_(cx - .15, cy + 1.16, .95, .70, .075, 'darkhide', -.35, 1, .9)
+    for k, (a, q, h, kind, pic) in enumerate(((.62, 1.66, .46, 0, 'clay'), (.92, 1.70, .34, 2, 'clayb'), (1.17, 1.66, .28, 0, 'clay'), (-1.35, 1.70, .36, 2, 'clay'))): x, y = A(a, q); pot(K, x, y, z + .02, h, kind, pic, 70 + k)
+    basket(K, *A(1.42, 1.66), z + .02, .20, .30, 7)
+    for x, y, zz, w in ((cx - 1.3, 25.0, CLEAR, 46), (cx + 1.3, 25.0, CLEAR, 46), (cx - .2, 25.2, CLEAR, 46)): K.lamps.append(('can', x, y, z + zz - .05, w))
+    K.lamps.append(('case', cx - .2, cy + .55, z + 1.55, 5)); K.lamps.append(('case', hx, hy, z + .35, 1.6))
+
+def model(K):
+    """the island itself, as it was: a model of the ground of the game on a low table, in the gallery over the Keilan house"""
+    z = LV['L2']; cx, cy, w = 25.4, 28.0, 3.0; K.zone = 'L2:model'; h = np.load(HERE + '/island.npz')['h'].astype(float) / 100; n = 107; g = h[1:320, 1:320][::1]; g = g[:n * (319 // n) + 0, :n * (319 // n)]; k = g.shape[0] // n; g = g[:n * k, :n * k].reshape(n, k, n, k).mean((1, 3)); sea = 17.0; u = np.linspace(-w / 2, w / 2, n); x, y = np.meshgrid(u, -u); H = np.maximum(g - sea, -.9); s = w / 319
+    K.box(cx - w / 2 - .14, cy - w / 2 - .14, z + .08, cx + w / 2 + .14, cy + w / 2 + .14, z + .62, 'walnut', dens=12, skip='d'); K.box(cx - w / 2 - .06, cy - w / 2 - .06, z, cx + w / 2 + .06, cy + w / 2 + .06, z + .08, 'frame', skip='ud', dens=8); K.solid(cx - w / 2 - .14, cy - w / 2 - .14, z, cx + w / 2 + .14, cy + w / 2 + .14, z + .70, 'case')
+    P = np.stack([x.ravel(), y.ravel(), (H * s * 1.5).ravel()], 1); i = (np.arange(n - 1)[None] + np.arange(n - 1)[:, None] * n).ravel(); I = np.concatenate([np.stack([i, i + n, i + n + 1], 1), np.stack([i, i + n + 1, i + 1], 1)]); gy, gx = np.gradient(g); st = np.hypot(gx, gy) / k; c = np.where(H.ravel() < .15, 0, np.where(H.ravel() < .9, 1, np.where(st.ravel() > .95, 2, 3)))
+    low = H.ravel() < .02; land = I[~low[I].all(1)]
+    for q, pic in ((1, 'bone'), (2, 'mill'), (3, 'earth')):
+        t = land[np.maximum(np.maximum(c[land[:, 0]], c[land[:, 1]]), c[land[:, 2]]) == q] if q != 1 else land[np.maximum(np.maximum(c[land[:, 0]], c[land[:, 1]]), c[land[:, 2]]) <= 1]
+        if len(t): K.thing(P, t, 'things', None, into(fold(P[:, :2] * 1.7), pic), at=(cx, cy, z + .652))
+    K.box(cx - w / 2, cy - w / 2, z + .62, cx + w / 2, cy + w / 2, z + .652, 'water16', dens=20, skip='d')
+    for a, b, c_, d in ((-1, -1, 1, -1), (-1, 1, 1, 1), (-1, -1, -1, 1), (1, -1, 1, 1)): e = w / 2 + .01; p, i2, n2 = tube([(cx + a * e, cy + b * e, z + .66), (cx + c_ * e, cy + d * e, z + .66)], .010, 6); K.thing(p, i2, 'brass', n2)
+    plate(K, cx, cy - w / 2 - .06, z + .622, 0, 'island', .30); K.lamps += [('can', cx + a, cy + b, z + CLEAR - .05, 40) for a, b in ((-.9, -1.9), (.9, -1.9), (0, 1.6))]
 
 def reading(K):
     """the only room without a window. Books from the floor to above a hand's reach on the long wall and on the south wall; the secret door is the middle of the south wall"""
@@ -369,5 +523,5 @@ def relief(K):
     for j in range(m - 1): q = np.arange(n - 1) + j * n; I += list(np.stack([q, q + 1, q + n + 1], 1)) + list(np.stack([q, q + n + 1, q + n], 1))
     K.thing(P, np.array(I), 'rock'); K.box(36.85, 21.77, 1.25, 36.85 + W, 21.88, 1.25 + H, 'stone', skip='ns', dens=10); K.lamps.append(('can', 37.8, 21.2, CLEAR, 40)); K.lamps.append(('can', 39.4, 21.2, CLEAR, 40))
 
-def exhibits(K): porch(K); hall(K); boards(K); upper(K); reading(K); shop(K); relief(K); K.zone = 'G'
+def exhibits(K): porch(K); hall(K); boards(K); upper(K); house(K); model(K); reading(K); shop(K); relief(K); K.zone = 'G'
 if exhibits not in B.EXTRA: B.EXTRA.append(exhibits)
