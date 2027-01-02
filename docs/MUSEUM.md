@@ -12,6 +12,8 @@ Row 102 of [the work sheet](unfinished-work.md). Work branch: `claude/dreamy-gat
 
 All 2 January 2027. What decides: Jessie's newest word; then the scripts U32 and U33 (`claude/five-chimneys-scripts`, `docs/scripts/five-chimneys/`); then the plan sheets for where things are; then the pictures for how it looks. The pictures show the look and never go into the game.
 
+- 2 Jan, 09:24, with page 01 of the exhibition guide (`docs/concepts/museum/exhibition-guide-01.png`): "Make sure the people are randomly made from character customization, not the old make human, also add this too the museum somewhere". So: everybody in the museum and the lab is thrown by MADE16 (the scientist with Lisuna's face is the story's own exception), and the page hangs on the wall and lies on the desks as it is.
+
 ## Where it stands
 Part 2 of [the map](place-map/README.md): the headland of her own bay, porch doors at island 62, 224, turned 30°, looking out over the cove to her rock at 83, 236. That bay is the same on every story island (`HH.herShore16`). Only in 2026: today's ground is not touched. The ground was evened out and the buildings of today left away in `tools/museum/outside.py`, not in the game's own terrain.
 

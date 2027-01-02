@@ -117,6 +117,10 @@ def books():
             td.text((4, w // 2), ('Crónicas', 'Costas', 'Viajes', 'Las islas', 'Historia', 'Atlas', 'Cartas', 'Relación', 'Botánica', 'Navegación', 'Archivo', 'Cerámica')[r.integers(12)], font=f, fill=235, anchor='lm'); t = t.rotate(-90, expand=True); p.paste(Image.new('RGB', t.size, ink), (0, 56), t); im.paste(p, (x, row * 256)); BOX[f'book{k}'] = ((x + .6) / 1024, (row * 256 + .6) / 1024, (x + w - .6) / 1024, (row * 256 + 255.4) / 1024); BOX[f'book{k}w'] = w; x += w; k += 1
     return im, k
 
+def guide(out):
+    """Jessie's page 01 of the exhibition guide (docs/concepts/museum/exhibition-guide-01.png), as it came, and under it the back of the booklet: its own paper and its own dark band, without words"""
+    p = Image.open(os.path.join(HERE, '../../docs/concepts/museum/exhibition-guide-01.png')).convert('RGB').resize((1024, 1536), Image.LANCZOS); im = Image.new('RGB', (1024, 2048), p.getpixel((12, 800))); im.paste(p, (0, 0)); im.paste(p.getpixel((12, 12)), (0, 1536, 1024, 1580)); im.save(f'{out}/guide.png')
+
 def main(out, cc0):
     G = lambda p: Image.open(f'{GAME}/{p}').convert('RGB'); d = Image.new('RGB', (2048, 2048))
     for k, p, at, size, crop in (('aulinai', G('people/aulinai-before-dress.jpg'), (0, 0), (2048, 1024), None), ('lisuna', G('lisuna/clothes.jpg'), (0, 1024), (683, 1024), None), ('wear', G('lisuna/wear.jpg'), (683, 1024), (1365, 1024), (0, 0, 2048, 1536))):
@@ -126,6 +130,6 @@ def main(out, cc0):
     L += [('clay', clay(512, (132, 74, 48), 3, smoke=True)), ('clayb', clay(512, (146, 84, 52), 11, True, True)), ('bone', clay(256, (206, 190, 156), 21)), ('shell', clay(256, (222, 210, 192), 31)), ('bead', clay(128, (112, 40, 26), 41)), ('gold', Image.new('RGB', (64, 64), (196, 150, 70))), ('cord', clay(128, (74, 50, 34), 51)), ('steel', Image.new('RGB', (64, 64), (150, 150, 152))), ('green', clay(256, (28, 66, 58), 61)), ('leaf', clay(256, (58, 92, 34), 71)), ('leaf2', clay(256, (92, 118, 46), 81)), ('bark', clay(256, (98, 76, 54), 91)), ('paper', clay(64, (206, 196, 176), 101)), ('red', clay(128, (150, 34, 30), 111)), ('darkhide', clay(512, (70, 44, 31), 121)), ('skin', clay(128, (150, 104, 78), 131))]
     L += [('basalt', basalt(512, 101)), ('mill', basalt(512, 131, (104, 98, 92), .9, 0)), ('rush', rush(512, 141)), ('earth', earth(512, 151)), ('goat', goat(256, 161)), ('grain16', grains(256, 171)), ('ash', earth(256, 181, (96, 92, 88)))]
     sheet(out, 'things', (2048, 2048), L); sheet(out, 'signs', (2048, 2048), [(f'sign-{k}', sign(*v)) for k, v in SIGNS.items()] + [(f'word-{k}', word(*v)) for k, v in WORDS.items()])
-    flags(out); b, n = books(); b.save(f'{out}/books.png'); BOX['books'] = n; json.dump(BOX, open(f'{out}/box.json', 'w'))
+    guide(out); flags(out); b, n = books(); b.save(f'{out}/books.png'); BOX['books'] = n; json.dump(BOX, open(f'{out}/box.json', 'w'))
     print(n, 'books', len(BOX), 'places')
 if __name__ == '__main__': main(*sys.argv[1:])

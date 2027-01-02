@@ -79,7 +79,7 @@ def main(bakes, tex, out):
             L = T0[vo[(mat, zone)]:][:n] if T0 is not None else np.full((n, 3), .3); L = soften(L, T, P); v['l'][:, :3] = np.round(np.sqrt((L / RANGE).clip(0, 1)) * 255); E['vl'] = 1
         else:
             ST, C = np.array(g.ST, float), np.array(g.C); W = np.array([(w[1], w[2], w[3], w[4]) for w in (where[c] for c in C)]); sheet = where[C[0]][0]; S = SIZE[sheet]; lm = (W[:, :2] + ST * W[:, 2:]) / S; lm[:, 1] = 1 - lm[:, 1]; v['l'] = np.round(lm.clip(0, 1) * 65535).astype('<u2').view('u1').reshape(-1, 4); E['s'] = SHEETS.index(sheet)
-        if g.vl and len(T) > 600 and mat not in ('signs', 'letter', 'brass', 'steel'):
+        if g.vl and len(T) > 600 and mat not in ('signs', 'guide', 'letter', 'brass', 'steel'):
             f, T = thin(v, None, T, P, N, g.UV, THIN.get(mat, .0032)); v, P, N = v[f], P[f], N[f]; n = len(P); E['n'] = int(T.size)
         V.append(v); I.append(T.astype('<u2').reshape(-1)); at += n; first += int(T.size)
         if g.vl and len(T) > 900:                                                  # for what is farther away: fewer triangles of the same points
@@ -89,10 +89,10 @@ def main(bakes, tex, out):
     V, I = np.concatenate(V), np.concatenate(I); J['points'], J['indices'] = len(V), len(I); open(f'{out}/{NAME}.bin', 'wb').write(V.tobytes() + I.tobytes())
     r = lambda q: [round(float(x), 3) for x in q]; kinds = ['window', 'door', 'guard', 'case']
     for q, k, z in K.glass: J['glass'].append([kinds.index(k), list(plan().LV).index(z.split(':')[0]) if z.split(':')[0] in plan().LV else 1] + [x for p in q for x in r(game(p))])
-    J['solids'] = [r(s[:6]) + [s[6]] for s in K.solids]; J['floors'] = [r(f) for f in K.floors]; J['ramps'] = [r(f) for f in K.ramps]; J['lamps'] = [[l[0]] + r(l[1:]) for l in K.lamps]; J['mats'] = {k: dict(c=m['c'], r=m['r'], metal=m.get('metal', 0), tex=m.get('tex'), m=m.get('m', 1), emit=m.get('emit', 0), own=m.get('own')) for k, m in scene.MATS.items()}; J['sun'] = r(game(scene.SUN)); J['airstep'] = 2.0
+    J['solids'] = [r(s[:6]) + [s[6]] for s in K.solids]; J['floors'] = [r(f) for f in K.floors]; J['ramps'] = [r(f) for f in K.ramps]; J['lamps'] = [[l[0]] + r(l[1:]) for l in K.lamps]; J['mats'] = {k: dict(c=m['c'], r=m['r'], metal=m.get('metal', 0), tex=m.get('tex'), m=m.get('m', 1), emit=m.get('emit', 0), own=m.get('own')) for k, m in scene.MATS.items()}; J['sun'] = r(game(scene.SUN)); J['airstep'] = 2.0; import bake; J['airat'] = [round(float(v), 2) for q in bake.probes(K) for v in q]      # where each of the small cubes of light hangs (plan: x, y, z)
     json.dump(J, open(f'{out}/{NAME}.json', 'w'), separators=(',', ':'))
     if os.path.exists(f'{bakes}/probe.npy'):
-        a = np.load(f'{bakes}/probe.npy')[..., :3]; import bake; n = len(bake.probes(K)); q = np.zeros((n, 6, 3))
+        a = np.load(f'{bakes}/probe.npy')[..., :3]; n = len(bake.probes(K)); q = np.zeros((n, 6, 3))
         for i in range(n):
             for k in range(6): j = i * 6 + k; x, y = (j % 96) * 2, (j // 96) * 2; q[i, k] = a[y:y + 2, x:x + 2].mean((0, 1))
         (np.sqrt((q / RANGE).clip(0, 1)) * 255 + .5).astype(np.uint8).tofile(f'{out}/' + ('lab-air.bin' if LAB else 'air.bin')); print('air', n)
@@ -102,7 +102,7 @@ def main(bakes, tex, out):
             if os.path.exists(p): im = Image.open(p).convert('RGB'); im.save(f'{out}/{n}-{k}.jpg', quality=s)
         p = f'{tex}/{n}.rgba.png'
         if os.path.exists(p): Image.open(p).getchannel('A').convert('L').save(f'{out}/{n}-gloss.jpg', quality=88)
-    for n in ('tags',) if LAB else ('dress', 'things', 'signs', 'books', 'flags'):
+    for n in ('tags',) if LAB else ('dress', 'things', 'signs', 'books', 'flags', 'guide'):
         p = f'{tex}/{n}.png'
         if os.path.exists(p): im = Image.open(p).convert('RGB'); im.save(f'{out}/{n}.jpg', quality=90); im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{out}/{n}-1k.jpg', quality=88)
     print('points', len(V), 'triangles', len(I) // 3, 'groups', len(J['groups']), {os.path.basename(f): os.path.getsize(f) // 1024 for f in sorted(glob.glob(out + '/*'))})

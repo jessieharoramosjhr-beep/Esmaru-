@@ -104,11 +104,12 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
   function buffers(o, bin, n) { const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING); o.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(bin, 0, n), gl.STATIC_DRAW); o.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, o.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(bin, n), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
   /* the museum is two buildings: the one above, and the one behind the books. She is in one of them; while the bookcase stands open both are there */
   async function part(name, file, air, sheets) { const [J, bin, ab] = await Promise.all([get(file + '.json').then(r => r.json()), get(file + '.bin').then(r => r.arrayBuffer()), get(air).then(r => r.arrayBuffer())]), o = { name, J, light: [], air: new Uint8Array(ab), spots: SPOTS[name], env: null }; buffers(o, bin, J.points * 20); panes(o); await Promise.all(sheets.map(async (q, i) => { const im = await pic('light-' + q + kk() + '.jpg'); await wait(); o.light[i] = texture(im, { clamp: true, mip: false }); })); solids(o); return M.part[name] = o; }
-  const use = o => { M.at = o; M.J = o.J; M.env = o.env; };
+  /* her eyes open wider down there: the lamps of the lab are far weaker than the sun upstairs */
+  const use = o => { M.at = o; M.J = o.J; M.env = o.env; M.EV = o.name === 'lab' ? 1.75 : 1; };
   M.load = () => M.loading || (M.loading = (async () => {
     try { M.T = {}; M.part = {}; const k = kk(), up = await part('up', 'museum', 'air.bin', ['hall', 'floor']);
       for (const s of ['stone', 'flute', 'floor', 'porch', 'grain', 'walnut']) { await put(s, s + '-col.jpg'); if (s !== 'walnut') await put(s + 'N', s + '-nor.jpg'); if (s !== 'walnut' && s !== 'grain') await put(s + 'G', s + '-gloss.jpg'); await wait(); }
-      for (const s of ['dress', 'things', 'signs', 'books', 'flags']) { await put(s, s + k + '.jpg', { clamp: true }); await wait(); }
+      for (const s of ['dress', 'things', 'signs', 'books', 'flags', 'guide']) { await put(s, s + k + '.jpg', { clamp: true }); await wait(); }
       try { const [OJ, bin] = await Promise.all([get('outer.json').then(r => r.json()), get('outer.bin').then(r => r.arrayBuffer())]); buffers(OJ, bin, OJ.points * 8);
         for (const q of ['s', 'n']) { await put('out' + q, 'out-' + q + k + '.jpg', { clamp: true }); await wait(); await put('sol' + q, 'out-' + q + '-solid' + k + '.png', { clamp: true, grey: true }); await wait(); } await put('sky', 'sky.jpg', { clamp: true, mip: false }); M.outer = OJ; } catch (e) { M.outErr = String(e); }
       use(up); M.ready = true;
@@ -266,5 +267,5 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
   /* for looking and testing: one picture from a place, as she would see it. [x, y, z, which way (0 the city, 180 the sea), up, metres behind her, how wide] */
   M.shot = async (a, w = 960, h = 540, n = 2) => { if (TC112.vis && TC112.vis.era !== 'museum') return null; if (!TC112.vis) M.enter(); const A = M.st, v = TC112.vis, W = cv.width, H = cv.height, Y = P.yaw, Q = P.pitch; v.show = v.built = true; use((a[2] < -.5 || a[1] < 9.9 && a[1] > 0 && a[0] < 7.9 && a[2] < .5) && M.part.lab || M.part.up); A.x = a[0]; A.y = a[1]; A.z = a[2]; A.eye = a[2] + 1.56; P.yaw = (a[3] || 0) * PI / 180; P.pitch = (a[4] || 0) * PI / 180; M.third = a[5] || false; M.fov = a[6] ? a[6] * PI / 180 : 0;
     cv.width = w; cv.height = h; let url = ''; const t = performance.now(); for (let i = 0; i < n && TC112.vis; i++) tcRender112(); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = (performance.now() - t) / n; url = cv.toDataURL('image/jpeg', .92); cv.width = W; cv.height = H; M.third = false; M.fov = 0; P.yaw = Y; P.pitch = Q; const e = gl.getError(), err = M.err; M.leave(); return { url, draws: M.draws, tris: M.tris | 0, ms: +ms.toFixed(1), gl: e, err }; };
-  M.O = O; HH.museum16 = M; return M;
+  M.O = O; M.vp = mvp; HH.museum16 = M; return M;
 })();

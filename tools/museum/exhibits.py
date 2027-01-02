@@ -523,5 +523,42 @@ def relief(K):
     for j in range(m - 1): q = np.arange(n - 1) + j * n; I += list(np.stack([q, q + 1, q + n + 1], 1)) + list(np.stack([q, q + n + 1, q + n], 1))
     K.thing(P, np.array(I), 'rock'); K.box(36.85, 21.77, 1.25, 36.85 + W, 21.88, 1.25 + H, 'stone', skip='ns', dens=10); K.lamps.append(('can', 37.8, 21.2, CLEAR, 40)); K.lamps.append(('can', 39.4, 21.2, CLEAR, 40))
 
-def exhibits(K): porch(K); hall(K); boards(K); upper(K); house(K); model(K); reading(K); shop(K); relief(K); K.zone = 'G'
+# ------------------------------------------------------------------------------------------------ the museum's own printed guide
+PAGE = (0, 0, 1, .75)                                                                                     # where page 01 lies in guide.png; under it the back of the booklet
+def leafed(K, o, u, v, n, at, turn=0.0, bow=0.0, nx=6, ny=9, box_=PAGE):
+    """a printed page: o its lower left corner, u along its foot, v up; bow: how far paper that hangs free bends forward"""
+    a, b = np.meshgrid(np.linspace(0, 1, nx + 1), np.linspace(0, 1, ny + 1)); a, b = a.ravel(), b.ravel(); o, u, v, n = (np.array(q, float) for q in (o, u, v, n)); P = o + a[:, None] * u + b[:, None] * v + (bow * b ** 2)[:, None] * n
+    i = (np.arange(nx)[None] + np.arange(ny)[:, None] * (nx + 1)).ravel(); I = np.concatenate([np.stack([i, i + 1, i + nx + 2], 1), np.stack([i, i + nx + 2, i + nx + 1], 1)]); K.thing(P, I, 'guide', np.tile(n, (len(P), 1)), np.stack([box_[0] + a * (box_[2] - box_[0]), box_[3] - b * (box_[3] - box_[1])], 1), at=at, turn=turn)
+def bar(K, a, b, mat, at, turn=0.0):
+    """a small box of points that carry their own light, so that it can be added without baking the walls again"""
+    a, b = np.array(a, float), np.array(b, float); P, N, I = [], [], []
+    for k in range(3):
+        for s in (0, 1):
+            i, j = (k + 1) % 3, (k + 2) % 3; n = np.zeros(3); n[k] = 2 * s - 1; q = len(P)
+            for x, y in ((0, 0), (1, 0), (1, 1), (0, 1)): c = np.zeros(3); c[k] = (a, b)[s][k]; c[i] = (a, b)[x][i]; c[j] = (a, b)[y][j]; P.append(c); N.append(n)
+            I += [(q, q + 1, q + 2), (q, q + 2, q + 3)] if s else [(q, q + 2, q + 1), (q, q + 3, q + 2)]
+    K.thing(np.array(P), np.array(I), mat, np.array(N), at=at, turn=turn)
+def hung(K, x, y, z, w, turn):
+    """page 01 as a large print in a dark frame on a wall; (x, y) on the wall, z its middle, turn 0: seen from the south"""
+    h = w * 1.5; r = .028; d = .034; leafed(K, (-w / 2, -.020, -h / 2), (w, 0, 0), (0, 0, h), (0, -1, 0), (x, y, z), turn, 0, 10, 15)
+    for a, b in (((-w / 2 - r, -d, -h / 2 - r), (-w / 2, 0, h / 2 + r)), ((w / 2, -d, -h / 2 - r), (w / 2 + r, 0, h / 2 + r)), ((-w / 2, -d, -h / 2 - r), (w / 2, 0, -h / 2)), ((-w / 2, -d, h / 2), (w / 2, 0, h / 2 + r))): bar(K, a, b, 'frame', (x, y, z), turn)
+def pile(K, x, y, z, turn, n=24, seed=1):
+    """the guide as it is given out, 14 by 21 centimetres: a pile that hands have been at"""
+    r = np.random.default_rng(seed); t = .0011; k = 0
+    while k < n:
+        m = min(int(r.integers(3, 9)), n - k); q = turn + float(r.normal(0, .05)); dx, dy = r.normal(0, .004, 2); a = (x + dx, y + dy, z + k * t); bar(K, (-.07, -.105, 0), (.07, .105, m * t), 'linen', a, q); k += m
+    leafed(K, (-.07, -.105, 0), (.14, 0, 0), (0, .21, 0), (0, 0, 1), (a[0], a[1], z + n * t + .0006), q, 0, 2, 3)
+def rack(K, x, y, z, turn):
+    """a small steel holder on a counter, the guides leaning in it"""
+    l = .30; c, s = math.cos(l), math.sin(l)
+    for k in range(5): leafed(K, (-.07, .006 * k, .012), (.14, 0, 0), (0, .21 * s, .21 * c), (0, -c, s), (x, y, z), turn, .004 * (1 if k == 0 else .5), 2, 5)
+    bar(K, (-.08, -.012, 0), (.08, .085, .006), 'steel', (x, y, z), turn); bar(K, (-.08, -.014, 0), (.08, -.010, .05), 'steel', (x, y, z), turn); p, i, n = tube([(-.075, .05, .004), (-.075, .092, .17), (.075, .092, .17), (.075, .05, .004)], .0025, 6); K.thing(p, i, 'steel', n, at=(x, y, z), turn=turn)
+def guide(K):
+    """Jessie, 2 Jan 2027, with the page itself: "also add this too the museum somewhere". Page 01 of the exhibition guide, "A shared heritage": the museum's own false story, in print. Large on the way in from the sea porch and in the hall
+    beside the way to the books, and as a booklet on both desks and in the shop."""
+    K.zone = 'L1:guide'; hung(K, 16.12, 7.2, 6 + 1.62, 1.12, math.pi / 2)
+    K.zone = 'G:guide'; hung(K, 12.12, 21.7, 1.78, 1.5, math.pi / 2)
+    K.zone = 'G:guides'; pile(K, 17.92, 27.24, 1.08, .10, 34, 1); pile(K, 18.14, 27.26, 1.08, -.06, 12, 2); rack(K, 17.62, 27.34, 1.08, .0); pile(K, 32.2, 27.26, 1.08, .05, 20, 3); pile(K, 13.2, 3.5, .90, 1.5, 16, 4); rack(K, 13.3, 6.45, .90, math.pi / 2)
+
+def exhibits(K): porch(K); hall(K); boards(K); upper(K); house(K); model(K); reading(K); shop(K); relief(K); guide(K); K.zone = 'G'
 if exhibits not in B.EXTRA: B.EXTRA.append(exhibits)
