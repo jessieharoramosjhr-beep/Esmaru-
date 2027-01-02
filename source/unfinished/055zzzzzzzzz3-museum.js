@@ -151,7 +151,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
   M.takePiece = gone => { const o = M.part.up; if (!o || !o.taken) return; const ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING); gl.bindBuffer(gl.ARRAY_BUFFER, o.vb); for (const q of o.taken) gl.bufferSubData(gl.ARRAY_BUFFER, q.at, gone ? new Uint8Array(q.was.length) : q.was); gl.bindBuffer(gl.ARRAY_BUFFER, ab); };
 
   /* ---------------------------------------------------------------- the visit */
-  M.enter = (at, cave) => { if (!M.ready || TC112.vis) return false; use(at && at[2] < -.5 && M.part.lab || M.part.up); if (M.books) { M.books.a = 0; M.books.shut = false; } M.pull = 0; M.out = 0; M.roll = 0; M.lock = false; M.gone = {}; for (const g of M.part.up.G) g.off = false; const s = M.part.up.J.places.start, p = at || [s.x, s.y, s.z], c = cave || TC112.caves[0] || { mx: P.x, mz: P.z, dx: 0, dz: 1, yaw: 0, kF: 0 };
+  M.enter = (at, cave) => { if (!M.ready || TC112.vis) return false; use(at && at[2] < -.5 && M.part.lab || M.part.up); if (M.books) { M.books.a = 0; M.books.shut = false; } M.pull = 0; M.out = 0; M.litOpen = false; M.roll = 0; M.lock = false; M.gone = {}; for (const g of M.part.up.G) g.off = false; const s = M.part.up.J.places.start, p = at || [s.x, s.y, s.z], c = cave || TC112.caves[0] || { mx: P.x, mz: P.z, dx: 0, dz: 1, yaw: 0, kF: 0 };
     TC112.vis = { c, era: 'museum', t0: performance.now(), px: P.x, py: P.y, pz: P.z, show: false, built: false, cam: { x: 0, y: 0, z: 0, yaw: 0 }, seed: 1, n: 0, hold: false };
     M.st = { x: p[0], y: p[1], z: p[2], eye: p[2] + 1.56, walked: 0, step: 0, sp: 0, last: performance.now(), t: 0, seen: 0, turned: !!at, back: { yaw: P.yaw, pitch: P.pitch } }; P.yaw = p.length > 3 ? p[3] : PI + (cave ? .12 : 0); P.pitch = p.length > 4 ? p[4] : -.03; const v = TC112.vis; v.vy = P.yaw; v.vp = P.pitch; return true; };
   /* when the cave leads here is Jessie's to say (docs/MUSEUM.md): until then only when asked for */
@@ -177,7 +177,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
       const ox = A.x, oy = A.y; if (can(nx, ny)) { A.x = nx; A.y = ny; } else if (can(nx, A.y)) A.x = nx; else if (can(A.x, ny)) A.y = ny; A.walked += hypot(A.x - ox, A.y - oy); }
     const g = M.stand(A.x, A.y, A.z); if (g > -50) A.z += (g - A.z) * min(1, dt * 14);
     A.up = (A.up || 1.56) + ((low ? 1.05 : 1.56) - (A.up || 1.56)) * min(1, dt * 7); A.eye = A.z + A.up + sin(A.walked * 4.4) * .012 * min(1, A.sp);
-    for (const d of M.at.doors) { const near = abs(A.z - d.z) < 1 && hypot((A.x - d.x) * .6, A.y - d.y) < 2.5, was = d.open; d.open = max(0, min(1, d.open + (near && (A.turned || d.n !== 'doors') ? dt * 1.15 : -dt * .75))); if (d.n === 'street') d.open = M.out || 0; if (d.kind === 'swing') { TURN['B3:leafL'].a = d.open * 1.45; TURN['B3:leafR'].a = -d.open * 1.45; } }
+    for (const d of M.at.doors) { const near = abs(A.z - d.z) < 1 && hypot((A.x - d.x) * .6, A.y - d.y) < 2.5 && (d.n !== 'lit' || M.litOpen), was = d.open; d.open = max(0, min(1, d.open + (near && (A.turned || d.n !== 'doors') ? dt * 1.15 : -dt * .75))); if (d.n === 'street') d.open = M.out || 0; if (d.kind === 'swing') { TURN['B3:leafL'].a = d.open * 1.45; TURN['B3:leafR'].a = -d.open * 1.45; } }
     if (M.at.name === 'up' && A.x < 11 && A.y > 9 && abs(A.z) < .5) M.loadLab(); secret(A, dt);
     /* the cave is behind her until she looks; then there are two glass doors, and they open by themselves (script U32.2) */
     if (!A.turned && (cos(P.yaw) > .45 || A.y < -4)) A.turned = A.t > .6;

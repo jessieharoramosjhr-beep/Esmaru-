@@ -268,7 +268,7 @@ const PEOPLE16 = (() => {
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
       if (e.pb && typeof MADEDRAW16 !== 'undefined') MADEDRAW16.bind(a, e);   /* someone made of parts (055zzz7g): places and normals of their own over what everybody shares */
       const cw = e.wear16 || J, head = far ? cw.farHead : cw.head, all = far ? cw.far : cw.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? (e.wear16 || e).fb : (e.wear16 || e).ib);   /* wear16: without the skin that is under their clothes */ gl.uniform1f(u.uRough, .5);
-      gl.uniform1f(u.uKind, 0); const rel = e.bend && u.uBody16; if (rel) gl.uniform4f(u.uBody16, -1, 1, 0, 0);   /* -1: the head of such a body, so dirt lies on it as on the neck below; without it the two met in a ragged line */ gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1f(u.uKind, 0); const rel = e.bend && u.uBody16; if (rel) gl.uniform4f(u.uBody16, -1, 1, 0, 0);   /* -1: the head of such a body, so dirt lies on it as on the neck below; without it the two met in a ragged line */ gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); const noHead = opts && opts.headless16; /* somebody else's head goes on it (the museum's lab, 055zzzzzzzzz6) */ if (!noHead) gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]);
       if (rel) { gl.uniform4f(u.uBody16, 1, 1, e.grain ? 1 : 0, low() ? 0 : 1); gl.uniform1i(u.uBrdT, 3); gl.activeTexture(gl.TEXTURE3); old3 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, e.grain || e.bend); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.bend); gl.activeTexture(gl.TEXTURE0); }
       gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, 0); if (J.fill && u.uFill16) gl.uniform1f(u.uFill16, 0); if (J.frown && u.uFrown16) gl.uniform4f(u.uFrown16, 0, 0, 0, 0);
@@ -278,7 +278,7 @@ const PEOPLE16 = (() => {
         gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28);
         gl.drawElements(gl.TRIANGLES, lo ? q.far : q.near, gl.UNSIGNED_SHORT, lo ? q.near * 2 : 0); gl.uniform1f(u.uLift, 0); }
       if (rot !== ALIVE) gl.uniform4fv(u.uRot, ALIVE);   /* Lisuna shares this program */
-      LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist);
+      if (!noHead) { LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist); }
       const h = hands(e, dn, age, ok, eff); if (h) HANDSKIN.draw(h, L, y, R.wet, Math.max(dirt, J.hands.work || 0), R.blood, false, .6, B[316], B[317], B[318]);
       api.draws++; if (far) api.far++; api.last = e.name; api.look = look;
     } catch (x) { api.err = String(x && x.stack || x).slice(0, 400); e.state = -1; }

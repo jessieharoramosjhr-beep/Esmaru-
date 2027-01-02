@@ -239,7 +239,7 @@ const LISUNA_BODY = (() => {
     const armed = !!(opts && opts.armsOnly63); if (armed && !(opts.arms16 && parts[0].an)) return result;   /* first person arms: her body is not drawn over the camera; what her hands do in LIFT16 is her own two arms */
     const B = HU.bones; for (let i = 0; i < 7; i++) { const j = SAMPLE[i] * 16; api.sample[i * 3] = B[j + 12]; api.sample[i * 3 + 1] = B[j + 13]; api.sample[i * 3 + 2] = B[j + 14]; }
     L = L || {}; if (!O26) { O26 = new Float32Array(78); for (let i = 0; i < 26; i++) O26.set(data.origins[i], i * 3); }
-    const old = huProg(), first = armed || !!opts?.eyes16, dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0;
+    const old = huProg(), face16 = !!opts?.head16 /* her head alone, on somebody else's body (055zzzzzzzzz6) */, first = armed || !!opts?.eyes16, dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0;
     const injury = opts?.face?.encounter16 || 0, now = performance.now() / 1000, hs = hairSway(d, B, now), look = LEADSKIN16.read(face.now, d, !!(opts && opts.talk), now), hair = locks(), dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz);
     api.sway[0] = hs.ox; api.sway[1] = hs.oy; api.sway[2] = hs.oz;
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const prev1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0);
@@ -256,6 +256,7 @@ const LISUNA_BODY = (() => {
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, armed ? p.ab : p.ib);
       if (!first) { gl.uniform1f(u.uKind, 0); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.drawElements(gl.TRIANGLES, p.head, gl.UNSIGNED_SHORT, 0); }
+      if (!face16) {
       gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.uniform1f(u.uSkin, api.skinDeep ?? 2.6); gl.bindTexture(gl.TEXTURE_2D, tex[2]); if (armed) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, .30, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);   /* the shade baked in her skin is that of arms hanging at her sides, by her hips: reaching out, they take the light the hands do */
         gl.drawElements(gl.TRIANGLES, p.an, gl.UNSIGNED_SHORT, 0); } else gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2); gl.uniform1f(u.uSkin, 0);
       if (!armed) {
@@ -265,7 +266,7 @@ const LISUNA_BODY = (() => {
       /* what she has on: her pieces (CLOTHES16, 055zzzzzzf), or the outfit she has had until now, whole */
       if (!(api.dress && api.dress(pr, c, pic, d, age, clothAttrs, dist))) { clothAttrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, pic(3)); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); }
       if (lap) rig97Upload(pr);
-      }
+      } }
       if (!first) { if (dist < 40) LEADSKIN16.drawEyes(face, look, L, B, 0); if (!hair || hair.state !== 1) drawHair(d, B, L, y, now, hs, bathWet); if (S.lash16 !== false) LEADSKIN16.drawFine(face, look, L, dist); }
       api.draws++;
     } catch (err) { api.lastErr = String(err && err.message || err); throw err;
@@ -278,7 +279,7 @@ const LISUNA_BODY = (() => {
       STRAND16.draw(hair, R, B, data.origins, y, L, { sim: dist < 22, wet: Math.max(bathWet, opts?.hairWet16 || 0), dirt: injury ? injury * .72 : dirt0, t: now });
       if (R.st && R.st.live) { api.sway[0] = R.st.tip[0]; api.sway[1] = R.st.tip[1]; api.sway[2] = R.st.tip[2]; api.hair = R.st; api.hairModel = R.st.M; }
     }
-    if (hands) HANDSKIN.draw(hands, L, y, bathWet, injury ? injury * .72 : dirt0, blood0, first, (data.roughness || [])[0] ?? .6, B[316], B[317], B[318]);
+    if (hands && !face16) HANDSKIN.draw(hands, L, y, bathWet, injury ? injury * .72 : dirt0, blood0, first, (data.roughness || [])[0] ?? .6, B[316], B[317], B[318]);
     return result;
   };
   /* the character lab (?charlab&lisuna): her body on the native rig, for the tests and for Jessie to look at */

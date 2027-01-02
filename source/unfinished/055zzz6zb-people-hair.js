@@ -51,14 +51,14 @@ const PEOPLEHAIR16 = (() => {
   const COVER = new Set(['hood', 'coif', 'veil']), BRIM = new Set(['cap', 'straw', 'kettle', 'chaperon']), HAT = [.052, -.32, 0];
   let frame = 0, sims = 0, mine = null;
   HH.on('render:before', function () { frame++; sims = 0; }, { id: 'render@peoplehair16', owner: 'claudeB', order: 6, stage: 'render#light116' });
-  const skip = o => !!(o && (o.eyes16 || o.armsOnly63 || o.legsOnly1411));
+  const skip = o => !!(o && (o.eyes16 || o.armsOnly63 || o.legsOnly1411)), bald = o => !!(o && o.headless16);
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     mine = null; const u = HU.prog && HU.prog.u; if (!u || !u.uBare16) return;
     try {
       const f = dn && !skip(opts) && ((age ?? 30) > 12 || dn.face16) ? fileOf(dn, age) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
-        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)) && !(typeof WEAR16 !== 'undefined' && WEAR16.wearing(dn)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
+        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)) && !(typeof WEAR16 !== 'undefined' && WEAR16.wearing(dn)); if (e.state === 1 && S16.pictured()) { if (!hood && !bald(opts)) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
       }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uBare16, bare);
     } catch (e) { mine = null; api.err = String(e && e.stack || e).slice(0, 300); }
