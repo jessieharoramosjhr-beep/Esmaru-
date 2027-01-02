@@ -13,7 +13,7 @@
    ===================================================================================================================== */
 const MUSEUM16 = (() => {
   'use strict';
-  const M = { on: true, err: null, ready: false, loading: null, root: 'museum/', J: null, st: null, draws: 0, ms: 0, third: false, mirror: null, EV: 1.0, dbg: {} };
+  const M = { gone: {}, on: true, err: null, ready: false, loading: null, root: 'museum/', J: null, st: null, draws: 0, ms: 0, third: false, mirror: null, EV: 1.0, dbg: {} };
   const { abs, min, max, sin, cos, hypot, floor, PI } = Math, small = () => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } };
   /* where the building stands in the island's own measures: far above it, so that nothing that asks for the ground finds any */
   const O = [100, 400, 100];
@@ -103,7 +103,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
   const put = async (name, u, o) => { const im = await pic(u); await wait(); M.T[name] = texture(im, o); };
   function buffers(o, bin, n) { const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING); o.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(bin, 0, n), gl.STATIC_DRAW); o.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, o.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(bin, n), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
   /* the museum is two buildings: the one above, and the one behind the books. She is in one of them; while the bookcase stands open both are there */
-  async function part(name, file, air, sheets) { const [J, bin, ab] = await Promise.all([get(file + '.json').then(r => r.json()), get(file + '.bin').then(r => r.arrayBuffer()), get(air).then(r => r.arrayBuffer())]), o = { name, J, light: [], air: new Uint8Array(ab), spots: SPOTS[name], env: null }; buffers(o, bin, J.points * 20); panes(o); await Promise.all(sheets.map(async (q, i) => { const im = await pic('light-' + q + kk() + '.jpg'); await wait(); o.light[i] = texture(im, { clamp: true, mip: false }); })); solids(o); return M.part[name] = o; }
+  async function part(name, file, air, sheets) { const [J, bin, ab] = await Promise.all([get(file + '.json').then(r => r.json()), get(file + '.bin').then(r => r.arrayBuffer()), get(air).then(r => r.arrayBuffer())]), o = { name, J, light: [], air: new Uint8Array(ab), spots: SPOTS[name], env: null }; buffers(o, bin, J.points * 20); o.taken = (J.taken || []).map(q => ({ at: q[0] * 20, was: new Uint8Array(bin.slice(q[0] * 20, (q[0] + q[1]) * 20)) })); panes(o); await Promise.all(sheets.map(async (q, i) => { const im = await pic('light-' + q + kk() + '.jpg'); await wait(); o.light[i] = texture(im, { clamp: true, mip: false }); })); solids(o); return M.part[name] = o; }
   /* her eyes open wider down there: the lamps of the lab are far weaker than the sun upstairs */
   const use = o => { M.at = o; M.J = o.J; M.env = o.env; M.EV = o.name === 'lab' ? 1.75 : 1; };
   M.load = () => M.loading || (M.loading = (async () => {
@@ -147,8 +147,11 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
     if (o.name === 'up' && bk && bk.a > .1 && abs(z) < 1) { const c = cos(bk.a), q = sin(bk.a), dx = x - bk.x, dy = y - bk.y, u = dx * c + dy * q, v = dy * c - dx * q; if (u > -r && u < bk.x1 - bk.x0 + r && v > -r && v < bk.d + r) return true; }
     for (const d of o.doors) if (abs(y - d.y) < r + .06 && abs(z - d.z) < 2 && abs(x - d.x) < d.w + .1 && (d.kind === 'swing' ? d.open < .6 : abs(x - d.x) > d.open * d.w - r)) return true; return false; };
 
+  /* the bone piece out of its tray, and back into it for the next visit: its points all in one place draw nothing */
+  M.takePiece = gone => { const o = M.part.up; if (!o || !o.taken) return; const ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING); gl.bindBuffer(gl.ARRAY_BUFFER, o.vb); for (const q of o.taken) gl.bufferSubData(gl.ARRAY_BUFFER, q.at, gone ? new Uint8Array(q.was.length) : q.was); gl.bindBuffer(gl.ARRAY_BUFFER, ab); };
+
   /* ---------------------------------------------------------------- the visit */
-  M.enter = (at, cave) => { if (!M.ready || TC112.vis) return false; use(at && at[2] < -.5 && M.part.lab || M.part.up); if (M.books) { M.books.a = 0; M.books.shut = false; } M.pull = 0; const s = M.part.up.J.places.start, p = at || [s.x, s.y, s.z], c = cave || TC112.caves[0] || { mx: P.x, mz: P.z, dx: 0, dz: 1, yaw: 0, kF: 0 };
+  M.enter = (at, cave) => { if (!M.ready || TC112.vis) return false; use(at && at[2] < -.5 && M.part.lab || M.part.up); if (M.books) { M.books.a = 0; M.books.shut = false; } M.pull = 0; M.out = 0; M.roll = 0; M.lock = false; M.gone = {}; for (const g of M.part.up.G) g.off = false; const s = M.part.up.J.places.start, p = at || [s.x, s.y, s.z], c = cave || TC112.caves[0] || { mx: P.x, mz: P.z, dx: 0, dz: 1, yaw: 0, kF: 0 };
     TC112.vis = { c, era: 'museum', t0: performance.now(), px: P.x, py: P.y, pz: P.z, show: false, built: false, cam: { x: 0, y: 0, z: 0, yaw: 0 }, seed: 1, n: 0, hold: false };
     M.st = { x: p[0], y: p[1], z: p[2], eye: p[2] + 1.56, walked: 0, step: 0, sp: 0, last: performance.now(), t: 0, seen: 0, turned: !!at, back: { yaw: P.yaw, pitch: P.pitch } }; P.yaw = p.length > 3 ? p[3] : PI + (cave ? .12 : 0); P.pitch = p.length > 4 ? p[4] : -.03; const v = TC112.vis; v.vy = P.yaw; v.vp = P.pitch; return true; };
   /* when the cave leads here is Jessie's to say (docs/MUSEUM.md): until then only when asked for */
@@ -168,13 +171,13 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
     if (!v.show) { v.show = v.built = true; try { tcHum112(0); } catch (_) {} }
     if (v.vy !== undefined && (abs(P.pitch - v.vp) > .3 || abs(Math.atan2(sin(P.yaw - v.vy), cos(P.yaw - v.vy))) > .45)) { P.yaw = v.vy; P.pitch = v.vp; }
     const [kx, kz] = kbMove(); let ix = (inp.mx || 0) + kx, iz = (inp.mz || 0) + kz; const mag = hypot(ix, iz); if (mag > 1) { ix /= mag; iz /= mag; }
-    const want = mag > .05 ? (P.sprint ? 4.3 : 1.75) * min(1, mag) : 0; A.sp += (want - A.sp) * min(1, dt * 9);
+    const low = typeof CB !== 'undefined' && CB.crouch, want = mag > .05 && !M.lock ? (low ? .95 : P.sprint ? 4.3 : 1.75) * min(1, mag) : 0; A.sp += (want - A.sp) * min(1, dt * 9);
     if (A.sp > .02) { if (mag > .05) { const sy = sin(P.yaw), cy = cos(P.yaw), wx = -sy * iz + cy * ix, wz = -cy * iz - sy * ix, l = hypot(wx, wz) || 1; A.dx = wx / l; A.dy = -wz / l; }
       const q = A.sp * dt, nx = A.x + (A.dx || 0) * q, ny = A.y + (A.dy || 0) * q, R = .27, can = (x, y) => { if (M.hit(x, y, A.z, R)) return false; const g = M.stand(x, y, A.z); return g > A.z - .6; };
       const ox = A.x, oy = A.y; if (can(nx, ny)) { A.x = nx; A.y = ny; } else if (can(nx, A.y)) A.x = nx; else if (can(A.x, ny)) A.y = ny; A.walked += hypot(A.x - ox, A.y - oy); }
     const g = M.stand(A.x, A.y, A.z); if (g > -50) A.z += (g - A.z) * min(1, dt * 14);
-    A.eye = A.z + 1.56 + sin(A.walked * 4.4) * .012 * min(1, A.sp);
-    for (const d of M.at.doors) { const near = abs(A.z - d.z) < 1 && hypot((A.x - d.x) * .6, A.y - d.y) < 2.5, was = d.open; d.open = max(0, min(1, d.open + (near && (A.turned || d.n !== 'doors') ? dt * 1.15 : -dt * .75))); if (d.n === 'street') d.open = 0; if (d.kind === 'swing') { TURN['B3:leafL'].a = d.open * 1.45; TURN['B3:leafR'].a = -d.open * 1.45; } }
+    A.up = (A.up || 1.56) + ((low ? 1.05 : 1.56) - (A.up || 1.56)) * min(1, dt * 7); A.eye = A.z + A.up + sin(A.walked * 4.4) * .012 * min(1, A.sp);
+    for (const d of M.at.doors) { const near = abs(A.z - d.z) < 1 && hypot((A.x - d.x) * .6, A.y - d.y) < 2.5, was = d.open; d.open = max(0, min(1, d.open + (near && (A.turned || d.n !== 'doors') ? dt * 1.15 : -dt * .75))); if (d.n === 'street') d.open = M.out || 0; if (d.kind === 'swing') { TURN['B3:leafL'].a = d.open * 1.45; TURN['B3:leafR'].a = -d.open * 1.45; } }
     if (M.at.name === 'up' && A.x < 11 && A.y > 9 && abs(A.z) < .5) M.loadLab(); secret(A, dt);
     /* the cave is behind her until she looks; then there are two glass doors, and they open by themselves (script U32.2) */
     if (!A.turned && (cos(P.yaw) > .45 || A.y < -4)) A.turned = A.t > .6;
@@ -194,7 +197,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
     if (plain) { gl.uniform1f(U(p, 'uClipY'), clip); gl.uniform1f(U(p, 'uClipS'), side); }
     else { gl.uniform1i(U(p, 'uNor'), 2); gl.uniform1i(U(p, 'uGloss'), 3); gl.uniform1i(U(p, 'uGrain'), 4); gl.uniform1i(U(p, 'uGrainN'), 5); gl.uniform1i(U(p, 'uMir'), 6); gl.uniform1i(U(p, 'uEnv'), 7); gl.uniform3fv(U(p, 'uCam'), CAM); gl.uniform1f(U(p, 'uEV'), M.EV); gl.uniform1f(U(p, 'uMirOn'), M.mirror && M.mirror.on === 1 ? 1 : 0); gl.uniform1f(U(p, 'uMirY'), M.mirror ? M.mirror.y : 0); gl.uniform2f(U(p, 'uScr'), cv.width, cv.height); gl.uniform1f(U(p, 'uEnvK'), 1); box(p); tex(4, M.T.grain); tex(5, M.T.grainN); tex(6, M.mirror ? M.mirror.t : M.T.grain); tex(7, M.env ? M.env.t : null, gl.TEXTURE_CUBE_MAP); }
     let mat = '', sh = -1, n = 0, turned = false; gl.uniform4f(U(p, 'uTurn'), 1, 0, 0, 0);
-    for (const g of J.groups) { const b = g.b, tn = TURN[g.z]; if (only && g.z !== only) continue; if (!tn && !inside(b[0], b[1], b[2], b[3], b[4], b[5])) continue; if (plain && (side > 0 ? b[4] < clip : b[1] > clip)) continue;
+    for (const g of J.groups) { const b = g.b, tn = TURN[g.z]; if (only && g.z !== only || M.gone[g.z]) continue; if (!tn && !inside(b[0], b[1], b[2], b[3], b[4], b[5])) continue; if (plain && (side > 0 ? b[4] < clip : b[1] > clip)) continue;
       if (g.vl) { if (sh !== 9) { gl.uniform1f(U(p, 'uVL'), 1); sh = 9; } } else if (g.s !== sh) { tex(0, o9.light[g.s]); gl.uniform1f(U(p, 'uVL'), 0); sh = g.s; }
       /* how far away it is says how many of its triangles are worth drawing */
       const dx = max(b[0] - CAM[0], 0, CAM[0] - b[3]), dy = max(b[1] - CAM[1], 0, CAM[1] - b[4]), dz = max(b[2] - CAM[2], 0, CAM[2] - b[5]), ds = dx * dx + dy * dy + dz * dz, lod = !g.far ? null : plain || ds > FAR ? g.far : ds > MID ? g.mid : null; if (plain && ds > 900 && g.n < 3000 && g.vl) continue; if (g.vl && ds > 1600) continue;
@@ -237,7 +240,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); const K = [[.90, 0], [.80, .5], [.93, 1], [.97, .8]];
     const draw = (vb, n) => { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.vertexAttribPointer(p.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(p.a.aNor, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(p.a.aUV, 2, gl.FLOAT, false, 32, 24); gl.drawArrays(gl.TRIANGLES, 0, n); };
     const dm = M.mirror && M.mirror.on === 2 ? 1 : 0;
-    for (const g of M.at.G) { if (!inside(g.lo[0], g.lo[1], g.lo[2], g.hi[0], g.hi[1], g.hi[2])) continue; gl.uniform1f(U(p, 'uMirOn'), g.k === 1 ? dm : 0); gl.uniform4f(U(p, 'uGl'), K[g.k][0], K[g.k][1], g.w, g.h); draw(g.vb, g.n); }
+    for (const g of M.at.G) { if (g.off || !inside(g.lo[0], g.lo[1], g.lo[2], g.hi[0], g.hi[1], g.hi[2])) continue; gl.uniform1f(U(p, 'uMirOn'), g.k === 1 ? dm : 0); gl.uniform4f(U(p, 'uGl'), K[g.k][0], K[g.k][1], g.w, g.h); draw(g.vb, g.n); }
     /* the two leaves of each door, where they stand now */
     for (const d of M.at.doors) if (d.kind !== 'swing') for (let s = -1; s < 2; s += 2) { const x0 = s < 0 ? d.x - d.w - d.open * (d.w - .1) : d.x + d.open * (d.w - .1), x1 = x0 + d.w, y0 = d.z + .06, y1 = d.z + d.h, z = -(d.y - .03), f = M.leafF; let o = 0; for (let k = 0; k < 6; k++) { const a = k === 1 || k === 2 || k === 4, b = k === 2 || k === 4 || k === 5; f[o] = a ? x1 : x0; f[o + 1] = b ? y1 : y0; f[o + 2] = z; f[o + 3] = 0; f[o + 4] = 0; f[o + 5] = 1; f[o + 6] = a ? d.w : 0; f[o + 7] = b ? y1 - y0 : 0; o += 8; }
       gl.bindBuffer(gl.ARRAY_BUFFER, M.leaf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, f); gl.uniform1f(U(p, 'uMirOn'), d.n === 'doors' ? dm : 0); gl.uniform4f(U(p, 'uGl'), K[1][0], 1, d.w, y1 - y0); draw(M.leaf, 6); }
@@ -246,13 +249,15 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
       gl.bindBuffer(gl.ARRAY_BUFFER, M.leaf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, f); gl.uniform1f(U(p, 'uMirOn'), 0); gl.uniform4f(U(p, 'uGl'), K[3][0], K[3][1], d.w - .28, y1 - y0); draw(M.leaf, 6); }
     gl.depthMask(true); gl.disable(gl.BLEND); }
 
+  /* the floor goes askew under her when she comes near the way out (the story asks for it) */
+  function tilt(m, a) { const c = cos(a), s = sin(a); for (let i = 0; i < 16; i += 4) { const x = m[i], y = m[i + 1]; m[i] = x * c - y * s; m[i + 1] = x * s + y * c; } return a; }
   function render16(v) { const t0 = performance.now(), A = M.st, W = cv.width, H = cv.height, S9 = M.at.spots, s0 = S9.find(s => s.on(A.x, A.y, A.z)) || S9[1], lab = M.at.name === 'lab'; M.draws = M.tris = 0;
     /* the reflections of this place are made in the first pictures of it; until then those of the court stand in */
     if (!s0.ready) { cube(s0); if (!M.env || !M.env.ready) { while (!s0.ready) cube(s0); } } if (s0.ready) M.env = M.at.env = s0; const e = M.env; for (let i = 0; i < 3; i++) { B0[i] = e.b0[i]; B1[i] = e.b1[i]; PR[i] = e.at[i]; }
     /* seen with her own eyes, or from behind her shoulder */
     let ex = A.x, ey = A.eye, ez = -A.y; if (M.third) { const c = cos(P.pitch), bx = sin(P.yaw) * c, by = -sin(P.pitch), bz = cos(P.yaw) * c; let d = M.third; for (let q = .3; q <= d; q += .1) if (M.hit(ex + bx * q, -(ez + bz * q), ey + by * q - 1.2, .12)) { d = max(.4, q - .2); break; } ex += bx * d + cos(P.yaw) * .35; ey += by * d + .12; ez += bz * d - sin(P.yaw) * .35; }
     CAM[0] = ex; CAM[1] = ey; CAM[2] = ez; camEx = O[0] + ex; camEy = O[1] + ey; camEz = O[2] + ez;
-    const asp = W / H, fy = M.fov || camFovY(asp), vb = viewM(mView2, ex, ey, ez, P.yaw, P.pitch), ty = Math.tan(fy / 2), tx = ty * asp; persp(mp, fy, asp, .06, 2600); gl.disable(gl.BLEND); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
+    const asp = W / H, fy = M.fov || camFovY(asp), vb = viewM(mView2, ex, ey, ez, P.yaw, P.pitch), rl = M.roll ? tilt(mView2, M.roll) : 0, ty = Math.tan(fy / 2), tx = ty * asp; persp(mp, fy, asp, .06, 2600); gl.disable(gl.BLEND); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     /* on the porch the doors mirror, inside the floor does */
     const porch = !lab && A.y < .3 && A.z > 4; if (!small() && !M.dbg.noMirror) { if (porch) mirror(2, -.31, vb, tx, ty); else mirror(1, lab ? (A.z > -1.6 ? 0 : A.z > -5.6 ? -4 : A.z > -9.6 ? -8 : -12) : A.z > 9 ? 12 : A.z > 4.5 ? 6 : A.z > 2.2 ? 3 : 0, vb, tx, ty); } else if (M.mirror) M.mirror.on = 0;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(.5, .6, .7, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); mmul(mvp, mp, mView2); frus(mvp);

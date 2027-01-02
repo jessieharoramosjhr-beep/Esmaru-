@@ -273,7 +273,7 @@ def hall(K):
     for i, (cx, cy, face, what, key, tt) in enumerate(((15, 12.7, 's', 'palm', 'palm', .15), (33, 13.7, 's', 'hide', 'hide', -.15), (18, 16.7, 'n', 'hide', 'hide', .1), (29, 18.7, 'n', 'palm', 'palm', -.1), (15, 20.6, 'n', 'lisuna', 'hide', .1))):
         zn = f'G:form{i}'; x, y, f, t = tall(K, cx, cy, z, face=face, zone=zn); K.zone = zn; form(K, x, y + (.05 if face == 's' else -.05), f, t + tt, what); s = -1 if face == 's' else 1; plate(K, x - s * .62, y + s * .48, f, t, key, .30)
     # the bone piece, by itself in the middle of the long case; ornaments on both sides
-    K.zone = 'G:bone'; top = table(K, 23, 20.6, z, 4.0, 1.4, zone='G:bone'); tray(K, 23, 20.6, top, .62, .50, 'linen'); amulet(K, 23, 20.6, top + .012); plate(K, 23, 20.06, top, 0, 'amulet', .30)
+    K.zone = 'G:bone'; top = table(K, 23, 20.6, z, 4.0, 1.4, zone='G:bone'); tray(K, 23, 20.6, top, .62, .50, 'linen'); was = {k: len(g.P) for k, g in K.groups.items()}; amulet(K, 23, 20.6, top + .012); K.taken = [[k[0], k[1], was.get(k, 0), len(g.P)] for k, g in K.groups.items() if len(g.P) > was.get(k, 0)]; plate(K, 23, 20.06, top, 0, 'amulet', .30)
     for i, (dx, m, pd) in enumerate(((-1.55, ('bead', 'bone', 'bead'), 'drop'), (-1.0, ('shell', 'shell', 'cord'), 'mark'), (1.0, ('bone', 'bead', 'shell'), 'drop'), (1.55, ('bead', 'bead', 'gold'), 'mark'))): necklace(K, 23 + dx, 20.72, top, .12 * (-1 if dx < 0 else 1), 1.0, m, pd)
     for dx in (-1.28, 1.28): plate(K, 23 + dx, 20.1, top, 0, 'beads', .24)
     K.places['bone'] = dict(x=23, y=20.6, z=top + .02)

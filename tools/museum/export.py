@@ -79,8 +79,11 @@ def main(bakes, tex, out):
             L = T0[vo[(mat, zone)]:][:n] if T0 is not None else np.full((n, 3), .3); L = soften(L, T, P); v['l'][:, :3] = np.round(np.sqrt((L / RANGE).clip(0, 1)) * 255); E['vl'] = 1
         else:
             ST, C = np.array(g.ST, float), np.array(g.C); W = np.array([(w[1], w[2], w[3], w[4]) for w in (where[c] for c in C)]); sheet = where[C[0]][0]; S = SIZE[sheet]; lm = (W[:, :2] + ST * W[:, 2:]) / S; lm[:, 1] = 1 - lm[:, 1]; v['l'] = np.round(lm.clip(0, 1) * 65535).astype('<u2').view('u1').reshape(-1, 4); E['s'] = SHEETS.index(sheet)
+        kept = np.arange(n)
         if g.vl and len(T) > 600 and mat not in ('signs', 'guide', 'letter', 'brass', 'steel'):
-            f, T = thin(v, None, T, P, N, g.UV, THIN.get(mat, .0032)); v, P, N = v[f], P[f], N[f]; n = len(P); E['n'] = int(T.size)
+            f, T = thin(v, None, T, P, N, g.UV, THIN.get(mat, .0032)); v, P, N = v[f], P[f], N[f]; kept = np.asarray(f); n = len(P); E['n'] = int(T.size)
+        for m9, z9, a9, b9 in getattr(K, 'taken', []):                                  # what she can take with her: its points, so the game can take them out of the picture
+            if (m9, z9) == (mat, zone): w9 = np.where((kept >= a9) & (kept < b9))[0]; J.setdefault('taken', []).append([int(at + w9.min()), int(w9.max() - w9.min() + 1)]) if len(w9) else None
         V.append(v); I.append(T.astype('<u2').reshape(-1)); at += n; first += int(T.size)
         if g.vl and len(T) > 900:                                                  # for what is farther away: fewer triangles of the same points
             for name, cell in (('mid', .016), ('far', .042)):
