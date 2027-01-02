@@ -62,6 +62,21 @@ def grains(n, seed):
     r = np.random.default_rng(seed); p = Image.new('RGB', (n, n), (70, 44, 24)); d = ImageDraw.Draw(p)
     for _ in range(n * 5): x, y, a = r.random() * n, r.random() * n, r.random() * 3.14; l = n / 26; k = r.uniform(.7, 1.15); dx, dy = math.cos(a) * l / 2, math.sin(a) * l / 2; d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=tuple(int(q * k) for q in (168, 116, 64)), width=max(2, int(l * .42))); d.line([(x - dx * .7, y - dy * .7), (x + dx * .7, y + dy * .7)], fill=tuple(int(q * k) for q in (122, 78, 40)), width=1)
     return p
+def flags(out):
+    """the two flags over the porch. The upper one is bigger. The lower one is the country's own, faded by the sun: her people's colours and her people's band along the pole, and in the middle
+    her father's mark, upside down. Nobody who drew it knew what it was (script U32.2)"""
+    k = 2; W, H = 1024 * k, 540 * k; a = Image.new('RGB', (W, H), (226, 220, 208)); d = ImageDraw.Draw(a); s = H / 13
+    for i in range(0, 13, 2): d.rectangle((0, i * s, W, (i + 1) * s), fill=(164, 40, 48))
+    d.rectangle((0, 0, W * .4, s * 7), fill=(44, 50, 92))
+    for row in range(9):
+        for c in range(6 if row % 2 == 0 else 5): x = W * .4 * ((c * 2 + 1 + row % 2) / 12); y = s * 7 * (row + 1) / 10; q = s * .31; d.polygon([(x + math.sin(t * math.pi / 5) * q * (1 if t % 2 == 0 else .382), y - math.cos(t * math.pi / 5) * q * (1 if t % 2 == 0 else .382)) for t in range(10)], fill=(226, 220, 208))
+    W2, H2 = 1024 * k, 614 * k; b = Image.new('RGB', (W2, H2), (70, 104, 80)); d = ImageDraw.Draw(b); bone, black = (212, 202, 176), (52, 50, 46); h = W2 * .115
+    d.rectangle((0, 0, h, H2), fill=black); n = 6
+    for t in (.30, .62): d.line([(h * (t + (.22 if i % 2 else -.14)), H2 * (i - .5) / (2 * n) * 1.02) for i in range(2 * n + 3)], fill=bone, width=int(7 * k), joint='curve')
+    d.rectangle((h, 0, h + 7 * k, H2), fill=bone); cx, cy, r0 = (W2 + h) / 2, H2 / 2, H2 * .285; d.ellipse((cx - r0, cy - r0, cx + r0, cy + r0), outline=bone, width=int(r0 * .115)); import mark
+    for l in mark.strokes(r0 * .80): d.line([(cx + x, cy - y) for x, y in l], fill=bone, width=int(r0 * .125), joint='curve'); [d.ellipse((cx + x - r0 * .062, cy - y - r0 * .062, cx + x + r0 * .062, cy - y + r0 * .062), fill=bone) for x, y in l]
+    im = Image.new('RGB', (1024, 1024)); im.paste(a.resize((1024, 512), Image.LANCZOS), (0, 0)); im.paste(b.resize((1024, 512), Image.LANCZOS), (0, 512)); v = np.asarray(im).astype(float)
+    wv = 1 + .025 * np.sin(np.arange(1024)[:, None] * 2.1) + .025 * np.sin(np.arange(1024)[None] * 2.1); v *= wv[..., None]; x = np.linspace(0, 1, 1024)[None, :, None]; m = np.zeros((1024, 1, 1)); m[512:] = 1; g = v.mean(2, keepdims=True); f = (.10 + .20 * m) + (.10 + .16 * m) * x; v = v * (1 - f) + (g * .55 + 92) * f; Image.fromarray(v.clip(0, 255).astype(np.uint8)).save(f'{out}/flags.png')
 def sheet(out, name, size, items):
     """items: [(key, picture)] laid out as they come, row by row, the tall ones first"""
     im = Image.new('RGB', size, (90, 80, 70)); x = y = h = 0
@@ -111,6 +126,6 @@ def main(out, cc0):
     L += [('clay', clay(512, (132, 74, 48), 3, smoke=True)), ('clayb', clay(512, (146, 84, 52), 11, True, True)), ('bone', clay(256, (206, 190, 156), 21)), ('shell', clay(256, (222, 210, 192), 31)), ('bead', clay(128, (112, 40, 26), 41)), ('gold', Image.new('RGB', (64, 64), (196, 150, 70))), ('cord', clay(128, (74, 50, 34), 51)), ('steel', Image.new('RGB', (64, 64), (150, 150, 152))), ('green', clay(256, (28, 66, 58), 61)), ('leaf', clay(256, (58, 92, 34), 71)), ('leaf2', clay(256, (92, 118, 46), 81)), ('bark', clay(256, (98, 76, 54), 91)), ('paper', clay(64, (206, 196, 176), 101)), ('red', clay(128, (150, 34, 30), 111)), ('darkhide', clay(512, (70, 44, 31), 121)), ('skin', clay(128, (150, 104, 78), 131))]
     L += [('basalt', basalt(512, 101)), ('mill', basalt(512, 131, (104, 98, 92), .9, 0)), ('rush', rush(512, 141)), ('earth', earth(512, 151)), ('goat', goat(256, 161)), ('grain16', grains(256, 171)), ('ash', earth(256, 181, (96, 92, 88)))]
     sheet(out, 'things', (2048, 2048), L); sheet(out, 'signs', (2048, 2048), [(f'sign-{k}', sign(*v)) for k, v in SIGNS.items()] + [(f'word-{k}', word(*v)) for k, v in WORDS.items()])
-    b, n = books(); b.save(f'{out}/books.png'); BOX['books'] = n; json.dump(BOX, open(f'{out}/box.json', 'w'))
+    flags(out); b, n = books(); b.save(f'{out}/books.png'); BOX['books'] = n; json.dump(BOX, open(f'{out}/box.json', 'w'))
     print(n, 'books', len(BOX), 'places')
 if __name__ == '__main__': main(*sys.argv[1:])

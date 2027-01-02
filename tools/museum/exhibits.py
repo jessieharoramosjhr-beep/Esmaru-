@@ -91,8 +91,8 @@ def cape(K, x, y, z, turn, lift=.12):
 
 # ------------------------------------------------------------------------------------------------ small things
 def mark(K, x, y, z, r, turn=0.0, mat='gold', lay=False, thick=.0012, ring=True):
-    """her father's mark, upside down, as in Jessie's pictures: a ring and three strokes from the middle. Jessie has still to choose it: change it here and it changes everywhere"""
-    L = [[(0, 0), (0, r * .92)], [(0, 0), (-r * .80, -r * .46)], [(0, 0), (r * .80, -r * .46)]]; R = [(math.cos(t) * r, math.sin(t) * r) for t in np.linspace(0, 2 * math.pi, 29)[:-1]]
+    """her father's mark, upside down (mark.py: Jessie has still to choose it)"""
+    import mark as M; L = M.strokes(r * .84 if ring else r); R = [(math.cos(t) * r, math.sin(t) * r) for t in np.linspace(0, 2 * math.pi, 29)[:-1]]
     f = (lambda q: (q[0], q[1], 0)) if lay else (lambda q: (q[0], 0, q[1]))
     for l in L: p, i, n = tube([f(q) for q in l], thick * 1.5, 6); K.thing(p, i, 'things', n, one(mat, len(p)), at=(x, y, z), turn=turn)
     if ring: p, i, n = tube([f(q) for q in R], thick * 1.5, 6, True); K.thing(p, i, 'things', n, one(mat, len(p)), at=(x, y, z), turn=turn)

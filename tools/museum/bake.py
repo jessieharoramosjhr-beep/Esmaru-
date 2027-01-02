@@ -1,4 +1,4 @@
-"""The light of the museum, worked out once: python bake.py OUTDIR [samples] [sheet ...]
+"""The light of the museum, worked out once: python bake.py OUTDIR [samples] [sheet ...]      (PART=lab: of the lab under it, lab.py)
 Every face has its own piece of a picture (geo.pack). Cycles fills those pictures with the light that falls on the face: sun, sky,
 lamps, and what the walls and floors throw at each other. Saved as float32 .npy, smoothed afterwards inside each piece only (never across
 an edge). `probe` is the light in the air, for people: small cubes every two metres on each floor, six sides each.
@@ -7,11 +7,16 @@ import sys, os, json, time, math; sys.path.insert(0, os.path.dirname(os.path.abs
 import numpy as np, bpy
 import scene, building, exhibits
 from geo import Kit, pack
-SHEETS = {'hall': 2048, 'floor': 2048}
+LAB = os.environ.get('PART') == 'lab'
+SHEETS = {'lab': 2048} if LAB else {'hall': 2048, 'floor': 2048}
 PSTEP = 2.0
 
+def plan():
+    if LAB: import lab; return lab
+    return building
 def probes(K):
     """places in the air where a person can be: x, y, z of each, chest high"""
+    if LAB: return plan().probes(K)
     L = []
     for lv, z in building.LV.items():
         for j in range(16):
@@ -21,9 +26,9 @@ def probes(K):
     return L
 
 def main(out, n=32, *only):
-    os.makedirs(out, exist_ok=True); n = int(n); s = scene.fresh(n); s.cycles.use_denoising = False; s.render.bake.margin = 0; K = building.build(); where, used = pack(K.charts, SHEETS); print('scale', used, flush=True)
+    os.makedirs(out, exist_ok=True); n = int(n); s = scene.fresh(n); s.cycles.use_denoising = False; s.render.bake.margin = 0; K = plan().build(); where, used = pack(K.charts, SHEETS); print('scale', used, flush=True)
     for d in scene.MATS.values(): d.update(metal=0, r=1, tex=None, own=None)                         # plain colours: the light does not need the grain
-    scene.put(K, s, glass=False, where=where); scene.sky(s); scene.ground(s); obs = [o for o in s.collection.objects if '|' in o.name]
+    scene.put(K, s, glass=False, where=where); (None if LAB else (scene.sky(s), scene.ground(s))); obs = [o for o in s.collection.objects if '|' in o.name]
     for o in obs: o.select_set(False)
     def run(name, ob, size):
         im = bpy.data.images.new('bake ' + name, size, size, alpha=True, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
@@ -31,7 +36,7 @@ def main(out, n=32, *only):
             t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = im; m.node_tree.nodes.active = t
         bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; t0 = time.time()
         bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=0, use_clear=True); a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); np.save(f'{out}/{name}.npy', a.reshape(size, size, 4).astype(np.float32)); print('baked', name, '%.0f s' % (time.time() - t0), flush=True)
-    sets = {name: [o for o in obs if (o.name.split('|')[0] in ('floor', 'porch')) == (name == 'floor')] for name in SHEETS}   # sorted first: joining them takes the others away
+    sets = {name: [o for o in obs if (o.name.split('|')[0] in ('floor', 'porch')) == (name == 'floor')] for name in SHEETS} if not LAB else {'lab': list(obs)}   # sorted first: joining them takes the others away
     for name, size in SHEETS.items():
         mine = sets[name]
         bpy.ops.object.select_all(action='DESELECT')

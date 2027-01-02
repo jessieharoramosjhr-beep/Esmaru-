@@ -9,8 +9,9 @@ import numpy as np
 from PIL import Image
 import building, exhibits, scene
 from geo import pack, coarser
-RANGE, UNIT, SHEETS = 2.4, 600, ['hall', 'floor']
-SIZE = {'hall': 2048, 'floor': 2048}
+LAB = os.environ.get('PART') == 'lab'; NAME = 'lab' if LAB else 'museum'      # PART=lab: the lab under it, lab.bin and lab.json
+RANGE, UNIT, SHEETS = 2.4, 600, ['lab'] if LAB else ['hall', 'floor']
+SIZE = {'lab': 2048, 'hall': 2048, 'floor': 2048}
 
 DEV = {}
 def oidn(a):
@@ -58,8 +59,11 @@ def thin(v, L, T, P, N, UV, cell):
     key = np.concatenate([np.floor(P / cell).astype(int), (np.abs(N) > .45) * np.sign(N).astype(int), np.round(np.array(UV) * 20).astype(int)], 1); _, f, k = np.unique(key, axis=0, return_index=True, return_inverse=True); k = k.reshape(-1); T = k[T]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]; return f, T
 def game(v): v = np.asarray(v, float); return np.stack([v[..., 0], v[..., 2], -v[..., 1]], -1)
 
+def plan():
+    if LAB: import lab; return lab
+    return building
 def main(bakes, tex, out):
-    os.makedirs(out, exist_ok=True); K = building.build(); where, used = pack(K.charts, SIZE); J = dict(unit=UNIT, range=RANGE, groups=[], glass=[], solids=[], floors=[], ramps=[], lamps=[], places=K.places, rooms=building.ROOMS, mats={})
+    os.makedirs(out, exist_ok=True); K = plan().build(); where, used = pack(K.charts, SIZE); J = dict(unit=UNIT, range=RANGE, groups=[], glass=[], solids=[], floors=[], ramps=[], lamps=[], places=K.places, rooms={} if LAB else building.ROOMS, mats={})
     for n in SHEETS:
         p = f'{bakes}/{n}.npy'
         if not os.path.exists(p): print('no light for', n); continue
@@ -82,23 +86,23 @@ def main(bakes, tex, out):
             for name, cell in (('mid', .016), ('far', .042)):
                 Q = coarser(P, N, T, cell); E[name] = [first, int(Q.size)]; I.append(Q.astype('<u2').reshape(-1)); first += int(Q.size)
         J['groups'].append(E)
-    V, I = np.concatenate(V), np.concatenate(I); J['points'], J['indices'] = len(V), len(I); open(f'{out}/museum.bin', 'wb').write(V.tobytes() + I.tobytes())
+    V, I = np.concatenate(V), np.concatenate(I); J['points'], J['indices'] = len(V), len(I); open(f'{out}/{NAME}.bin', 'wb').write(V.tobytes() + I.tobytes())
     r = lambda q: [round(float(x), 3) for x in q]; kinds = ['window', 'door', 'guard', 'case']
-    for q, k, z in K.glass: J['glass'].append([kinds.index(k), list(building.LV).index(z.split(':')[0]) if z.split(':')[0] in building.LV else 1] + [x for p in q for x in r(game(p))])
+    for q, k, z in K.glass: J['glass'].append([kinds.index(k), list(plan().LV).index(z.split(':')[0]) if z.split(':')[0] in plan().LV else 1] + [x for p in q for x in r(game(p))])
     J['solids'] = [r(s[:6]) + [s[6]] for s in K.solids]; J['floors'] = [r(f) for f in K.floors]; J['ramps'] = [r(f) for f in K.ramps]; J['lamps'] = [[l[0]] + r(l[1:]) for l in K.lamps]; J['mats'] = {k: dict(c=m['c'], r=m['r'], metal=m.get('metal', 0), tex=m.get('tex'), m=m.get('m', 1), emit=m.get('emit', 0), own=m.get('own')) for k, m in scene.MATS.items()}; J['sun'] = r(game(scene.SUN)); J['airstep'] = 2.0
-    json.dump(J, open(f'{out}/museum.json', 'w'), separators=(',', ':'))
+    json.dump(J, open(f'{out}/{NAME}.json', 'w'), separators=(',', ':'))
     if os.path.exists(f'{bakes}/probe.npy'):
         a = np.load(f'{bakes}/probe.npy')[..., :3]; import bake; n = len(bake.probes(K)); q = np.zeros((n, 6, 3))
         for i in range(n):
             for k in range(6): j = i * 6 + k; x, y = (j % 96) * 2, (j // 96) * 2; q[i, k] = a[y:y + 2, x:x + 2].mean((0, 1))
-        (np.sqrt((q / RANGE).clip(0, 1)) * 255 + .5).astype(np.uint8).tofile(f'{out}/air.bin'); print('air', n)
-    for n in ('stone', 'flute', 'floor', 'porch', 'grain', 'walnut'):
+        (np.sqrt((q / RANGE).clip(0, 1)) * 255 + .5).astype(np.uint8).tofile(f'{out}/' + ('lab-air.bin' if LAB else 'air.bin')); print('air', n)
+    for n in ('slat',) if LAB else ('stone', 'flute', 'floor', 'porch', 'grain', 'walnut'):
         for k, s in (('col', 90), ('nor', 90)):
             p = f'{tex}/{n}.{k}.png'
             if os.path.exists(p): im = Image.open(p).convert('RGB'); im.save(f'{out}/{n}-{k}.jpg', quality=s)
         p = f'{tex}/{n}.rgba.png'
         if os.path.exists(p): Image.open(p).getchannel('A').convert('L').save(f'{out}/{n}-gloss.jpg', quality=88)
-    for n in ('dress', 'things', 'signs', 'books'):
+    for n in ('tags',) if LAB else ('dress', 'things', 'signs', 'books', 'flags'):
         p = f'{tex}/{n}.png'
         if os.path.exists(p): im = Image.open(p).convert('RGB'); im.save(f'{out}/{n}.jpg', quality=90); im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{out}/{n}-1k.jpg', quality=88)
     print('points', len(V), 'triangles', len(I) // 3, 'groups', len(J['groups']), {os.path.basename(f): os.path.getsize(f) // 1024 for f in sorted(glob.glob(out + '/*'))})
