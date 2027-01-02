@@ -1,0 +1,71 @@
+source: docs/scripts/five-chimneys/the-twins.md
+== How it plays
+> Play as: Lisuna. Objective text: “Wash the cuts.” Cues: F03.
+> Saves: gave_bone, offered_other. Refusing ends the storyline until Mateo finds the village on Day 3. Offering something else takes her only as far as the window.
+|| Beat | What happens | Player control | Ends when
+|| 1 | She hums at the water, and somebody hums along | Hold one button to wash; the humming starts on its own | The humming stops one line short
+|| 2 | Lope gives back the bread | Look, take the bread, or leave it | Sancha arrives
+|| 3 | They go over her clothes | Let them touch, or step back, each time | F03.25e
+|| 4 | Lope wants the bone piece | Choice: give it, offer something else, or refuse | They lead her off, or leave
+== The twins
+> Dusk; she’s washing the cuts on her hands and humming the harvest song. Aulinai used to sing it.
+> Somebody in the dark hums the next part with her, and stops one line short. Aulinai never sang the last line, so he doesn’t know there is one.
+@@ LISUNA | F03.14a | for one second | Aulinai? |
+> A hand puts her loaf down at the edge of the lamplight, brushed clean. She dropped it at the gate, and he has followed her all this way with it.
+@@ LOPE | F03.14b Castelano | warm; he stays where the light doesn’t reach | No te asustes. Se te cayó esto. | Don’t be scared. You dropped this.
+@@ LOPE | F03.14c Castelano | it works on her; she nearly holds her hands out | ¿Te han hecho daño? A vel. | Did they hurt you? Let me see.
+@@ LOPE | F03.14d Castelano | he believes it | Yo no soy como elos. | I’m not like them.
+@@ LOPE | F03.14e Castelano | just as warm; this is what he came for | No pares. Canta. | Don’t stop. Sing.
+> Branches crack behind him, and Lisuna picks up a stone. His sister, catching up.
+@@ SANCHA | F03.15 Castelano | hands up, laughing, out of breath | Espera. ¡Espera! No tires. | Wait. Wait! Don’t throw it.
+> Sancha runs into the lamplight, and only then does he step in beside her; the girl has Willa’s face, lighter; the boy has Lisuna’s own, darker. Hold on all three; nobody says anything about it.
+@@ SANCHA | F03.16 Castelano | to Lope, walking round Lisuna as if she were a stall | Mira qué capa. Mira la halda. ¿Eso es cuero? | Look at that cape. Look at the skirt. Is that hide?
+@@ SANCHA | F03.16a Castelano | her hand is already in Lisuna’s hair | ¿Puetho tocal? | Can I touch it?
+@@ LOPE | F03.16b Castelano | his face too near hers, waiting; he wants to hear that voice again | Di algo. Habla como habláis vosotros. | Say something. Talk the way you people talk.
+@@ SANCHA | F03.16c Castelano | sweetly, to Lope, sure that Lisuna can’t follow; Lisuna’s smile stops halfway | Me encanta. Pero yo lo cambiaría un poco, que así vais como rameras. | I love it. I’d change it up a little, though. You all go around dressed like whores.
+@@ LOPE | F03.16d Castelano | showing where on himself, completely serious | Con mangas. Y una crus aquí. | With sleeves. And a cross here.
+@@ SANCHA | F03.16e Castelano | picking at a mend with her nail | Y estos remiendos, huera. | And these patches, gone.
+@@ LISUNA | F03.16f Keilan | her hand flat over the mend; they understand her, and it makes no difference | Te nen inu nomiltha. | My mother gave me this.
+@@ SANCHA | F03.17 Castelano | proud; she knows it means a lamp, and has no idea that you never hand your true name to a stranger | Yo soy Aulin. Es mi esen. | I’m Aulin. It’s my esen.
+@@ SANCHA | F03.17a Castelano | to Lope, over her shoulder | Como la otra. La que traho madre. ¿Te acueldas? | Like the other one. The one Mother brought. Remember?
+@@ SANCHA | F03.17a1 Castelano | giggling; to her it’s just a funny story | Le rompió la naris a padre. | She broke Father’s nose.
+@@ LOPE | F03.17b Castelano | he cuts her off, too sharp, and for a moment he isn’t charming; he knew what they were doing to her, and he never said a word | Ésa se hue al monte. Y ya está. | That one ran off into the woods. And that’s it.
+@@ LISUNA (THOUGHT) | F03.17c | she thinks of the woman in the doorway, and of where he learned that song; they think she can’t understand them, so she can’t ask, and she has to keep her face still | Aulinai. |
+@@ LOPE | F03.18 Castelano | he knows it is where the Keilan lay their dead, and he likes that | Y yo Himal. Suena a rey, ¿ena? | And I’m Himal. Sounds like a king, ena?
+@@ LISUNA | F03.19 Keilan | she lays her palm flat on the ground, the way you do there; he copies her, grinning | Himal. | Grave.
+@@ LISUNA | F03.20 Keilan | to Sancha, shocked for her | Sin esen ma noma. | Don’t give away your true name.
+@@ SANCHA | F03.21 Keilan | in Keilan, with hardly any accent; Lisuna takes a step back | Hensi? | Why?
+@@ SANCHA | F03.22 Castelano | in her fevers, night after night, since they were small; the elders don’t know | Nunu nos enseñó. Sin querel. | Nunu taught us. She didn’t mean to.
+@@ SANCHA | F03.22a Castelano | waving a hand over everything Lisuna has on | Ela es de los vuestros. Así que esto es nuestro también. | She’s one of yours. So all this is ours too.
+@@ LOPE | F03.22b Castelano | patiently, to somebody who would die before she gave hers away | Un esen es un nombre vonito. Yo te lo explico. | An esen is a pretty name. I’ll explain it to you.
+@@ LISUNA | F03.22c Keilan | answer 1; he nods, and goes on explaining | Ma aatha. | It isn’t.
+@@ SANCHA | F03.23 Castelano | turning in her mixed dress | Velnal dise que me quetha vien. Para misa, no. | Bernal says it suits me. Not for church, though.
+@@ SANCHA | F03.23z Castelano | offhand; Lisuna thinks she means her little brothers and sisters, and then sees that she doesn’t; where Lisuna comes from, Sancha would still be a child herself | Tengo que volvel antes de que se despielten los niños. | I have to be back before the kids wake up.
+@@ SANCHA | F03.23a Castelano | pinching it narrow; nehus is Keilan for “bad”, and hearing it in that sentence is what makes Lisuna look up | Lo nehus es la naris. No me mires. | It’s my nose that’s nehus. Don’t look at me.
+@@ LOPE | F03.23b Castelano | he says it as a joke, and Sancha doesn’t laugh | Y yo, totho. Pol eso no salgo al sol. | And me, all of me. That’s why I stay out of the sun.
+@@ LISUNA | F03.23c Keilan | to Lope, whose face is hers; weirded out, and still hoping; she uses the “ours” that counts them in, and “it isn’t bad” is what Ivo says when he’s proud of her | Te sisun nasin aatha. Nehus ma aatha. | This face is ours. It isn’t bad.
+@@ SANCHA | F03.23d Castelano | kindly; she was born here too, and she doesn’t hear what she has said | No, si a ti te quetha vien. Tú eres de aquí. | Oh no, on you it’s fine. You’re from here.
+@@ SANCHA | F03.24 Castelano | sudden, and truly worried; the way you’d ask a stray if it has an owner | ¿Estás vautisatha? | Are you baptised?
+@@ LOPE | F03.25 Castelano | kindly, explaining her to his sister | Viven como cabras. No es culpa suya. | They live like goats. It’s not their fault.
+@@ LOPE | F03.25a Castelano | explaining history to her | Vinimos a salvallos y no quisieron. | We came to save them, and they wouldn’t have it.
+@@ SANCHA | F03.25b Castelano | she does think it’s a shame | Y se murieron. Qué pena. | And they died. What a shame.
+@@ LOPE | F03.25c Castelano | thousands of people, in three sentences | Y ya está. | And that’s it.
+@@ LISUNA | F03.25d Keilan | quietly; they know the number, and they don’t ask fifty what | Ilmilmatavi. | Fifty.
+@@ SANCHA | F03.25d1 Castelano | hand on her heart; now it’s about her | Es que a nosotros nos hisieron mucho daño. | They really hurt us, you know.
+@@ SANCHA | F03.25d2 Castelano | to Lisuna, whose family is nearly all dead | Yo lo levo en la sangre. Tú no saves lo que es eso. | I carry it in my blood. You don’t know what that’s like.
+@@ LISUNA | F03.25d3 Keilan | the “us” that leaves Sancha out | Nera meisilma aatha. | There are fifteen of us.
+@@ LISUNA | F03.25d4 Keilan | she’s twenty, and it’s still true: nobody was born after her | Ne huthin kivo aatha. | I’m the only child.
+@@ SANCHA | F03.25d5 Castelano | she understood every word, and it went straight past her | Ay, qué suelte. Qué tranquilo. | Oh, lucky you. So peaceful.
+@@ LOPE | F03.25e Castelano | the one time he isn’t joking; Lisuna takes it for one more village story, and it’s true | Y a uno de los nuestros lo mataron elos. No quethó ni el cuelpo. | And they killed one of our men. There wasn’t even a body.
+@@ SANCHA | F03.26 Castelano | the two Keilan words are perfect; she knows what they mean, but not who they’re for | Nunu habla así cuando tiene hiebre. “Tamoki nuve.” ¿A quién lama? | Nunu talks like that when she has the fever. “Tamoki nuve.” Who is she calling?
+@@ LISUNA | F03.27 Keilan | very still | Hai ko lenilne? | Who said that?
+@@ LOPE | F03.28 Castelano | he knows it isn’t; it’s what everyone in the village says when she starts | Nuestra avuela. Será un reso, se ve. | Our grandmother. Some prayer, by the look of it.
+@@ LISUNA | F03.29 Keilan | not a question | Ne ta thekontha. | I will see her.
+@@ LISUNA | F03.30 Castilian | the first Castilian she lets them hear; so each side has been talking in front of the other all this time, thinking it was safe | Nunu. Yo… ver. | Nunu. Me… see.
+@@ SANCHA | F03.31 Castelano |  | Si padre nos hala, nos mata. | If Father finds us he’ll kill us.
+@@ LOPE | F03.32 Castelano |  | Padre está en la playa, mirando el valco. Están tothos. | Father’s on the beach, looking at the ship. They all are.
+@@ LOPE | F03.33 Castelano | his hand is already on it | Eso. Lo del cuelo. ¿Qué es? | That. On your neck. What is it?
+@@ LISUNA | F03.34 Keilan | she closes her fist round it | Te nen athon aatha. | This is my father’s.
+@@ LOPE | F03.34a Keilan | the same “ours” she used for the face; his hand hasn’t moved | Nasin. | Ours.
+@@ LOPE | F03.35 Castelano | cheerful; the player chooses here | Lo quiero yo. Pol vel a la vieha, eso. | I want it. You see the old woman, I get that.
+@@ LOPE | F03.36 Castelano |  | Cala y pisa donde yo pise. | Be quiet and step where I step.

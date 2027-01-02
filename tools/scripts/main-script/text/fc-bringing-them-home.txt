@@ -1,0 +1,51 @@
+source: docs/scripts/five-chimneys/bringing-them-home.md
+== How it plays
+||   | How it plays
+|| Opens when | She heard Mencía’s names (F04.54a), and 3 nights have passed
+|| What the player does | At night with Ivo: sneak to the crosses, find the fig tree, lift gently with a slow hold, carry home. Running is off while she carries
+|| Choices | Carry one or both; take the bone piece back or leave it; tell Ivo they took Aulinai, or let him believe they didn’t
+|| Ends when | The four are at her door
+|| Saves | girls_home, bone_back, told_ivo_aulinai
+== Bringing them home
+> Only if she reached the bed, so she has the names. Very late, a few nights after the story. There is no lamp and no running. If anybody wakes, the bell rings, and they run with whoever they’re carrying.
+> Lisuna slips out with a goatskin and a digging stick.
+@@ IVO | G01.01 Keilan | from the dark, by the last house | Ne sin lumi sililtha. | I heard your feet.
+@@ LISUNA | G01.02 Keilan | word for word what Aulinai said the day she went missing | Ne aansa tolontha. | I’m going alone.
+> He looks at her one goatskin, goes inside, and comes back with three more.
+@@ IVO | G01.03 Keilan | it’s what she should have said to Aulinai | Ne sira tolontha. | I’m going with you.
+@@ IVO | G01.04 Keilan | at the edge of the stumps, looking at the five chimneys | Ne tesa huse humei evaltha. | I walk here every night.
+@@ LISUNA | G01.05 Keilan |  | Si ma lenilne? | You never said?
+@@ IVO | G01.06 Keilan | he won’t lie about it, and he can’t look at her | Ne ma leniltha. | I never said.
+> Two graves under the fig tree, two girls in each; he digs the first while she keeps watch, and at the second he holds the stick out to her. He takes the crosses down and lays them flat.
+@@ IVO | G01.07 Keilan | what he said the first time he ever put a pole in her hands | Tavi nutera nala. | Hold it with both hands.
+@@ IVO | G01.08 Keilan | nobody has ever offered her anything about her father before | Sin atho ne hetiltha. | Your father taught me.
+> The goatskins go round them, still in their blankets. Nothing inside the cloth is ever shown, only how small it is.
+@@ LISUNA | G01.09 Keilan | with the first one in her arms | Ta naurol ma aatha. | She isn’t heavy.
+> The player carries one, or both; Ivo picks up the rest and says nothing about it.
+> The newest cross is Mencía’s, and the bone piece is under it. Only if Lisuna gave it up.
+@@ IVO | G01.10 Keilan | he puts the stick to the ground and waits for her to say | Ko sin athon aatha. | That’s your father’s.
+@@ LISUNA | G01.11 Keilan | answer 1; they leave it there | Ta nalatha. | She’s holding it.
+> Or she nods; he digs, and hands it to her without looking. Answer 2; then it’s round her own neck on the day Lope hits her.
+> On the way out there are three crosses close together, and Ivo slows down.
+@@ IVO | G01.12 Keilan | she thinks he means family, and then she understands | Te meis nen aatha. | These three are mine.
+@@ LISUNA | G01.13 Keilan |  | Hensi? | Why?
+@@ IVO | G01.14 Keilan | he isn’t sorry, and he isn’t proud | Tale nerethu aikiltha. Tamo ilu tamo. | They always came. House after house.
+@@ IVO | G01.14a Keilan | she was four | Ilu sin tamoki aikiltha. | Then they came to yours.
+@@ RALENA (HEARD) | G01.14b Keilan | Lisuna’s own memory, whispered from above, in the dark under the floor; she can hear Aulinai trying not to laugh | Heimes. Ma lenu. | Quiet. Don’t talk.
+@@ IVO | G01.14c Keilan | her and Aulinai; he has believed it for sixteen years, and she knows it isn’t true | Tale nen tavi ma kuthiltha. | They never got my two.
+@@ LISUNA | G01.14d Keilan | answer 1; the ending says somebody told her; he puts the digging stick down, and doesn’t pick it up for a long time | Tale Aulinai kuthilsen. | They took Aulinai.
+> Or she looks at the three crosses, and lets him go on believing it. Answer 2; it’s the first time she has ever protected him.
+> She steps round the next cross, and he walks straight over it. You never walk over the dead.
+@@ IVO | G01.15 Keilan | he keeps walking | Ko tutho hai ma aatha. | There’s nobody under that one.
+@@ LISUNA | G01.16 Keilan |  | Si hensi tensine? | How do you know?
+@@ IVO | G01.17 Keilan | it isn’t a lie, and it isn’t an answer; he knows whose feet went up to the caves that night, and that man lives in her house | Akolos aikotha. | Dawn’s coming.
+> Ralena is up, at the door; she sees how small they are.
+@@ RALENA | G01.18 Keilan | her twins were taken at twelve; it only lasts a second; Ivo said “mine” an hour ago and meant something else | Nen aane? | Are they mine?
+@@ LISUNA | G01.19 Keilan |  | Ma aatha. | No.
+> Ralena takes the smallest one out of her arms, and carries her the rest of the way. However things are between the two of them.
+> They build four graves where the Keilan lie; Lisuna says each true name; the sound drops out, no caption.
+> The next night, Ivo is by the last house with the goatskins.
+@@ IVO | G01.20 Keilan | it’s how he says hello; there are rows and rows of crosses left | Kauthes? | Again?
+> The player can go back with him on as many nights as they like.
+~ JESSIE TO DECIDE | Ivo’s mother had a little sister who was one of the fifty. Yes or no?
+~ JESSIE TO DECIDE | When Ivo hears that Lope hit her, he waits for him on the path and says “I know your feet.” Yes or no?

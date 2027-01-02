@@ -1,0 +1,40 @@
+source: docs/scripts/five-chimneys/the-paper.md
+== How it plays
+||   | How it plays
+|| Opens when | The charter needs a witness
+|| What the player does | Watch Lope sign
+|| Choices | Write three houses, write none, or say nothing
+|| Saves | paper_says
+== The other half
+@@ THE TWINS’ FATHER | P01.01 Castelano | he unwraps it from an altar cloth: half a page, cut down the middle through three big letters | Aquí está. La otra mitá. | Here it is. The other half.
+> Mateo lays his stolen charter beside it, and the letters join up. He never knew there was another half.
+@@ FRAY TOMÁS | P01.02 Castilian | it proves the paper is real; it doesn’t prove the man | Encaja. | It fits.
+@@ THE TWINS’ FATHER | P01.03 Castelano | on his knees, to a muleteer’s son; nobody else on earth is this glad to see Don Álvaro | Os esperávamos, don Álvaro. | We’ve been waiting for you, Don Álvaro.
+@@ FRAY TOMÁS | P01.04 Castilian | reading aloud; he slows down at “taken” | Treinta hombres, y mujeres tomadas en la isla, para poblar. | Thirty men, and women taken on the island, to settle it.
+@@ DIEGO | P01.05 Castilian | nobody answers him | ¿Tomadas? | Taken?
+@@ BATTISTA | P01.06 Castilian |  | Para Sevilla hace falta un testigo. Uno de aquí. | Seville will want a witness. Somebody from here.
+@@ LOPE | P01.07 Castelano | before he has finished asking | Yo. | Me.
+@@ FRAY TOMÁS | P01.07a Castilian | he has to write something down | ¿Y por quién hablas tú, hijo? | And who do you speak for, son?
+@@ LOPE | P01.07b Castelano | proud; he has been ashamed of it all his life, and today it gets him the pen | Pol elos. Mi avuela era de elos. | For them. My grandmother was one of them.
+@@ FRAY TOMÁS | P01.08 Castilian | his pen is up | ¿Quedan naturales en la isla? | Are there any natives left on the island?
+@@ LOPE | P01.09 Castelano | an afterthought, with a shrug; his people have nothing to do with them, so he has never counted, and there are more than three | No. Ah, sí. Algo hay. Un pueblo chico. Tres casas. | No. Oh, yeah, there’s something. A little village. Three houses.
+@@ BATTISTA | P01.10 Castilian | not cruelly; “pueblo” means both a village and a people, and he only means the first | Tres casas no son un pueblo. | Three houses isn’t a people.
+@@ FRAY TOMÁS | P01.11 Castilian |  | ¿Qué pongo, don Álvaro? | What shall I put, Don Álvaro?
+@@ MATEO | P01.12 Castilian | answer 1; Battista has a clean copy made that night, and it says none | Ponga tres casas. | Put three houses.
+@@ MATEO | P01.13 Castilian | answer 2 | Ponga que ninguno. | Put none.
+@@ BATTISTA | P01.14 Castilian | after silence | Ninguno, padre. | None, Father.
+@@ FRAY TOMÁS | P01.15 Castilian |  | Firma aquí, hijo. O haz una señal. | Sign here, son. Or make a mark.
+> Lope can’t write; he draws the only mark he knows, the one on the bone at his neck, upside down. He’s proud of how it came out.
+> A page cut through its letters, so that the two halves prove each other, was a real kind of Castilian document: the carta partida por abc.
+== Ralena reads it
+> Later in Mateo’s story. She is Mira to the crew.
+@@ MIRA | P02.16 Castilian | she has read it twice; her thumb is beside the mark | ¿Quién firmó esto? | Who signed this?
+@@ FRAY TOMÁS | P02.17 Castilian |  | Un testigo de aquí. | A witness from here.
+@@ FRAY TOMÁS | P02.17a Castilian | reading it off the page | Habla por los naturales. Su abuela era de ellos. | He speaks for the natives. His grandmother was one of them.
+@@ MIRA | P02.17b Castilian |  | ¿Y quién se lo ha pedido? | And who asked him to?
+> She turns the page round, so the mark is the right way up.
+@@ MIRA | P02.18 Castilian | it is the first time the game has heard her mention him to anyone out here | Es la señal de mi marido. | It’s my husband’s mark.
+@@ MIRA | P02.19 Castilian | to all of them | Dice que no queda nadie, y lo firma uno de los míos. | It says there’s nobody left, and one of mine has signed it.
+@@ MIRA | P02.20 Castilian | she puts out her hand for the pen | Entonces ya hay uno. | Then there’s one already.
+> It doesn’t win anything by itself. But it’s the only Keilan mark on any paper in the colony, and it’s there because Lisuna gave away the bone piece.
+~ JESSIE TO DECIDE | Does Mencía tell Lisuna about the old paper, so she goes into Day 3 knowing Castile always meant to come back?

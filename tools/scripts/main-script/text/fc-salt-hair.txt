@@ -1,0 +1,32 @@
+source: docs/scripts/five-chimneys/salt-hair.md
+== How it plays
+> Play as: Lisuna. Objective text: “Pick salt-hair for Lina.” Cues: B01.
+> Fail: none. Saves: salthair_done. If it’s true, Lisuna uses the salt-hair on Willa’s wound on the night of Day 4. If the player skips it, the rest of the story still works.
+|| Beat | What happens | Player control | Ends when
+|| 1 | Lina asks for salt-hair | Talk to Lina | She leaves the house
+|| 2 | Lisuna goes alone and gets it wrong | Walk down and fill the basket; every plant near the path is grass, and nothing says so | Lina empties the basket (B01.02a)
+|| 3 | The walk to the beach with Willa | Keep up with her; if the player falls behind, she waits and looks smug | They reach the bushes
+|| 4 | The path splits, and Willa says not to go into the woods. It’s there to tempt the player | Follow Willa, or go in. About 20 metres in, Lisuna stops and turns back by herself. No marker and no journal entry. After this mission the path is open, and taking it starts Five Chimneys once the smoke is there | She’s back with Willa
+|| 5 | Picking | Goat food and salt-hair grow side by side and look alike. The first pick is always goat food | 3 salt-hair picked; B01.04 to B01.10 always play
+|| 6 | Back at Lina’s | Hand over the basket | B01.11
+== Salt-hair
+> A happy morning. Lina the healer, who is 81, asks Lisuna to pick something for her. Lisuna goes alone and does a bad job, so Lina tells Willa to go with her. Salt-hair is the silver bush behind the beach. This is here so the player loves Willa before anything happens to her.
+@@ LINA | B01.01 Keilan | to Lisuna, without looking up from her work | Sisethauto rosnun. | Bring me salt-hair.
+> Lisuna goes by herself, grabs whatever is closest, and comes back with a full basket, very pleased with herself. The player picks, and nothing on screen says it’s wrong.
+@@ LINA | B01.02 Keilan | she turns the whole basket over on the table | Ko huse sitel aatha. | That’s all grass.
+@@ LINA | B01.02a Keilan | past Lisuna, to the door, where Willa is already trying not to laugh | Willa, tara tole. | Willa, go with her.
+> Willa has already left; Lisuna has to run to catch up. She’s 74, and she’s faster than Lisuna.
+@@ WILLA | B01.03 Keilan | over her shoulder, enjoying it | Si hoinul evaltha. | You walk slowly.
+> Willa counts her steps under her breath, gets to fifty, and starts again at one. Nobody explains it; it’s just how she walks.
+> The path splits; one side goes into the laurel wood, and it’s clear and well kept, with no footprints on it. It’s the path Bram keeps clear, and it’s the short way to the beach; nobody says either thing.
+@@ WILLA | B01.03a Keilan | without slowing down, and she takes the long way; she never says why. Ivo and Ralena use the same words later, about the smoke | Kosa ma tole. | Don’t go there.
+> If the player goes in anyway, Willa stops counting. She doesn’t call out or come after her; it just goes quiet, and the counting starts again when Lisuna comes back.
+@@ LISUNA | B01.04 Keilan | holding up the first plant she sees | Te aane? | This one?
+@@ WILLA | B01.07 Keilan |  | Ko keremi anai aatha. | That’s goat food.
+@@ WILLA | B01.08 Keilan | she laughs before she can stop herself | Nen selen ko moliltha. | My sister ate that.
+@@ LISUNA | B01.09 | the only sister of hers that Lisuna knows about | Sela? |
+> Willa stops laughing; she bends down to the next bush and doesn’t answer. It wasn’t Sela.
+@@ WILLA | B01.10 Keilan | she has found the right one; she puts a piece of it in Lisuna’s hand and closes her fingers round it | Sisethauto velthen lise aaruu. | Salt-hair is medicine for the wound.
+> Back at Lina’s, Lina goes through the basket and pulls one piece out.
+@@ LINA | B01.11 Keilan | completely serious; behind her, Willa is laughing again | Ko sitel aatha. | That’s grass.
+~ JESSIE TO DECIDE | Should Day 1 start with this, so there’s one happy morning before everything goes wrong?

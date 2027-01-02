@@ -1,0 +1,10 @@
+source: docs/scripts/five-chimneys/the-same-smoke.md
+== The same smoke
+> The last scene of Lisuna’s side, whichever way it went. It’s years later. The child is her own, and the first one the village has had since she was small.
+@@ HER CHILD | F10.91e Keilan | light, only curious; word for word what Lisuna said at the start | Ko havun hain aane? | Whose smoke is that?
+@@ LISUNA | F10.91f Keilan | too quick; she hears her mother in it | Kosa ma tole. | Don’t go there.
+@@ HER CHILD | F10.91g Keilan |  | Hensi? | Why?
+@@ LISUNA | F10.91h Keilan | both halves this time | Talen sisun neran aatha. Osi tale nera ma aatha. | Their faces are ours. They are not.
+@@ LISUNA | F10.91i Keilan | if she kept quiet in “The story again”; they are Willa’s words, and now they are hers | Ne ko ma lenontha. | I won’t speak of it.
+> Or she makes room beside her, and starts to count. If she told the story in “The story again”; this child gets all of it.
+> That is what the choice in “The story again” was for. She can pass on the silence, or she can pass on the reason.

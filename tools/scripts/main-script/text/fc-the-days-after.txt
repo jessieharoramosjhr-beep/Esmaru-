@@ -1,0 +1,27 @@
+source: docs/scripts/five-chimneys/the-days-after.md
+== How it plays
+|| Scene | What the player can do
+|| The house | Nothing to start; it’s how the house is now. Shown against how it was
+|| The burial | Watch from the trees, or go home
+|| The story again | Tell them what she heard, and the Keilan story has a new ending for the rest of the game. Or say nothing
+== The house
+> Nobody mentions the fight. The house just stops working.
+|| The habit | Before | After
+|| The stone | “Help me with the stone.” | She doesn’t ask. If Lisuna kneels down anyway, Ralena moves over and says nothing.
+|| The bread | “The bread’s burning.” “It is not!” | It burns, and nobody says so.
+|| The heel | Kept for Lisuna, and handed to her | Still kept, under a cloth on the sill. Nobody says who it’s for.
+|| Coming home | “My daughter.” | “So you’re home.”
+== The burial
+@@ THE TWINS’ FATHER | F09.86 Castelano | heard from the trees | Ha muelto Doña Mensía. Cristiana. | Doña Mencía is dead. A Christian.
+@@ LOPE | F09.87 Castelano | sulking; he pushes the bone piece into her hand | Que se lo quethe. Ya me haré otro. | Let her keep it. I’ll make another.
+> Days later: his copy, goat bone, the mark upside down with a cross scratched through it. He is proud of it.
+> And Sancha in her own version of Lisuna’s clothes: sleeves, a high neck, a cross, no mends. Exactly what they said they would do.
+@@ SANCHA | F09.88 Keilan | only after “If she says nothing”: waving across the ravine, and she means it; she knows it says “come home”, and the home she’s thinking of is hers | ¡Eh! ¡Tamoki nuve! | Hey! Tamoki nuve!
+@@ LISUNA | F09.89 Keilan | only if the player answers | Ko ma lenu. | Don’t say that.
+> After “If she fetches Willa” Sancha says nothing. She passes on Bernal’s arm and doesn’t look up. Lisuna doesn’t get the bone piece back, and she knows exactly where it is. She has one chance at it later, on the night she goes back with Ivo.
+== The story again
+@@ ASHA | F10.90 Keilan | the same words as the first evening | Tale ilmilmatavi kivo hokilruu. | They carried off fifty children.
+> They all count; at fifty they stop, as they always do. Willa is sitting with them, and she hasn’t counted.
+@@ LISUNA | F10.91 Keilan | only if the player tells it; the ending says she was there and heard it, and nobody has ever been able to use that ending in this story | Ta Willa huliltha. | She called for Willa.
+> Or she says nothing, and Ivo puts wood on the fire.
+> After “If she says nothing” this is the last chance to tell Willa. If she does, the story has a new line in it, and the player hears them sing it for the rest of the game.

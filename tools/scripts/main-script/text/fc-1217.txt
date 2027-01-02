@@ -1,0 +1,68 @@
+source: docs/scripts/five-chimneys/1217.md
+== How it plays
+> Play as Lisuna. Objective text: “Find who’s counting.”
+> The lab goes down three floors. No windows, white light, and the same pale stone as upstairs.
+> Nobody explains anything: not what the drops are, not who the woman is, and not why the scientist has Lisuna’s face.
+> Nothing bloody. The tattoo is never shown being done.
+> English has no captions here either.
+> Saves: lab_seen, tattoo_1217. She always gets caught. There is no way to win the run, and nothing on screen says so.
+|| Beat | What happens | Player control | Ends when
+|| 1 | First floor down: the trays | Crouch past one worker who has his back to her; drawers can be opened | She reaches the stairs
+|| 2 | Second floor down: the numbered doors | Two men are coming. The only place to hide is the open room | They’ve gone past
+|| 3 | Third floor down: the room | Walk to the light and push the door | They look at each other
+|| 4 | “Grab her” | No control for 3 seconds | The woman yells
+|| 5 | The run back up | Run; doors lock behind her, so there’s only one way | She reaches the bookcase
+|| 6 | The bookcase won’t open | Pull, and keep pulling | Black, after about 8 seconds, whatever the player does
+|| 7 | The number | None; black screen, sound only | The buzzing stops
+|| 8 | Home | Look at her wrist, get up, walk home | She’s home
+== The trays
+> The bookcase clicks shut. There are stairs going down, and a hum in the walls. The counting is a little louder here.
+> The first floor is one long room of drawers and shallow trays. Keilan jewelry, sorted by size, and every piece has a little number tied to it. Hundreds of them; far too many for one person.
+> A man at a desk has his back to her and something in his ears. He’s tying on another number. She has to get past him; if he turns round, he only sees a shelf.
+== The doors
+> The second floor is a hallway. Every door has a number on it. 1213. 1214. 1215. 1216.
+> Two men in suits come round the corner. One door is open, and the room behind it is empty, so she goes in there. It’s the only place to hide.
+@@ A MAN IN A SUIT | X02.01 English, no caption | walking past; it’s an ordinary day | You eating here, or upstairs? |
+@@ THE OTHER ONE | X02.02 English, no caption |  | Upstairs. I can’t stand the smell down here. |
+> The bed in the room is made, and nobody has ever slept in it. When she leaves, the player can see the number on the door. 1217. No close-up; the camera is just facing that way.
+== The room
+> On the third floor there’s only one light on.
+@@ A WOMAN | X02.03 Keilan | close now; she’s doing it to keep calm | Aan. Tavi. Meis. | One. Two. Three.
+> She’s lying on a metal table with her head held still. She’s a lot older than Lisuna. She has on Keilan clothes, and her hair is done the Keilan way. Nobody in that building would know how to do it, so she does it herself.
+> Somebody in a white coat is leaning over her, holding her eye open and letting a drop fall into it. When it lands, the counting stops.
+> Lisuna pushes the door. The one in the coat looks up. She has Lisuna’s face. Hold on both of them; no music.
+@@ LISUNA | X02.04 Keilan | she isn’t scared yet, only confused | Si hai aane? | Who are you?
+> The scientist looks at her, and then at the clock. She isn’t surprised. She’s annoyed. It isn’t the first time somebody has walked in.
+@@ THE SCIENTIST | X02.05 Spanish | to the men behind Lisuna; she doesn’t raise her voice | Agárrenla. | Grab her.
+@@ THE WOMAN | X02.06 Keilan | she has seen Lisuna’s clothes | Mana! | No!
+@@ THE WOMAN | X02.07 Keilan | screaming, pulling against the table | Mana! MANA! | No! NO!
+@@ A MAN IN A SUIT | X02.08 English, no caption |  | How the hell did she get down here? |
+@@ THE SCIENTIST | X02.09 Spanish | to the woman, already holding the next drop; she doesn’t look at Lisuna again | Mire hacia arriba. | Look up, please.
+== The way back
+> She runs. Doors lock one after another as she passes them. The numbers go by the other way. The trays rattle.
+> The back of the bookcase. There’s no handle on this side.
+@@ LISUNA | X02.10 Keilan | it’s the one thing nobody at home ever asks for after dark | Veesa kaala! | Open the door!
+> She can hear people laughing on the other side. She knocks twice. The way Aulinai knocked, on the first night.
+@@ A VISITOR | X02.11 English, no caption | through the wall | Did you hear that? |
+@@ ANOTHER VISITOR | X02.12 English, no caption |  | It’s part of the exhibit. |
+> Footsteps come up the stairs behind her. They aren’t hurrying.
+@@ A MAN IN A SUIT | X02.13 English, no caption | the way you’d talk to an animal | Easy. Easy, now. |
+> She turns round. He hits her once. Black on the sound of it.
+== The number
+> The screen stays black. Something is buzzing. It stops and starts four times, once for each figure.
+@@ THE SCIENTIST | X02.14 Spanish | bored; somebody is writing it down | Mil doscientos diecisiete. | One thousand two hundred and seventeen.
+@@ A MAN IN A SUIT | X02.15 English, no caption |  | Twelve seventeen. Got it. |
+== Home
+> Birds. Grass. It’s early morning, and she’s lying at the edge of the trees near her own village.
+> She lifts her hand to keep the sun out of her eyes, and there’s something on her wrist. 1217, in small black figures. Next to it there’s a bump under the skin, about the size of a grain of barley. It’s a tracker; nobody ever says so.
+@@ LISUNA | X02.16 Keilan | she tries to rub it off, and it doesn’t come off | Te hen kitha aane? | What is this mark?
+> Her people don’t write numbers, so she has no idea that it is one.
+@@ IVO | X02.17 Keilan | coming up the path, out of breath; he has been looking for her | Si voi aailne? | Where were you?
+@@ LISUNA | X02.18 Keilan | she turns her wrist over so he can’t see it; it’s true | Ne ma tensitha. | I don’t know.
+> For the rest of the game, when she stands still, she sometimes rubs that wrist. There’s no journal entry.
+== Later: somebody who can read it
+> Any scene after this where Lisuna is close to Battista. It only plays once. He’s a merchant from Genoa, so he’s the one man on the island most likely to know these figures.
+@@ BATTISTA | X02.19 Castilian | amused; it’s how you’d mark a crate | Mil doscientos diecisiete. ¿Y a ti quién te ha marcado, niña? | One thousand two hundred and seventeen. And who marked you, girl?
+> She pulls her hand back. She still doesn’t know what it means, and now the player knows that he doesn’t either.
+~ JESSIE TO DECIDE | What the strange things are that start happening to her after this. The tracker is meant to be the reason. Nothing is written for them yet.
+~ JESSIE TO DECIDE | Battista reading the number was suggested to Jessie in this script. She hasn’t seen it yet.

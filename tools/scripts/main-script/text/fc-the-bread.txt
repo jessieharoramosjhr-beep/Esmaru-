@@ -1,0 +1,18 @@
+source: docs/scripts/five-chimneys/the-bread.md
+== How it plays
+||   | How it plays
+|| Opens when | ralena_saved, or she was never taken
+|| What the player does | One evening the bread is burning
+|| Choices | Say so and sit down, or go out again
+|| Ends when | Either one
+|| Saves | ralena_mended
+== The bread
+@@ LISUNA | M03.01 Keilan | it really is; it’s the only way she can think of to start | Mavi volsetha. | The bread’s burning.
+@@ RALENA | M03.02 Keilan | neither of them laughs, and neither of them gets up | Ena. Volsetha. | Yes. It is.
+@@ RALENA | M03.03 Keilan | to the fire; from here on, only if it can still be saved | Ne kosa toliltha. | I went there.
+@@ RALENA | M03.04 Keilan | the twins who were taken before Lisuna was born | Ne nen tavi kivo theriniltha. | I was looking for my two.
+@@ RALENA | M03.05 Keilan | the same words Lisuna shouted at her | Ne mavi hokiltha. | I brought bread.
+> Lisuna takes the other side of the stone. The player does it; no prompt.
+@@ RALENA | M03.06 Keilan, not written yet |  |  | Turn with me.
+> Or, if it can’t be saved, Ralena takes the bread off the fire and goes out. After M03.02; Lisuna never learns what she nearly said.
+> Even if it’s saved, it isn’t what it was. The joke doesn’t come back. They just turn the stone.

@@ -36,6 +36,43 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 53 to record, 9 optional |
 | [The Last Line](lisuna/open/the-last-line/) | If she goes back to the first strand and finds Aulinai. **In the game: the beach, going home with her, the wall, the stones, Asha** | recorded (69), all playing |
 
+## Five Chimneys and the time cave, in story order
+
+Scripts only. Jessie, 1 January 2027: nothing is to be built yet. Each page has the gameplay first, then the lines. The Spanish and the
+village's own Castilian still need a native speaker.
+
+| Script | When | You play |
+|---|---|---|
+| [Ordinary Days](five-chimneys/ordinary-days.md) | Before the smoke, on any ordinary day and evening. Each scene is found by itself. | Lisuna |
+| [Salt-hair](five-chimneys/salt-hair.md) | An ordinary morning, before the smoke. | Lisuna |
+| [Five Chimneys](five-chimneys/five-chimneys.md) | Day 2, afternoon. | Lisuna |
+| [The Twins](five-chimneys/the-twins.md) | Day 2, dusk. | Lisuna |
+| [The Bed](five-chimneys/the-bed.md) | Day 2, night. | Lisuna |
+| [The Fight](five-chimneys/the-fight.md) | Day 2, very late. | Lisuna |
+| [The Footprint](five-chimneys/the-footprint.md) | Day 3, first light. | Lisuna |
+| [Mateo Finds the Village](five-chimneys/mateo-finds-the-village.md) | Day 3, afternoon. | Lisuna, then Mateo |
+| [He Knows the Way](five-chimneys/he-knows-the-way.md) | Day 3, dusk. | Mateo, then Lisuna |
+| [Getting Her Back](five-chimneys/getting-her-back.md) | Day 3, late at night. Straight after The First Encounter. | Lisuna |
+| [The Door Goes Back](five-chimneys/the-door-goes-back.md) | Day 4, morning to dusk. | Lisuna |
+| [Too Late](five-chimneys/too-late.md) | Day 4, night, until dawn. | Lisuna |
+| [The Days After Mencía](five-chimneys/the-days-after.md) | The days after Day 4. | Lisuna |
+| [Bringing Them Home](five-chimneys/bringing-them-home.md) | Late one night, at least three nights after the bed. | Lisuna |
+| [One Warm Night](five-chimneys/one-warm-night.md) | The night after the girls are buried. | Lisuna |
+| [Willa’s Goodbye](five-chimneys/willas-goodbye.md) | When Willa can walk again: 7 days, or 14 if she was hurt. | Lisuna |
+| [A Stone for Her](five-chimneys/a-stone-for-her.md) | After Willa’s Goodbye. | Lisuna |
+| [The Bread](five-chimneys/the-bread.md) | One evening, after days of not talking. | Lisuna |
+| [The Hub](five-chimneys/the-hub.md) | The first weeks, starting the first day the player wakes up as Mateo after Day 4. | Mateo |
+| [The Letters](five-chimneys/the-letters.md) | An evening in the village, once Diego is there. | Mateo |
+| [The Paper](five-chimneys/the-paper.md) | When the charter needs a witness. Before the first raid. | Mateo |
+| [The Go-betweens](five-chimneys/the-go-betweens.md) | The first talk with the Keilan that needs a translator. | Mateo |
+| [Lope’s Fire](five-chimneys/lopes-fire.md) | Any ordinary night in the village. | Mateo |
+| [Lope in the Raids](five-chimneys/lope-in-the-raids.md) | Inside three scripts that already exist. | Mateo, and Lisuna in The Hungry Men |
+| [Brianda](five-chimneys/brianda.md) | Four years later. | Mateo |
+| [The Same Smoke](five-chimneys/the-same-smoke.md) | Years later. The last scene of Lisuna’s side. | Lisuna |
+| [Please Do Not Touch](five-chimneys/please-do-not-touch.md) | After Day 4, on an open day. She walks into a time cave, and it opens on 2026. | Lisuna |
+| [1217](five-chimneys/1217.md) | Straight after the bookcase in Please Do Not Touch. If the men caught her upstairs, only the last two scenes play. | Lisuna |
+| [What Has to Agree](five-chimneys/what-has-to-agree.md) | Read this before building any of the scripts above. | Nobody. Notes for whoever builds it. |
+
 ## Any day, as Lisuna or Mateo
 
 | Script | When | Voices |

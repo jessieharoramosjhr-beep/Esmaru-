@@ -1,0 +1,53 @@
+source: docs/scripts/five-chimneys/lope-in-the-raids.md
+== How it plays
+||   | How it plays
+|| Opens when | The raids the game already has
+|| What the player does | The raid plays as it does now, with Lope in front
+|| Choices | As the raid already has
+== In What You Paid For
+> Gil wants Tavi back, and somebody has to know where she lives.
+@@ MATEO | P04.25 Castilian | a new way in: ask the boy from the forest | ¿Tú sabes dónde viven? | Do you know where they live?
+@@ LOPE | Castelano | he has never been inside it; everyone in the forest knows which smoke to keep away from | Sé dónde es. | I know where it is.
+@@ LOPE | Castelano | too fast | ¿Puetho il con vosotros? | Can I come with you?
+@@ GIL | W20.67, if Mateo refuses Castilian | so Lope goes with Gil and Arkaitz, and holds the lantern | O el indio. Ése por una palmada en la espalda te lleva al infierno. | Or the indio. That one would walk you to hell for a pat on the back.
+@@ TAVI | W10.48, if Lope is there Castilian | she thinks for a second that he has come to help | Tienes cara de los de arriba. | You’ve got a face from up the slope.
+@@ LOPE | Castelano | he turns the lantern away from himself | No. Yo soy castelano. | No. I’m Castilian.
+@@ LOPE | W14.59 Castelano | to Arkaitz, who saw nothing last night | ¿Lo he hecho vien? | Did I do it right?
+== In Four Men
+> This is the raid on Lisuna’s village.
+@@ LOPE | F03.13 Castelano | he has been standing at the edge of the fire since before anyone was up | Yo sé pol dónde. | I know the way.
+@@ BATTISTA | Castilian | pleased | Mira tú, el indio. | Well, look. The indio.
+@@ LOPE | Castelano | nobody hears it | Me lamo Lope. | My name’s Lope.
+@@ ARKAITZ | Castilian | the first order a Castilian has ever given him | Pues delante, chico. | In front, then, boy.
+@@ LOPE | F04.15 Castelano | over his shoulder, a man talking to men | Son como niños. Se asustan de totho. | They’re like children. Everything scares them.
+@@ A KEILAN VOICE | F05.17 Keilan | an old man has run the wrong way, toward Lope, because he looks like one of theirs; somebody calls him back | Tamoki nuve! | Come home!
+> Lope watches the old man go in. He has heard those two words every night of his life, and nobody has ever said them to him.
+> One young woman hasn’t run; Lisuna is looking at the bone copy round his neck. No line, ever; he puts his hand over it.
+@@ BATTISTA | F06.25 Castilian | to Lope; he doesn’t want it from Mira | Tú. ¿Qué ha dicho el viejo? | You. What did the old man say?
+@@ LOPE | Castelano | he understood every word, and gives them the answer they want | Que sí. Que ha sitho uno de los suyos. | He says yes. It was one of theirs.
+@@ MIRA | Castilian | to Lope, not to the men | No ha dicho eso. | He didn’t say that.
+@@ MIRA | Keilan | what you ask a lost child; he has her daughter’s face, and she knows exactly why | Si hain kivo aane? | Whose child are you?
+@@ LOPE | Castelano | he understood that too, and he can’t answer it | ¿Qué dise? | What’s she saying?
+@@ LOPE | F10, the dust from the roof Castelano | he sees it before anyone; Tobin speaks over him | Ariva. | Up there.
+> Or he looks at the dust, then at his feet. Only if Lisuna shouted to save him in the forest; it’s the one thing he ever does for her people.
+@@ BATTISTA | F11, the rope Castilian | if Mateo won’t | Que lo ate el indio. | Let the indio tie him.
+@@ TOBIN | Castilian | grinning; he taps Lope’s forehead with his tied hands | Tú. Techo malo. | You. Bad roof.
+@@ LOPE | F24, when Arkaitz counts out the staves Castelano | his hand is already out | ¿Y la mía? | And mine?
+@@ ARKAITZ | Castilian | not unkind; he goes on to the next man | Tú no. Tú enseñas el camino. | Not you. You show the way.
+> The same raid from Lisuna’s side. It needs no words. She is pulling somebody through a door when she sees him across the vale, standing with the men, with her father’s mark on his chest, upside down. She gave up the real one to sit with his grandmother. Hold on it for as long as it takes her to close the door.
+== In The Hungry Men
+> Played as Lisuna, if the landing has already happened.
+@@ LOPE | H08c, caught at the pot Castelano | he knows her straight away | Es ela. | It’s her.
+@@ LOPE | Castelano | instead, if she shouted to save him; he looks right at her while he says it | Es una cabra. | It’s a goat.
+@@ LOPE | H09, “Somebody fed him” Castelano | the first one on his feet | Yo sé dónde viven. | I know where they live.
+== In the caves: who Oren killed
+> In The Hungry Men, just before the pack attacks. Oren has taken her down there. She finds out what he did, and nothing is said, because the Pale come at them right then.
+> A Castilian belt and a small cross on the cave floor, years old, still tied up in goat cord. That is all there is to see.
+> She picks up the cord and looks at the knot; it’s the one Oren ties the goats with. She has seen that knot every morning of her life.
+> She looks up at him, and he doesn’t look away. Hold it until one of them has to speak.
+> The Pale come out of the dark behind him. So neither of them does.
+@@ OREN | H06 Keilan | already in the script | Nuvetanli. Veken! | Pale ones. Fight!
+@@ OREN | H06 Keilan | already in the script; a second ago she was backing away from him, and now she has to stand at his back | Aansa ma veken! Tavi veken! | Don’t fight alone! Fight as two!
+> Afterwards they climb out, and neither of them mentions it. She still has the cord in her hand.
+> Nobody ever brings it up. Lope says there was no body, and later, in the graveyard, Ivo walks straight over an empty grave. That’s when the player can work out who it was. Nobody does it for them.
+~ JESSIE TO DECIDE | Lope doesn’t meet a Pale uncle any more, because Halen’s brother already has that story. Is that right?

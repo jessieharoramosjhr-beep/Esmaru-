@@ -1,0 +1,17 @@
+source: docs/scripts/five-chimneys/lopes-fire.md
+== How it plays
+||   | How it plays
+|| Opens when | Any ordinary night
+|| What the player does | Sit at the fire
+|| Choices | Join in, or look at who isn’t
+== Lope’s fire
+@@ MARTÍN | F12.106 Castilian | twenty, delighted, holding a shell belt against himself upside down | ¿Y esto cómo se pone? | How do you wear this?
+@@ LOPE | F12.107 Castelano | he made it up last month; it is the first time anyone has put that ending on a lie | Así. De siempre. | Like this. It’s always been done like this.
+@@ BATTISTA | F12.108 Castilian | he has picked up the bone copy at Lope’s neck without asking | ¿Y esta marca qué quiere decir? | And this mark, what does it mean?
+@@ LOPE | F12.109 Castelano | it was Lisuna’s father’s | Suelte. | Luck.
+@@ BATTISTA | F12.110 Castilian | already counting | ¿Cuántos me haces para el barco? | How many can you make me for the ship?
+@@ LOPE | F12.111 Castelano | the happiest he has ever been | Los que quiera vuestra melsé. | As many as your grace likes.
+@@ LOPE | F12.112 Keilan | a dance now, with clapping; he has it from his grandmother’s fever | Aan, tavi, meis, kathu. | One, two, three, four.
+> They all dance; Hesa stops with the bread in her hands.
+@@ HESA | F12.113 Castilian | exact, to nobody; they’ve stopped at ten because ten fits the tune | Falta. Son cincuenta. | There’s more. It goes to fifty.
+@@ INÉS | F12.114 Castilian | kindly; nobody asks fifty what | Ven, mujer, baila. | Come on, woman, dance.

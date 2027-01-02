@@ -1,0 +1,55 @@
+source: docs/scripts/five-chimneys/five-chimneys.md
+== How it plays
+> Play as: Lisuna. Objective text: “Follow the smoke.” Cues: F01, F02.
+> Fail: three hits from stones, or caught twice. Saves: gate_trusted, gate_killed. If gate_killed, the twins never come and the storyline stops here.
+|| Beat | What happens | Player control | Ends when
+|| 1 | Five smokes over the laurel wood | Talk to Ivo, Willa or Ralena, in any order, or skip them | She walks toward the trees
+|| 2 | The edge of the trees; two girls’ voices | Walking only; she stops once, then the player has to push forward | She touches the flat stone
+|| 3 | Somebody far back in the trees | Free camera; he disappears within 15 metres | She reaches the stumps
+|| 4 | The gate; she holds out the bread; the bell | No control for the greeting, then full control | The first stone lands
+|| 5 | The woman in the doorway | Choice: go to her, or keep running | She’s grabbed and breaks free, or passes the door
+|| 6 | The chase | Run, dodge, vault the ravine with the pole, or go through the goat walls | She’s over the ravine
+== Smoke
+@@ LISUNA | F01.01 Keilan | light, only curious | Ko havun hain aane? | Whose smoke is that?
+@@ IVO | F01.02 Keilan | he stops walking | Kosa ma tole. | Don’t go there.
+@@ LISUNA | F01.03 Keilan | it’s what Aulinai always asked | Hensi? | Why?
+@@ IVO | F01.04 Keilan | he won’t look at the trees | Tale neran taloli thunsilsen. | They killed our people. That’s what I was told.
+@@ WILLA | F01.04a Keilan | the Keilan word for smoke from a house with no one left in it; five of them are burning | Ko olsamel aatha. | That’s a hearth nobody keeps.
+@@ WILLA | F01.05 Keilan | the same words as Ivo, but she was there | Tale neran taloli thunsiltha. | They killed our people. I saw it.
+@@ WILLA | F01.06 Keilan | trying the bar on a door, twice | Talen sisun neran aatha. Osi tale nera ma aatha. | Their faces are ours. They are not.
+@@ WILLA | F01.07 Keilan | final | Ne ko ma lenontha. | I won’t speak of it.
+@@ RALENA | F01.08 Keilan | too quick; the quern stops turning | Kosa ma tole. | Don’t go there.
+@@ LISUNA (THOUGHT) | F01.08a Keilan | delighted; she has kept the first half of what Willa said and dropped the rest | Talen sisun neran aatha. | Their faces are ours.
+> She wraps a loaf in a cloth and puts on her good belt. Dressed for meeting family.
+== The edge of the trees
+> The first time the player walks her toward the smoke. She stops at the edge of the laurel wood, and we hear two girls.
+@@ AULINAI (HEARD) | F01.09 Keilan | Lisuna’s own memory; only heard, never seen | Aiko. | Come on.
+@@ LISUNA (HEARD) | F01.10 Keilan |  | Tale thihalonka. | They’ll be angry.
+@@ AULINAI (HEARD) | F01.11 Keilan |  | Tale nerethu thihaltha. Hensi? | They’re always angry. Why?
+@@ AULINAI (HEARD) | F01.12 Keilan |  | Tale hensi ma lenutha. | They never say why.
+@@ LISUNA (HEARD) | F01.12a Keilan | it’s what she has always thought they meant | Nuvetan. | The Pale Ones.
+@@ AULINAI (HEARD) | F01.12b Keilan | laughing, and it’s true; she’s good at fighting them | Ne nuvetan ma tohutha. | I’m not scared of the Pale Ones.
+@@ LISUNA (HEARD) | F01.13 Keilan | small | Ne tohutha. | I’m scared.
+@@ AULINAI (HEARD) | F01.14 Keilan | not angry, and already walking; it’s the last thing she said before she went missing | Kehi. Ne aansa tolontha. | Okay. I’m going without you.
+> Lisuna is standing there with the loaf, and the player walks her in. She didn’t go that day.
+> A little way in, she touches a flat stone, and keeps going. She came in here looking for Aulinai, and this is as far as she dared; it’s where she cut her braid.
+> A long way back between the trunks, somebody is standing still; if the player walks toward him, he’s gone. Lope, the first time; no music, no hint, and easy to miss.
+== The gate
+> Old grey stumps between the trees, then more stumps than trees. The first sign of the village; the birds stop here.
+@@ LISUNA (THOUGHT) | F02.08a Keilan | a hand on one stump; the ending says she has worked it out, because nobody ever told her | Tale kesmun kesilka. | They cut the grove.
+@@ LISUNA | F02.08b Keilan | calling up to the wall, smiling, the loaf held out in both hands; then the bell | Ne nasin aatha! | I’m one of ours!
+@@ A BOY ON THE WALL | F02.09 Castelano | excited; she’s the second one he has ever seen, and Lisuna doesn’t know who the first was | ¡Otra! ¡Que no se vaya! | Another one! Don’t let her go!
+@@ A WOMAN | F02.10 Castelano | veste is Keilan for guest; here it is an insult | ¡Vete, veste! Aquí no hay natha tuyo. | Get out, veste! Nothing here is yours.
+@@ THE TWINS’ FATHER | F02.11 Castelano | already running | ¡Cohedla! Viene a roval. | Get her! She’s come to steal.
+> His nose has healed crooked, and three of the men behind him have old injuries too: a stiff arm, a limp, a long scar. Aulinai did all of that, months ago; nobody says so here.
+@@ THE TWINS’ FATHER | F02.11a Castelano | the last one got out; this is why they mean to kill her, and not to take her | A ésta no la gualdamos. | We’re not keeping this one.
+@@ AN OLD TAKEN WOMAN | F02.12 Castelano | Keilan face, rosary round her fist; she spits | Nosotros somos cristianos. Vosotros sois senisa. | We are Christians. You people are ash.
+@@ LISUNA (THOUGHT) | F02.13 | the sick woman at the window | Willa? |
+@@ JIMENA | F02.13a Keilan | low and gentle, holding a door open; it’s the first kind voice in the place | Aiko. Tesa. | Come. In here.
+@@ JIMENA | F02.13b Keilan | it’s what Lisuna called up to the wall; her Keilan isn’t good, and there’s no ending on the verb, which is how children and liars talk. She was taken as a girl, so Lisuna can’t tell which it is | Ne nasin aa. | I’m one of ours.
+> The player goes to her, or keeps running. This is what she did to Aulinai; nobody says so here.
+@@ JIMENA | F02.13c Castelano | answer 1; she has Lisuna by the wrist; Lisuna pulls loose, and now the men are close | ¡Aquí! ¡Aquí la tengo! | Here! I’ve got her!
+@@ JIMENA | F02.13c1 Castelano | answer 1; low, just for Lisuna, and she means it kindly | Ya verás. Luego se pasa. | You’ll see. It passes.
+@@ JIMENA | F02.13d Castelano | answer 2; the kindness is gone from her face before Lisuna has even turned round | ¡Se va pol el coral! | She’s getting away past the goat pen!
+@@ THE TWINS’ FATHER | F02.14 Castelano | once she is over the ravine | Dehá las piedras. No gastéis más en ela. | Drop the stones. Don’t waste more on her.
+~ JESSIE TO DECIDE | Is the laurel wood the right forest?

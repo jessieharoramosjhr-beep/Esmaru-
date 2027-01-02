@@ -1,0 +1,34 @@
+source: docs/scripts/five-chimneys/the-fight.md
+== How it plays
+> Play as: Lisuna. On the way home from the bed: Aulinai’s pole, then the spring by moonlight (F05.61a to F05.62a). At home Ralena is still up, grinding, and the fight starts straight away (F05.62b on, then M02). Choices: wash the cross off or leave it; say “You’re one of them” or bite it back. Saves: said_worst. The player sleeps after this.
+== The spring
+> On the way home, off the path: Aulinai’s pole in the ferns, snapped in two, and a man’s belt buckle trodden into the ground. When she was looking for Aulinai, she never dared to come this far in.
+@@ LISUNA (THOUGHT) | F05.61a Keilan | the ending says she has worked it out; she’s proud of her, and she can’t tell anyone | Ta vekenilka. | She fought.
+> The moon is out; her face in the pool, and the mark on her forehead if she left it there. She pushes her nose narrow with two fingers, and for a second it is Lope looking back; then she lets go.
+@@ LISUNA (THOUGHT) | F05.62a Keilan | she has never wondered before | Nen sisun nehus aane? | Is my face bad?
+> The player keeps looking, looks away, or puts her whole face in the water. Putting her face in washes the cross off.
+@@ LISUNA | F05.62b Keilan | at home, as if it were nothing; she saw that face on somebody else tonight | Inu. Nen sisun hain aane? | Mother. Whose face do I have?
+@@ RALENA | F05.62c Keilan | at once, a little too quickly, still grinding | Nen inun aatha. | It’s my mother’s.
+@@ RALENA | F05.62d Keilan | with the ending kept for what the dead leave you; then she stops, and looks at her daughter properly | Nen inu vasi aailruu. | My mother was beautiful.
+== The fight
+> It plays on both roads, very late on Day 2, as soon as Lisuna gets home. Ralena has been up all night, grinding, because that’s what she does when she can’t sleep. The next morning the game already has her say, “I thought you’d still be angry. Here. Take my side.” This is what she means.
+@@ RALENA | M02.01 Keilan | washing Lisuna’s hands for her, as if she were small; she has seen the cuts | Nen athon selen kosa alvilsen. | My father’s brother lived there, I was told.
+@@ LISUNA | M02.02 Keilan | she has caught the ending, because you have to say how you know | Hai siki ko lenilne? | Who told you that?
+@@ RALENA | M02.03 Keilan | the true ending this time; her hands stop in the water | Ne ta tensiltha. | I knew him.
+@@ LISUNA | M02.04 Keilan |  | Kosa kivo nen sisun nalatha. | There’s a boy there with my face.
+@@ RALENA | M02.05 Keilan | much too fast; for one second she isn’t in this fight at all, because she lost a boy and a girl | Tan husuha kaivo aane? | How old is he?
+@@ LISUNA | M02.06 Keilan | her mother’s face shuts | Meisilma tavi. | Seventeen.
+@@ LISUNA | M02.07 Keilan | the face | Si leniltha: nen inun. | You said it was your mother’s.
+@@ RALENA | M02.08 Keilan |  | Nen athon aatha. | It’s my father’s.
+@@ LISUNA | M02.09 Keilan |  | Si neki sulo nomiltha. | You lied to me.
+@@ RALENA | M02.10 Keilan |  | Ne siki leniltha: kosa ma tole! | I told you not to go there!
+@@ LISUNA | M02.11 Keilan |  | Si neki hensi ma leniltha! | You didn’t tell me why!
+@@ RALENA | M02.11a Keilan | she dug that hole the winter after her twins were taken | Ne si luthe tutho heniltha. Ko rarel ma aailtha. | I hid you under the floor. That was never a game.
+@@ LISUNA | M02.12 Keilan | her voice goes on the last word | Ne mavi hokiltha! | I brought them bread!
+> Ralena opens her mouth, and closes it. There is something she could say here, and she doesn’t.
+@@ LISUNA | M02.12a Keilan | it’s the closest she gets to saying what she found out | Aulinaiki hai ma leniltha. | Nobody told Aulinai either.
+@@ RALENA | M02.13 Castilian | in Castilian, before she can stop it; it’s the word Lope used tonight | ¡Calla! | Be quiet!
+@@ LISUNA | M02.14 Keilan | very quiet | Ko talen aatha. | That’s their word.
+@@ LISUNA | M02.15 Keilan | answer 1; the worst thing she knows how to say, to a woman half her own people never trusted | Si talen aatha. | You’re one of them.
+> Or she bites it back, and the player can see what it nearly was. Answer 2, or silence.
+@@ RALENA | M02.16 Keilan | she takes the grain outside and turns the stone until it gets light; after answer 1 she doesn’t come in to sleep | Ne aansa nokontha. | I’ll do it alone.

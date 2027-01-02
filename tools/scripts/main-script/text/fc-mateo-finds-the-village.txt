@@ -1,0 +1,103 @@
+source: docs/scripts/five-chimneys/mateo-finds-the-village.md
+== How it plays
+> Cues: V01, H01.
+> Saves: saw_bolt.
+|| Beat | Play as | What happens | Player control | Ends when
+|| 1 | Lisuna | She watches the boats from the trees | Crouch and look; if she goes past the last tree, she steps back | The heads go down
+|| 2 | Lisuna | She runs home | Run; no danger | She shuts the door
+|| 3 | Mateo | Back on the beach, the twins come up to him | Walk, look, answer | They set off for the village
+|| 4 | Mateo | The welcome and the empty rooms | Walk the house; looking at the bolt opens H01.05 | He sits at the table
+|| 5 | Mateo | Dinner, both stories | Seated; look around, drink, eat | Lope offers to show them the water
+== The boats, from the trees
+> The afternoon of Day 3. All morning she has been following Mateo round his camp. Then the boats go out, with him in one of them, and she follows them along the cliffs. She hears the village bell, the one that rang when they tried to kill her. She stays in the trees the whole time.
+-- Who you play on Day 3
+> Lisuna. She watches all of it from the trees, then runs home to her mother. She gets through the door and shuts it behind her.
+> Mateo. Time goes back to the beach, to the moment the twins come up to him. This time the player is close enough to hear everything Lisuna could only watch. If he looks up at the trees, somebody is standing there, and then she runs. Lope takes him home to the mixed village first, where they treat him like family. Then he goes up the hill behind Lope, to a door the player has already seen from the inside.
+> Lisuna. The second Lope goes to kick that door, you’re her again, under the hearth. Hitting him or not is her choice.
+> Still Lisuna when she tries to kill Mateo.
+> The bell is ringing, and people are laughing. It’s the same bell.
+> Two boats are coming in below her, and the twins are already running.
+@@ SANCHA | V01.01 Castelano | far off; she has her skirts up round her knees | ¡Core, Lope! ¡Son elos! | Run, Lope! It’s them!
+@@ LOPE | V01.02 Castelano | both arms in the air; her father’s bone piece is jumping on his chest, if she gave it to him | ¡Aquí! ¡Estamos aquí! | Here! We’re here!
+> Gil climbs out first, in his red sleeve with the mend in it, and Sancha takes his arm to help him through the water. The strip missing from that sleeve was in Aulinai’s hand; if Lisuna has it, her hand goes to her belt.
+@@ INÉS | V01.04 Castilian | the wind carries it up | ¿Y tú, hija? ¿De qué parte de Castilla eres? | And you, dear? What part of Castile are you from?
+@@ SANCHA | V01.05 Castelano | Lisuna has no idea what a Toledo is; she only sees what it does to Lope’s face | De Toledo, señora. | From Toledo, my lady.
+> The men laugh at Lope, and one of them doesn’t; it’s the man who saw her on the first night and said nothing. Mateo.
+> The friar kneels in the sand, and every head on that beach goes down. The twins taught her this; it’s when she moves.
+> She runs home to tell her mother, and shuts the door behind her. Then it goes back to the beach, and the player is Mateo, with the twins coming up to him.
+== The beach, as Mateo
+@@ SANCHA | F11.91a Castelano | from the boat; the player has heard this before, from the trees | ¡Core, Lope! ¡Son elos! | Run, Lope! It’s them!
+@@ LOPE | F11.91b Castelano | the first one into the water | ¡Aquí! ¡Estamos aquí! | Here! We’re here!
+@@ THE TWINS’ FATHER | F11.92 Castelano | up to his knees in the water, a cross held out in front of him | ¡Helmanos! ¡Sincuenta años! | Brothers! Fifty years!
+@@ ARKAITZ | F11.93 Castilian | hand on his sword | ¿Y estos quiénes son? | Who are these?
+@@ BATTISTA | F11.94 Castilian | charmed | Naturales. Mira, si hasta les han enseñado a rezar. | Natives. Look, somebody has even taught them to pray.
+@@ INÉS | F11.94a Castilian | looking past them, up the beach | ¿Y los nuestros? ¿Dónde están los castellanos? | And our people? Where are the Castilians?
+@@ LOPE | F11.95 Castelano | he says the word the village way, and hears himself do it | Somos castelanos. | We’re Castilians.
+@@ BATTISTA | F11.96 Castilian | laughing; he is from Genoa | ¿Castellano tú, indio? | You, a Castilian? An indio like you?
+@@ INÉS | F11.97 Castilian | to Sancha, warmly; it hasn’t crossed her mind that the two are twins | ¿Y tú, hija? ¿De qué parte de Castilla eres? | And you, dear? What part of Castile are you from?
+> Sancha looks at her brother. Long enough for him to hope.
+@@ SANCHA | F11.98 Castelano | she says the d properly, for the first time in her life; Mateo hears the lie, because he is living one | De Toledo, señora. | From Toledo, my lady.
+@@ FRAY TOMÁS | F11.99 Castilian | to Lope, gently | ¿Quién os bautizó? | Who baptised you?
+@@ LOPE | F11.100 Castelano | proud | Mi avuelo. | My grandfather.
+@@ FRAY TOMÁS | F11.101 Castilian | kindly; Lope has told people all his life that the unbaptised burn | Entonces habrá que hacerlo otra vez. | Then we’ll have to do it again.
+@@ DIEGO | F11.102 Castilian | low, to the twins’ father; nobody answers him | Busco a mi padre. | I’m looking for my father.
+@@ MATEO | F11.103 Castilian | answer 1; the twins’ father weeps | Son de los nuestros. | They’re our own.
+@@ MATEO | F11.104 Castilian | answer 2 | Nos servirán. | They’ll be useful.
+@@ BATTISTA | F11.105 Castilian | after answer 2, or after silence | Que carguen ellos, entonces. | Then let them do the carrying.
+> Lope picks up the first barrel. Sancha is already walking up the beach with Inés.
+== Two ages
+> The same moment, up close. Sancha has brought her children down with her. The two ages are said a minute apart, and nobody reacts to either one.
+> Sancha comes up the sand with a baby on her hip and a little girl holding her skirt.
+@@ INÉS | V02.01 Castilian | to Sancha | ¿Y cuántos años tienes tú, hija? | And how old are you, dear?
+@@ SANCHA | V02.02 Castelano | in her best Toledo accent | Diecisiete, señora. | Seventeen, my lady.
+@@ THE LITTLE GIRL | V02.03 Castelano | pulling at her skirt | ¡Mamá, mira qué valco! | Mama, look at the boat!
+> Mateo crouches down; the little girl looks at him, and holds up five fingers. He hasn’t asked her anything.
+@@ THE LITTLE GIRL | V02.04 Castelano | proud of it; the scene moves straight on | Tengo sinco. | I’m five.
+== A room for you
+> The player is Mateo. Lope brings the crew back to his own village, the mixed one, and the whole place treats them like family. They offer them homes, because they have all kinds of empty rooms. It’s the same gate and the same people who threw stones at Lisuna, and the player has seen both.
+> The gate is wide open, and the bell is ringing for joy. There are still stones lying on the path.
+@@ THE TWINS’ FATHER | H01.01 Castelano | the man who told them to get Lisuna; he’s crying | Entrá, entrá. Estáis en vuestra casa. | Come in, come in. This is your home.
+@@ AN OLD TAKEN WOMAN | H01.02 Castelano | she’s the one who spat at Lisuna; she fills his bowl twice | Come, hiho. Estás en los huesos. | Eat, son. You’re skin and bones.
+@@ LOPE | H01.03 Castelano | running ahead and opening every door for him | Tenemos cualtos de sobra. | We have more rooms than we need.
+> Room after room, with beds made and nobody in them. There were eighty of them once.
+@@ JIMENA | H01.04 Castelano | low and gentle, holding the door open for him, the way she did for Lisuna | Éste es el mehol. Nathie duelme aquí. | This one’s the best. Nobody sleeps here.
+> The bolt is on the outside of the door. The player can look at it, or walk past.
+@@ MATEO | H01.05 Castilian | only if the player looks | ¿Y este cerrojo? | What’s this bolt for?
+@@ JIMENA | H01.06 Castelano | smiling; it’s the room where they kept Aulinai | Es pol los animales. | It’s for the animals.
+@@ THE TWINS’ FATHER | H01.07 Castelano | fifty years of it | Quethaos. Os estávamos esperando. | Stay. We’ve been waiting for you.
+-- The story they tell at the table
+> It’s the family’s favourite story, and it gets told at every wedding. Only here, and only once.
+> Lope laughs about it. To him it’s just funny.
+> Sancha is different. She laughs at the jokes, but she knows it wasn’t a good thing. And she makes it about herself: look what my grandma went through, I’m such a victim, look how Keilan I am. She never says she feels bad for her grandmother. She drops it the moment being Keilan might cost her something.
+> She does it with Lisuna the whole time. She plays the victim to the last child of a village where nearly everyone is dead, and she never notices who she’s talking to.
+> She looks down on Lisuna without meaning to. She really does think Lisuna is worse off than she is. In her own head she’s a sinner, but at least she’s baptised, and Lisuna isn’t even that. So her pity is real, and it makes her feel better. Play it sweet. She never hears herself.
+@@ LOPE | H01.08 Castelano | acting it out, already laughing | Avuelo se la traho al hombro. Y ela le moldió la mano. | Grandpa carried her home over his shoulder. And she bit his hand.
+@@ EVERYONE | H01.09 Castilian | banging on the table; they always say this bit; Sancha laughs too | ¡Hasta el hueso! | To the bone!
+@@ MATEO | H01.10 Castilian | he’s been laughing along | ¿Cuántos años tenía? | How old was she?
+@@ LOPE | H01.11 Castelano | wiping his eyes, still laughing | Nueve. | Nine.
+> Mateo stops laughing; Sancha sees it, and stops too. She puts her hand on her heart.
+@@ SANCHA | H01.12 Castelano | softly, in her best Toledo accent; the player knows who the sister is | Lloraba por su hermana. Todo el camino. | She cried for her sister the whole way.
+@@ SANCHA | H01.13 Castelano | looking round to see who’s listening; the people who did it are her family, and they’re at the table | Yo eso lo llevo dentro. Lo que nos hicieron. | I carry that inside me. What they did to us.
+@@ SANCHA | H01.14 Castelano | proud of it; Mateo’s face changes, and his hand comes off the cup she poured | Porque yo soy keilan, ¿sabe? | Because I’m Keilan, you know?
+@@ SANCHA | H01.15 Castelano | quick, with a laugh; she doesn’t bring it up again | Bueno. Un poco. Por la abuela. | Well. A little. On my grandma’s side.
+> Jimena is looking at her plate; she’s the only Keilan one at that end of the table, and nobody asked her.
+-- The other story, and Mencía tells it herself
+> Mencía is at the table. She laughs at “To the bone!” with everyone else. Then somebody asks her about the night she saved them, and she says it casually, between bites. The player heard her confess it the night before.
+@@ LOPE | H01.15a Castelano | proud of her | Cuéntalo, avuela. La noche que nos salvaste. | Tell it, Grandma. The night you saved us.
+@@ MENCÍA | H01.15b Castelano | tearing her bread | Vinieron a pol nosotras. De noche, como animales. | They came for us. At night, like animals.
+@@ MENCÍA | H01.15c Castelano | a shrug, and a small laugh | Yo di el grito. | I gave the shout.
+@@ THE TWINS’ FATHER | H01.15d Castelano | everyone raises a cup | Pol ela somos cristianos. | She’s the reason we’re Christians.
+@@ MATEO | H01.15e Castilian | being polite | ¿Y quiénes eran? | And who were they?
+@@ MENCÍA | H01.15f Castelano | it was her mother and Willa | Nathie. Salvahes. | Nobody. Savages.
+@@ MENCÍA | H01.15g Castelano | her hand isn’t quite steady; only the player would notice | Pásame el pan. | Pass me the bread.
+> How Mateo feels about it. A bit of both. He’s kind of narcissistic, so he likes the attention and thinks he deserves it. He feels safer here, because they have his language and his religion. But it weirds him out too, and he’s very wary of the ones who look Keilan. He thinks they’re going to betray him.
+> What that does to Lope. Lope looks the most Keilan of anyone there, so he’s the one Mateo trusts least. He’s also the one trying hardest, and the harder he tries, the more Mateo watches him. Sancha could pass for Castilian, so Mateo relaxes around her straight away.
+@@ MATEO (THOUGHT) | H01.16 Castilian | when they give him the chair at the head of the table | Ya era hora. | About time.
+> Lope fills his cup; Mateo waits until Lope has drunk from his own. He let Sancha pour for him without a thought.
+@@ MATEO | H01.17 Castilian | to Battista, smiling at Lope across the table | A ese chico no le des la espalda. | Don’t turn your back on that boy.
+@@ BATTISTA | H01.18 Castilian |  | Pero si reza más que el fraile. | But he prays more than the friar does.
+@@ MATEO | H01.19 Castilian | that’s his whole reason | Mírale la cara. | Look at his face.
+> Lope sees them looking at him, and smiles back. He thinks they’re talking about how well he’s doing.
+> At Lisuna’s door, Mateo sees two people with the same face shouting at each other in a language he can’t follow. It’s everything he was worried about, and it’s one more reason he just wants to be out of there.
+> Then the men ask about water, and Lope says he knows a place. If they take Ralena that night, this is the room they put her in.
+~ JESSIE TO DECIDE | Every player has to see this landing, even one who never went near the smoke. Is that all right?

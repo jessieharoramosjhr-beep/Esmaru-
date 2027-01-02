@@ -1,0 +1,46 @@
+source: docs/scripts/five-chimneys/too-late.md
+== How it plays
+> Play as: Lisuna. Opens if told_willa. Objective text: “Take Willa to her sister.” Cues: F06, F07.
+> Saves: willa_hurt. Mencía always dies. Willa always lives.
+|| Beat | What happens | Player control | Ends when
+|| 1 | The walk in, with the lamp | Lead Willa, slowly | The bell
+|| 2 | The bed | Stand between Willa and the room | Sancha opens the back door
+|| 3 | Getting Willa home | Carry her, press the wound (with the salt-hair if salthair_done), hide, choose the route | Their own door
+== If she fetches Willa
+> This is the night of Day 4, the night after the dinner. Lisuna told Willa at dusk. It’s just the two of them, with a lamp. The whole village is round Mencía’s bed. Willa is always too late.
+@@ LISUNA | F06.63 Keilan | Willa is barring her door | Sin selen alvetha. | Your sister is alive.
+@@ WILLA | F06.64 Keilan | she doesn’t turn round | Ne tensitha. | I know.
+@@ LISUNA | F06.65 Keilan | Willa’s hands stop | Ta si hulatha. | She’s calling for you.
+@@ WILLA | F06.66 Keilan | she opens the door after dusk, which she never does | Aulin hoka. | Bring the lamp.
+> The bell, while they are still on the path. Nobody says what it means; Jimena is ringing it, because somebody has come for one of the girls and it isn’t her.
+@@ THE TWINS’ FATHER | F06.67 Castelano | candles, the whole village round the bed | ¿Quién ha dehatho entral a esta? | Who let this one in?
+@@ SANCHA | F06.68 Castelano | barely aloud | Tiene su cara. | She has her face.
+@@ A TAKEN WOMAN | F06.69 Castelano | she has Willa’s colouring, and she says it to Willa | No la toques. Está limpia. | Don’t touch her. She’s clean.
+@@ WILLA | F06.70 Keilan | to her sister; kaisola is the lamp kept for someone who is coming home | Ne sin kaisola vastiltha. | I kept your light.
+> Willa says the true name. The sound drops out, and there’s no caption. To say it is to call her home.
+@@ A WOMAN | F06.72 Castelano | real terror | ¡Está lamando al demonio! | She’s calling the devil!
+@@ LOPE | F06.73 Castelano | pointing at Lisuna; true, and he leaves out who brought her | Antes de anoche vino esta. Lo vithe. | This one came the night before last. I saw it.
+@@ LOPE | F06.74 Castelano | nobody asked him to; he wants them to see | Yo lo hago, padre. | I’ll do it, Father.
+@@ SANCHA | F06.75 Castelano | at the back door, not looking at her; she knows exactly who Willa is, because she understood the confession | Pol el coral. Core. | Through the goat pen. Run.
+> Willa looks at her, and for a second it is her sister at seventeen. Neither of them says a word.
+@@ SANCHA | F06.76 Castelano | to the men; there is no “I saw it” on the end, and only Lisuna notices | ¡Pol la playa! ¡Van pol la playa! | The beach! They went by the beach!
+== Getting Willa home
+> Lisuna takes the piece of salt-hair out of her pouch and presses it into the wound. Only if she picked it with Willa; if not, she uses her bare hands, and Willa lives either way.
+@@ LISUNA | F07.76a Keilan | her voice is shaking; Willa nearly laughs | Sitel ma aatha. | It isn’t grass.
+@@ LISUNA | F07.77 Keilan | both hands on the wound | Lakesu. | Count.
+@@ WILLA | F07.78 Keilan | her own steps; it runs under the whole walk | Aan. Tavi. Meis. Kathu. | One. Two. Three. Four.
+@@ WILLA | F07.78a Keilan | a breath between them; she never goes past fifty | Ilmilmatavi. Aan. | Fifty. One.
+@@ LISUNA | F07.79 Keilan | when the counting stops | Ma huva. | Don’t sleep.
+> Lope has caught up with them, alone, with a sickle; a Pale steps out between the trees, a rotted rosary round its wrist. It is looking past all of them, at the five chimneys.
+@@ LOPE | F07.79a Castelano | the sickle drops to his side | Leva un rosario. | It’s wearing a rosary.
+@@ LISUNA | F07.79c Castilian | only if the player shouts; the word Sancha gave her, in Sancha’s accent | ¡Core! | Run!
+> He runs; he lives either way, and he never tells anyone what he saw. If she didn’t shout, he knows that too.
+@@ WILLA | F07.80 Keilan | she has waited all night to ask | Ta ne hulilne? | Did she call for me?
+@@ LISUNA | F07.81 Keilan |  | Ena. Ta si huliltha. | Yes. She called for you.
+@@ LISUNA | F07.82 Keilan | the one thing nobody ever asks after dark; it’s the door they put back that morning. If Ralena is gone, she shouts for Ivo: “Ivo! Veesa kaala!” | Inu! Veesa kaala! | Mother! Open the door!
+> Lisuna sits outside Willa’s door until it gets light, one hand at her neck where the bone piece was. Let her cry, and don’t cut away; nobody tells her she was warned, not yet.
+== If she says nothing
+@@ WILLA | F08.84 Keilan | she knows where Lisuna has been | Hen si thekilne? | What did you see?
+@@ LISUNA | F08.85 Keilan | true, and a lie | Havun thekiltha. | I saw smoke.
+> The bell, far off; Willa lights the extra lamp. No line and no music; hold on the lamp.
+~ JESSIE TO DECIDE | Did Willa already know her sister was alive, as it’s written here? Or should it be news to her?

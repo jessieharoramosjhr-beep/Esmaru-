@@ -1,0 +1,18 @@
+source: docs/scripts/five-chimneys/one-warm-night.md
+== How it plays
+||   | How it plays
+|| Opens when | The night after
+|| What the player does | Sit, eat, listen. No objective on screen
+|| Choices | None; stay as long as you like
+|| Ends when | The player stands up
+== One warm night
+> The night after the girls are buried. Everybody who is left sits round one fire. It’s the only light part of this story, and nothing goes wrong in it.
+> There is far too much food for so few people.
+@@ IVO | W01.01 Keilan | the same joke as the birthday supper; two are missing, and Lisuna is chewing | Ralena. Kesamolu lakesu. | Ralena. Count the pieces.
+> Asha sings, and the others come in. Not the counting song.
+@@ WILLA | W01.02 Keilan | out of nowhere; nobody there has ever heard her talk about her, except Lisuna, once, by accident, if the player went to pick salt-hair | Nen selen keremi inun huvelki hokiltha. | My sister carried a goat into our mother’s bed.
+@@ IVO | W01.03 Keilan |  | Hensi? | Why?
+@@ WILLA | W01.04 Keilan | and then she laughs, and can’t stop, and it gets all of them | Keremi silvu aailtha. | The goat was cold.
+> Lisuna looks at the empty ground behind the old people, and hears two little girls running there, laughing. Her and Aulinai, years ago; only heard.
+@@ IVO | W01.05 Keilan | to Asha, and he moves over so Lisuna can lean on him | Laume kauthes. | Sing again.
+> The first thing Mencía ever said about Lisuna was that she smelled of goat. If Willa doesn’t know about her sister yet, the night is the same, but she leaves the goat story out and goes to bed early.

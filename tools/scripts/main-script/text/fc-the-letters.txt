@@ -1,0 +1,17 @@
+source: docs/scripts/five-chimneys/the-letters.md
+== How it plays
+||   | How it plays
+|| Opens when | Diego is in the village
+|| What the player does | Sit and listen
+|| Choices | Read it aloud, or leave it to Diego
+|| Saves | read_letter
+== The letters
+> That evening, in the village. Everyone else from the ship has gone to look at the land.
+@@ DIEGO | L01.01 Castilian | a small bundle, kept dry inside his shirt the whole way | Traigo cartas. De las madres que esperaban. | I’ve brought letters. From the mothers who were waiting.
+@@ DIEGO | L01.02 Castilian | nobody sent him to do this | Ya no queda ninguna. Me las dieron las hijas. | None of them are left. Their daughters gave me these.
+@@ DIEGO | L01.03 Castilian | reading the outside of the first one | Para Ruy, de su madre. | For Ruy, from his mother.
+@@ THE TWINS’ FATHER | L01.04 Castelano | his hand is already out | Era mi padre. | He was my father.
+@@ DIEGO | L01.05 Castilian | he reads it slowly, because none of them can | «Te sigo guardando el sitio en la mesa.» | “I’m still keeping your place at the table.”
+@@ THE TWINS’ FATHER | L01.06 Castelano | crying; it’s the one thing he has wanted to hear all his life, and it’s true | Nos esperavan. | They were waiting for us.
+@@ DIEGO | L01.07 Castilian | he’s holding the last letter, and it’s his mother’s | Y del mío, ¿sabéis algo? | And mine? Do you know anything?
+> Nobody answers; he puts it back inside his shirt.

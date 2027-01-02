@@ -1,0 +1,51 @@
+source: docs/scripts/five-chimneys/ordinary-days.md
+== How it plays
+|| Scene | What the player can do
+|| The story | Listen, count along, or ask what happened next
+|| The empty villages | Walk in; nothing to collect and no marker
+|| The one who walks | Ask him things, leave him bread, or let him go
+|| The stone | Turn the stone with her mother, or tell her to do it herself. This is the first of three chances to keep her mother close
+|| Again | Cross the gap on the pole; the first try always lands badly
+== The story
+@@ ASHA | F00.01 Keilan | at the hearth, half singing; the ending is the one for things carried down from the dead | Tale ilmilmatavi kivo hokilruu. | They carried off fifty children.
+@@ EVERYONE | F00.02 Keilan | clapping it, all the way to fifty, as cheerful as any counting game; there isn’t a child in the circle | Aan. Tavi. Meis. Kathu. | One. Two. Three. Four.
+@@ LISUNA | F00.03 Keilan | only if the player asks | Ilu? | And then?
+> Nobody answers; Ivo puts wood on the fire. This is where the story always stops.
+> On her way to bed, Willa walks along the fifty stones and touches every one; after the last she puts her palm on the bare ground, and gets up. Lisuna has seen her do it all her life, and has never asked.
+== The empty villages
+@@ LISUNA (THOUGHT) | F00.04 Keilan | the number changes with each ruin; she says it the way other people say the name of a street | Tesa tavilma tamo aailruu. | There were ten houses here.
+@@ LISUNA | F00.05 Keilan | her palm on a doorpost with no door; she does it at every ruin, without thinking | Nera tesa aatha. | We’re still here.
+> Under the hearth stones there’s a hole lined with goatskin, just big enough for a child. There is one in every empty house on the island, and nobody explains it.
+@@ LISUNA (THOUGHT) | F00.05a Keilan | fondly; she and Aulinai used to play in it, and the game was who could stay quiet the longest | Nera tamosa aan aatha. | We have one at home.
+@@ LISUNA (THOUGHT) | F00.06 Keilan | only at dusk, and not quite sure | Tale ma nuvetha. | They don’t come home.
+== The one who walks
+> Found by chance, at any ruin. Some players never will.
+> Somebody has left milk on the hearth stone, and it’s still warm. None of the fifteen has been here.
+@@ A WALKER | N01.01 Keilan | from the trees, a long way off; standing close is how the sickness went round | Kosa tavu. | Stay there.
+@@ LISUNA | N01.02 Keilan |  | Si hai aane? | Who are you?
+@@ A WALKER | N01.03 Keilan | it isn’t a name, and he won’t give her one | Ne evaltha. | I walk.
+@@ LISUNA | N01.04 Keilan |  | Si kaivo aane? | How many of you are there?
+@@ A WALKER | N01.05 Keilan |  | Tavi. Titoi meis. | Two. Yesterday, three.
+> Half his cords are gone, and a tin cross hangs where the biggest piece used to be.
+@@ LISUNA | N01.06 Keilan |  | Hai ko nomilne? | Who gave you that?
+@@ A WALKER | N01.07 Keilan | he thinks he was trading with one of her people | Kivon talo. Sin sisun nalatha. | A young man. He has your face.
+@@ LISUNA (THOUGHT) | N01.08 Keilan | if she has already met Lope, she knows, and this line doesn’t play | Hai nen sisun nalane? | Who has my face?
+> She holds out some bread; he won’t come closer, so she leaves it on the wall, and when she looks back it’s gone.
+> He would never have traded those things to a Castilian. Lope got them because he looks Keilan. It’s the only time in his life he has used that face on purpose.
+== The stone
+@@ RALENA | M01.01 Keilan | there is flour on Lisuna’s face; she wipes it with her thumb and leaves more | Nen kivo, tesaki aiko. | My daughter, come here.
+@@ RALENA | M01.02 Keilan, not written yet | she never used to have to ask |  | Help me with the stone. Your arms are younger.
+@@ LISUNA | M01.03 Keilan | the oldest joke in the house | Mavi volsetha. | The bread’s burning.
+@@ RALENA | M01.04 Keilan | she used to shout it; now it comes a beat late | Ma volsetha. | It is not.
+@@ RALENA | M01.05 Keilan | if Lisuna turns the stone with her | Ne mavisel siki vastiltha. | I kept the heel for you.
+@@ RALENA | M01.06 Keilan | if Lisuna tells her to do it herself; no anger in it, and that’s worse | Ne aansa nokontha. | I’ll do it alone.
+== Again
+> An ordinary morning on the ridge, with Ivo and the pole.
+> She crosses the gap on the pole, and lands badly.
+@@ IVO | I01.01 Keilan |  | Kauthes. | Again.
+@@ LISUNA | I01.02 Keilan | hoping it gets her out of it | Nen nuteki vosa aatha. | My hand’s bleeding.
+> He looks at it, tears a strip off his own cape, and ties it up. He takes his time over the knot.
+@@ IVO | I01.03 Keilan |  | Kauthes. | Again.
+> This time she lands it.
+@@ LISUNA | I01.04 Keilan |  | Kehi aane? | Good?
+@@ IVO | I01.05 Keilan | looking at the sea, so she won’t see his face; it’s the nicest thing he ever says | Nehus ma aatha. | It isn’t bad.

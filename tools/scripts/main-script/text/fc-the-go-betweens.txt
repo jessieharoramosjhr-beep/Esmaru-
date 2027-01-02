@@ -1,0 +1,36 @@
+source: docs/scripts/five-chimneys/the-go-betweens.md
+== How it plays
+||   | How it plays
+|| Opens when | The first talk with the Keilan
+|| What the player does | Stand and listen; Ralena (the crew calls her Mira) can be asked, or Bram if she’s gone
+|| Choices | Believe Lope, or ask somebody else; speak up, or don’t
+|| Saves | trusts_lope
+== The go-betweens
+> The first time Lope translates. Mateo, Battista and the twins stand at the edge of the Keilan village. Willa and Lisuna have come out to meet them, and so has Ralena, if Lisuna got her back. It’s a while after Day 3.
+@@ MATEO | T01.01 Castilian | politely meant | Pregúntales si podemos coger agua. | Ask them if we can take some water.
+@@ LOPE | T01.02 Keilan | there is no ending on it, so a question has come out as an order | Nera ela kuthe. | We take water.
+@@ WILLA | T01.03 Keilan | to the others, leaning on her stick; only children leave the endings off | Te kivo lenutha. | That’s a child talking.
+@@ MATEO | T01.04 Castilian |  | ¿Qué ha dicho? | What did she say?
+@@ LOPE | T01.05 Castelano | he heard what she called him | Que sí. | She says yes.
+@@ MIRA | T01.06 Castilian | she is ten feet away, and nobody asked her | No ha dicho eso. | That isn’t what she said.
+@@ LOPE | T01.06a Castelano | to Mateo, over Mira’s head; he is explaining her own people to her | Es lo que quiere desil. | It’s what she means.
+@@ MATEO | T01.07 Castilian | answer 1, to Mira; she tells him, and Lope never forgives him for asking | ¿Qué ha dicho, entonces? | What did she say, then?
+@@ BATTISTA | T01.08 Castilian | answer 2, or silence; from now on it is always Lope | El chico me gusta más. | I prefer the boy.
+@@ LOPE | T01.08a Keilan | to Lisuna, grinning, with his hand flat on the water jar; the “ours” that counts them both in | Nasin. | Ours.
+@@ LISUNA | T01.08b Keilan | the “ours” that leaves him out; once, about his face, she used the other one | Neran aatha. | It’s ours. Not yours.
+@@ BATTISTA | T01.08c Castilian |  | ¿Qué dice? | What’s she saying?
+@@ LOPE | T01.08d Castelano | easily; he really does think it’s his to give | Que cohamos la que queramos. | She says take all we want.
+@@ LISUNA | T01.08e Castilian | in Castilian, slowly, to the men; every word of it is right | No he dicho eso. Él no habla por nosotros. | That isn’t what I said. He doesn’t speak for us.
+> Lope slaps her. Open hand, once; only if he hasn’t done it already, at her door; then he looks at the men, not at her.
+@@ LOPE | T01.08f Castelano | to the men; he has it from the Gospel | Peldonadla. No save lo que dise. | Forgive her. She doesn’t know what she’s saying.
+@@ LISUNA | T01.08g Keilan | shouting, right in his face; it’s the worst word her people have for a Castilian, and nobody has ever called him one before | Sunkehel! | Rotten skin!
+@@ LISUNA | T01.08h Keilan | about that same face, she once told him it was ours and it wasn’t bad | Ko sisun neran aatha. Si nelviltha. | That face is ours. You stole it.
+@@ LISUNA | T01.08i Keilan, not written yet | not shouting now; he was in the room, and he understood the confession |  | Your grandmother died ashamed of you.
+@@ LISUNA | T01.08j Keilan | there is no ending on it, and in Keilan that makes it a curse; the Pale are the dead who come home with nobody to call them | Eto nuve. | Don’t ever come home.
+@@ BATTISTA | T01.08k Castilian |  | ¿Y ahora qué dice? | What’s she saying now?
+@@ LOPE | T01.08l Castelano | he understood every word, and he can’t hit her again without telling the men why | Natha. | Nothing.
+@@ MIRA | T01.08m Castilian | only if Lisuna gave him the bone piece; she has been standing between them since the slap | La señal que llevas es de su padre. | That mark you’re wearing is her father’s.
+@@ MATEO | T01.08n Castilian | answer 1; Lope did it for them, and can’t see what he did wrong | No vuelvas a tocarla. | Don’t touch her again.
+@@ BATTISTA | T01.08o Castilian | whichever way it went; he never looked up from the jars, and nor did anyone else | Sigue, chico. | Go on, boy.
+@@ BATTISTA | T01.09 Castilian | to Sancha | ¿Y tú, niña? ¿Los entiendes? | And you, girl? Do you understand them?
+@@ SANCHA | T01.10 Castelano | she heard everything her brother heard, but girls from Toledo don’t speak Keilan; Willa is looking straight at her | Ni una palabra. | Not one word.

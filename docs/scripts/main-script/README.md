@@ -10,7 +10,7 @@ find", and "have a specific area for the unfinished scripts or the concepts for 
 | Part | What is in it |
 |---|---|
 | One, The Story | 80 chapters in twelve acts, in playing order: what is in the game |
-| Two, Unfinished Scripts | 12 scripts, U1 to U12, each with where it belongs and what it still needs |
+| Two, Unfinished Scripts | 41 scripts, U1 to U41, each with where it belongs and what it still needs |
 | Three, Concepts for Later Story | 15 ideas, C1 to C15. Every line is marked Decided, Proposed or Open |
 | Four, Find Anything | who speaks where, where every script stands, what still clashes, what was left out |
 
@@ -24,6 +24,11 @@ How: [tools/scripts/main-script/README.md](../../../tools/scripts/main-script/RE
 - **28 December:** U1, *Four Doors*: a new opening that would take the place of the film before supper. Written and recorded, not built. 449 pages.
 - **28 December:** chapter 13, *Her Clothes, and Who Sees the Blood*: her pegs, the six people who ask about blood, and the three ways back to a
   cape. Those lines went into the game (055zzzzzzg, 055zzzzzzp, 055zzzzzzr) after the book was first made. Now 61 text files and 435 pages.
+
+- **2 January 2027:** *Five Chimneys, and the Time Cave*, U6 to U34: the mixed village in the forest (26 scripts), the museum and the lab
+  under it, and a page of what has to change to fit. Each has its gameplay, its lines and its cue numbers, and a signpost in Part One
+  where it plays. Written, not built, and **nothing in them is to be built until Jessie says so**. Their sources are in
+  [docs/scripts/five-chimneys](../five-chimneys/).
 
 ## Handoff
 

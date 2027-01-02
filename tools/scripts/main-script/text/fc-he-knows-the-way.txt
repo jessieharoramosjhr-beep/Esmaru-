@@ -1,0 +1,79 @@
+source: docs/scripts/five-chimneys/he-knows-the-way.md
+== How it plays
+> Cues: K01.
+> Saves: hit_lope. If true, ralena_taken is true.
+> Already built. Play as Lisuna. Nothing changes in how it plays. If ralena_taken, her question “The others! Where are they?” is about her mother, and “Where Have You Been” waits until after “Getting Her Back”.
+|| Beat | Play as | What happens | Player control | Ends when
+|| 1 | Mateo | Up the hill behind Lope | Walk behind him; can’t overtake or turn back | Lope stops at the door
+|| 2 | Mateo | The sweet voice, then the shouting | Look only | He lifts his foot; cut to black
+|| 3 | Lisuna | In the hole | Look up through the gap; nothing else | The stones come up
+|| 4 | Lisuna | She’s furious, then she sees the men | No control; every button does nothing for 4 seconds | K01.14
+|| 5 | Lisuna | She talks to Lope | Camera only | K01.20
+|| 6 | Lisuna | One button: hit him | Choice: press it, or let 6 seconds pass | The slap, either way
+== The door
+> Day 3, at dusk, a few hours after the boats. Lope walks in front and leads four of the crew straight to Lisuna’s door. Mateo is one of them, standing at the back. Ralena hides her in the hole under the hearth. Lope kicks the door down, as aggressive as we can make it. Then he walks straight to the hearth, because his mother told him where the Keilan hide their girls. The player is Mateo on the way up, and Lisuna from the kick on, in the dark under the hearth.
+@@ LOPE | K01.00 Castelano | in his own village, after the meal; the player is Mateo, and walks up behind him | ¿Agua? Yo os enseño el camino. | Water? I’ll show you the way.
+@@ BATTISTA | K01.01 Castilian | it’s getting dark, and the boy hasn’t looked down once | ¿Cómo sabes el camino? | How do you know the way?
+@@ LOPE | K01.02 Castelano | pleased to be asked | He venitho muchas veses. | I’ve come here lots of times.
+> He walks past the other houses without looking at them, and stops at hers. Right where Ivo found the footprint.
+@@ LOPE | K01.03 Castelano | through the door; the sweet voice, the one from the night with the bread | Abre. Soy yo. | Open up. It’s me.
+> Nobody answers. Hold it.
+@@ LOPE | K01.04 Castelano | the sweet voice is gone, and it never comes back after this | ¡Que abras! | I said open it!
+> Lope lifts his foot, and the screen goes black. From here the player is Lisuna, a few seconds earlier.
+> Inside: Ralena hears boots, pulls up the hearth stones and pushes Lisuna down into the hole. It was dug for a little girl, and she’s twenty; the stones don’t quite close over her.
+@@ RALENA | K01.05 Keilan | the same words as when she was small; they’ve barely spoken since the fight | Heimes. Ma lenu. | Quiet. Don’t talk.
+> He kicks the door; again; on the third kick it comes off the wall. The loudest thing in the whole storyline; dust comes down on her face.
+@@ RALENA | K01.06 Castilian | in perfect Castilian, standing in front of the hearth | Aquí no hay nadie. | There’s nobody here.
+@@ LOPE | K01.07 Castelano | he shoves past her; he doesn’t look behind the door or under the bed | ¡Quita! | Move!
+@@ BATTISTA | K01.08 Castilian | from outside; the player hears a second voice, and Lisuna doesn’t react to it | ¿Qué haces, chico? | What are you doing, boy?
+@@ LOPE | K01.09 Castelano | out of breath, and proud | Las meten aquí. Me lo diho mi madre. | They put them in here. My mother told me.
+> He rips the stones up with his hands, and the light falls on her.
+> She climbs out, furious, and gets right in his face. Angry, not scared, because it’s only Lope.
+@@ LISUNA | K01.10 Keilan | shouting; word for word it’s “what did you do?” | Si hen nokilne? | What the fuck is wrong with you?
+@@ LISUNA | K01.11 Keilan | pointing at it, and not looking at it yet | Nen veesa! | My door!
+@@ RALENA | K01.12 | very quiet; she’s looking past Lope | Lisuna. |
+> Lisuna turns round; four Castilian men are standing where the door used to be. Only now does she see how much danger they’re in; four, like the ones who went after Aulinai.
+@@ LISUNA | K01.13 Keilan | barely out loud | Musen. | Fuck.
+> She freezes. For a few seconds the player can press anything, and she doesn’t move.
+-- Then she turns to Lope
+> The anger drains out of her face. No music and no sound at all, just her face.
+@@ LISUNA | K01.14 Keilan | to Lope, quietly; she’s really asking him | Te hen aane? | What is this?
+> Lope is staring at the floor. He won’t look at her.
+@@ LISUNA | K01.15 Keilan | word for word it’s “look at my face”, and it’s his face too; he doesn’t | Nen sisun theke. | Look at me.
+@@ LISUNA | K01.16 Keilan | her voice breaks; she doesn’t know whether she wants to cuss him out or cry | Si tale nen tamoki rosnunilne? | You brought them to my house?
+@@ LISUNA | K01.17 Keilan | he looks like her, so she expected more from him | Si nen sisun nalatha. | You have my face.
+@@ LISUNA | K01.18 Keilan | the “ours” that counts him in; it’s the last time she ever uses it for him | Ne neliltha: si nasin aatha. | I thought you were one of ours.
+@@ LISUNA | K01.19 Keilan | almost to herself; he’s staring at the floor, and now so is she | Te sin lumi aailtha. | Those were your feet.
+@@ LISUNA | K01.20 Keilan | only if she did; his copy of it is hanging round his neck | Ne siki nen athon aho nomiltha. | I gave you my father’s bone piece.
+> The player can hit him, or not.
+-- If the player hits him
+> She hits him hard, and his nose bleeds. For what he did; it’s the same thing Aulinai did to his father.
+@@ BATTISTA | K01.21 Castilian | the others laugh | Te ha podido la moza. | The girl beat you.
+> Lope slaps her. Open hand, once; then he looks at the men, not at her.
+@@ LOPE | T01.08f Castelano | to the men; he has it from the Gospel | Peldonadla. No save lo que dise. | Forgive her. She doesn’t know what she’s saying.
+@@ LISUNA | T01.08g Keilan | shouting, right in his face; it’s the worst word her people have for a Castilian, and nobody has ever called him one before | Sunkehel! | Rotten skin!
+@@ LISUNA | T01.08h Keilan | about that same face, she once told him it was ours and it wasn’t bad | Ko sisun neran aatha. Si nelviltha. | That face is ours. You stole it.
+@@ LISUNA | T01.08i Keilan, not written yet | not shouting now; he was in the room, and he understood the confession |  | Your grandmother died ashamed of you.
+@@ LISUNA | T01.08j Keilan | there is no ending on it, and in Keilan that makes it a curse; the Pale are the dead who come home with nobody to call them | Eto nuve. | Don’t ever come home.
+@@ BATTISTA | T01.08k Castilian |  | ¿Y ahora qué dice? | What’s she saying now?
+@@ LOPE | T01.08l Castelano | he understood every word, and he can’t hit her again without telling the men why | Natha. | Nothing.
+@@ BATTISTA | K01.22 Castilian | nobody’s laughing now; he’s asking the one at the back, who hasn’t said a word | ¿Qué hacemos, don Álvaro? | What do we do, Don Álvaro?
+@@ MATEO | K01.23 Castilian | tired and a bit irritated, already turning to leave; it’s the only thing he says in the whole scene, and it’s his idea; it’s payback | Llevaos a la madre. | Take the mother.
+> Two of them grab Ralena, and she fights them all the way out. She doesn’t give herself up.
+@@ RALENA | K01.24 Keilan |  | Lisuna, ranol! | Lisuna, run!
+> Lisuna is staring at the man who said it. She understood him; out of all of them, he’s the face she keeps.
+> By the time she gets outside, they’re gone. This is why she tries to kill Mateo.
+-- If the player doesn’t
+@@ BATTISTA | K01.25 Castilian | to Lope, grinning; he can see that they have the same face | ¿Uno de los suyos? | One of theirs?
+> Lope slaps her. He slaps her either way; here it’s to prove to the men that he isn’t one of hers.
+@@ LOPE | T01.08f Castelano | to the men; he has it from the Gospel | Peldonadla. No save lo que dise. | Forgive her. She doesn’t know what she’s saying.
+@@ LISUNA | T01.08g Keilan | shouting, right in his face; it’s the worst word her people have for a Castilian, and nobody has ever called him one before | Sunkehel! | Rotten skin!
+@@ LISUNA | T01.08h Keilan | about that same face, she once told him it was ours and it wasn’t bad | Ko sisun neran aatha. Si nelviltha. | That face is ours. You stole it.
+@@ LISUNA | T01.08i Keilan, not written yet | not shouting now; he was in the room, and he understood the confession |  | Your grandmother died ashamed of you.
+@@ LISUNA | T01.08j Keilan | there is no ending on it, and in Keilan that makes it a curse; the Pale are the dead who come home with nobody to call them | Eto nuve. | Don’t ever come home.
+@@ BATTISTA | T01.08k Castilian |  | ¿Y ahora qué dice? | What’s she saying now?
+@@ LOPE | T01.08l Castelano | he understood every word, and he can’t hit her again without telling the men why | Natha. | Nothing.
+@@ BATTISTA | K01.26 Castilian | half laughing; nobody asked Lope to do any of this | Sólo veníamos por agua. | We only came for water.
+> They fill their jars and go; Lope leaves last. Ralena is safe, and every one of them knows where Lisuna lives.
+> The one at the back was the first to leave. Mateo; he has already had enough of it.
+> Neither one is the right answer. She gets slapped whatever she does. If she hits him, her mother pays for it too.

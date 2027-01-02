@@ -1,0 +1,89 @@
+source: docs/scripts/five-chimneys/please-do-not-touch.md
+== How it plays
+> Play as Lisuna. Objective text: “Find the way home.”
+> Spanish and Keilan have captions. English has none. The player may understand it, and Lisuna doesn’t, so the screen doesn’t help her.
+> Lisuna can’t read. The signs are for the player. She never reacts to the words, only to the things.
+> There is no timer and no meter on screen. The men’s radios get louder as they get closer.
+> Numbers to start from, to be tuned in play: the men arrive after 8 minutes, and every photo takes 30 seconds off.
+> Saves: museum_seen, took_bone, lab_found, caught_upstairs. She can’t fail this mission. Every ending moves the story on.
+|| Beat | What happens | Player control | Ends when
+|| 1 | The porch, the two flags and the doors | Walk and look; no danger | She goes through the doors
+|| 2 | The hall | Full control | She leaves the first room
+|| 3 | Her things in the cases, in any order | Look closely at each one | Any time; none is needed
+|| 4 | Visitors notice her and take photos | Keep moving, stand still beside the mannequins, or hide behind cases and columns | She leaves, or the men arrive
+|| 5 | The bone piece | Choice: take it or leave it. Taking it sets off the alarm, and the men are 40 seconds away | She has it, or walks on
+|| 6 | The bookcase. Optional, and nothing points to it | Pull it by the edge | It shuts behind her, and “1217” starts
+|| 7 | The way out | Walk to the front door, or be caught | Black
+== Out of the cave
+> The back of the cave goes white. The sound of the sea stops. Lisuna keeps walking, and her feet are on tiles.
+> She’s on a porch with a railing. There are hotels, a crane and a road full of cars where the trees should be. The porch and the view are already in the game.
+@@ LISUNA | X01.01 Keilan | quietly; she looks for it before she looks at anything else | Olvun voi aane? | Where is the forest?
+> The player can stand at the railing for as long as they like.
+> Two flags fly over the porch. The American one is higher and bigger. The other is lower and faded, with her father’s mark in the middle of it, upside down. She doesn’t look at the big one.
+> She turns round to go back. The cave is gone. There are two glass doors where it was, and they slide open by themselves. Nobody asked who she was; at home nobody opens a door like that.
+== The hall
+> White walls, pale stone, and windows from the floor to the ceiling. Every one of them has the hotels in it. The air is cold, and there’s a smell she doesn’t know.
+@@ A SIGN | X01.02 Spanish, then English |  | Museo Nacional de Esmaru. Bienvenidos. | Esmaru National Museum. Welcome.
+@@ A SIGN | X01.03 Spanish, then English | in big letters over the first room | El pueblo desaparecido. Los keilan vivieron en esta isla. Nadie sabe qué fue de ellos. | The Vanished People. The Keilan once lived on this island. Nobody knows what became of them.
+@@ A RECORDED VOICE | X01.04 Spanish | warm, from the ceiling; it’s what Mateo’s paper says. Then it says it again in English | Cuando llegaron los primeros colonos, la isla estaba vacía. | When the first settlers arrived, the island was empty.
+@@ LISUNA | X01.05 Keilan | her palm flat on the window; it’s what she says at every empty house on the island | Nera tesa aatha. | We’re still here.
+== Her things
+> Clothes on mannequins with no faces. Jewelry, cups and tools in glass cases. Every sign says “ancient”. The player can walk up to any of them, in any order.
+-- A man’s cape
+@@ A SIGN | X01.06 Spanish, then English |  | Túnica ceremonial antigua. Posiblemente de un sacerdote. | Ancient ceremonial robe. Possibly a priest’s.
+@@ LISUNA | X01.07 Keilan | it was his coat | Te nen athon aatha. | This is my father’s.
+-- Two small cups
+@@ A SIGN | X01.08 Spanish, then English |  | Función desconocida. | Purpose unknown.
+@@ LISUNA | X01.09 Keilan | Ralena still fills both of them at supper, for the twins, and puts them away again | Ko nen inun aatha. | That’s my mother’s.
+-- Two dresses, side by side
+@@ A SIGN | X01.10 Spanish, then English |  | Dos prendas de una misma mujer. | Two garments belonging to the same woman.
+@@ LISUNA | X01.11 Keilan | looking at the first one | Ko Aulinain aatha. | That’s Aulinai’s.
+@@ LISUNA | X01.12 Keilan | looking at the second one | Ko nen aatha. | That’s mine.
+-- A stone
+@@ A SIGN | X01.13 Spanish, then English |  | Piedra antigua. Marcaba un límite. | Ancient stone. It marked a boundary.
+> It’s one of the fifty. She puts her hand out to touch it, the way Willa does, and her hand hits the glass. No line.
+-- A very small necklace
+@@ A SIGN | X01.14 Spanish, then English |  | Collar infantil. | Child’s necklace.
+@@ LISUNA | X01.15 Keilan | it’s her own knot, and she has never made one that small; years later, when she has a child, the player makes it | Ne te ma nokiltha. | I didn’t make this.
+-- A Keilan house, built inside the museum
+@@ A SIGN | X01.16 Spanish, then English | on a grinding stone | Por favor, no tocar. | Please do not touch.
+> A mannequin with no face is kneeling at the stone. If the player kneels down on the other side and turns it, it works. The sound goes all through the building, and everybody looks.
+-- The bone piece
+@@ A SIGN | X01.17 Spanish, then English | if she never gave it to Lope, leave out the grave; she’s wearing the same piece while she looks at it | Amuleto antiguo, para la suerte. Hallado en una tumba cristiana. | Ancient amulet, for luck. Found in a Christian grave.
+@@ LISUNA | X01.18 Keilan | very quiet | Te nen athon aho aatha. | This is my father’s bone piece.
+? Break the glass and take it.
+? Leave it there.
+> If she takes it, the alarm goes off, and every phone in the room turns round.
+== Smile
+> Nobody minds her while she keeps moving. If she runs, touches something, or stands in front of a case for too long, somebody notices her.
+@@ A WOMAN | X01.19 English, no caption | her phone is already up | Oh my God, look at her. She’s so good. |
+@@ HER HUSBAND | X01.20 English, no caption |  | Is she part of it? |
+@@ A GIRL | X01.21 Spanish | she takes it without waiting for an answer | ¿Te puedo tomar una foto? | Can I take your picture?
+@@ HER FRIEND | X01.22 Spanish | laughing | ¿Cuánto te pagan por esto? | How much do they pay you for this?
+@@ A MAN | X01.23 English, no caption | the flash goes off in her face | Smile! |
+@@ LISUNA | X01.24 Keilan | backing away | Si hai aane? | Who are you?
+@@ THE WOMAN | X01.25 English, no caption | delighted; more people are coming over | She even does the language! |
+@@ A LITTLE BOY | X01.26 Spanish | he’s the only one without a phone | Mamá, tiene miedo. | Mom, she’s scared.
+@@ HIS MOTHER | X01.27 Spanish | she takes a picture too | Está actuando, mi amor. | She’s acting, sweetheart.
+> With every photo, a radio crackles somewhere in the building, a little closer each time.
+-- If she stands still beside the mannequins
+> The visitors walk straight past. One of them leans in, right up to her face. The player has to keep still; the button is “don’t move”
+@@ A VISITOR | X01.28 English, no caption | to a friend | Wow. This one looks so real. |
+-- If she goes through the gift shop
+> A whole wall of necklaces with her father’s mark on them, upside down. The tag says “Suerte / Luck”. A girl is trying one on in the mirror. No line.
+== The bookcase
+> At the far end there’s a reading room. It’s the only room with no windows. One wall is all books, and the floor in front of it is scratched in a curve. No marker and no hint.
+@@ SOMEBODY BEHIND THE WALL | X01.29 Keilan | a woman, very faint, half singing; it’s the counting song | Aan. Tavi. Meis. Kathu. | One. Two. Three. Four.
+@@ LISUNA | X01.30 Keilan | her ear against the books | Hai kosa aane? | Who’s there?
+> The player pulls the bookcase open by its edge. It shuts behind her by itself. Go to “1217”.
+== If she gets to the front door
+> The closer she gets, the more the floor tilts. The voices go far away. Through the glass there’s real sun on real grass. From about ten metres out, so it never feels sudden.
+> She gets her hand flat on the door. It starts to slide open. Black. She never sets foot outside.
+> She wakes up in the grass near her village. Her wrist is bare. If she took the bone piece, it’s in her hand.
+== If the men get to her first
+> Two men in dark suits come across the hall without hurrying. People move out of the way for them.
+@@ A MAN IN A SUIT | X01.31 English, no caption | polite | Ma’am, you need to come with us. |
+> She backs up until there’s glass behind her. They take one arm each. The visitors clap. They think it’s the end of the show.
+> Black. If she had the bone piece, it’s gone. Go to “The number” in “1217”.
+~ JESSIE TO DECIDE | When this opens. It’s written for any open day after Day 4. It could also wait until she thinks her people have won.
+~ JESSIE TO DECIDE | The child’s necklace, hiding beside the mannequins, and the number if she’s caught upstairs were suggested to Jessie. She hasn’t said yes or no to them.

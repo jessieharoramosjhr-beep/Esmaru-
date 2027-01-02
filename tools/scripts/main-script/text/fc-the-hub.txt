@@ -1,0 +1,20 @@
+source: docs/scripts/five-chimneys/the-hub.md
+== How it plays
+||   | How it plays
+|| Opens when | The first day the player wakes up as Mateo, after Day 4
+|| What the player does | Walk the village and pick a house
+|| Choices | Take the bed, or give it back
+|| Saves | took_bed
+== Overheard
+> Lines the player overhears in the village over the first weeks. None of them is a scene.
+@@ BATTISTA | U01.01 Castilian | pacing out where the barrels will go | Buen sitio. Ya tiene techo, y ya saben rezar. | Good spot. It’s already got roofs, and they already know how to pray.
+@@ INÉS | U01.02 Castilian | kindly, about the bed, to the woman whose bed it is | Ésta me la quedo yo, hija. Tú te apañas, ¿verdad? | I’ll take this one, dear. You’ll manage, won’t you?
+@@ THE TWINS’ FATHER | U01.03 Castelano | he has been sleeping in the chapel for a week | Lo que haga halta. | Whatever you need.
+@@ ARKAITZ | U01.04 Castilian | at Mass, a little surprised | Rezan igual que nosotros. | They pray just like us.
+@@ BATTISTA | U01.05 Castilian | nobody decided it; by the second Sunday everyone knows where to stand | Igual. Pero al fondo. | Just like us. But at the back.
+@@ THE TWINS’ FATHER | U01.06 Castelano | to Mateo, smiling, in his good clothes | ¿Y cuándo nos volvemos? A Castila. | And when are we going back? To Castile.
+@@ MATEO | U01.07 Castilian | answer 1; he believes it for years | Pronto. | Soon.
+@@ MATEO | U01.08 Castilian | answer 2; he laughs, because he thinks it’s a joke | No habéis entendido. | You haven’t understood.
+@@ SANCHA | U01.09 Castelano | turning for Inés, in her best Toledo accent; the dress has sleeves now, and a cross | Así la llevan ellas. Yo la he mejorado. | This is how they wear it. I’ve improved it.
+@@ INÉS | U01.10 Castilian | really asking | ¿Y a ellas les parece bien? | And they don’t mind?
+@@ SANCHA | U01.11 Castelano | she has never asked them | Les encanta. | They love it.

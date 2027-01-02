@@ -1,0 +1,64 @@
+source: docs/scripts/five-chimneys/the-bed.md
+== How it plays
+> Play as: Lisuna. Objective text: “Step where he steps.” Cues: F04, F05.
+> Fail: seen by a villager in beat 1; restart at the wall. Saves: told_mother_stones, wiped_cross.
+|| Beat | What happens | Player control | Ends when
+|| 1 | Into the village behind Lope | Crouch; stay in his footsteps | They’re inside the house
+|| 2 | Mencía confesses | Sit, stand, or take her hand; camera stays free | F04.57
+|| 3 | The kitchen | Choice: tell Jimena about the stones, or stay silent | F04.70
+|| 4 | Lope draws a cross on her forehead | Wipe it off now, or later | The twins leave
+== The bed
+@@ MENCÍA | F04.37 Castelano | “this”, not “her” | ¿Quién metió esto aquí? | Who let this in here?
+@@ MENCÍA | F04.38 Castelano | then the cough takes her | Huele a cabra. Huera. | It smells of goat. Out.
+@@ LOPE | F04.39 Castelano | leaning into the lamplight | Mira, nunu. Lo levo yo. | Look, nunu. I’m wearing it.
+@@ MENCÍA | F04.40 Castelano | by habit, before she has looked | No me digas nunu. Avuela. | Don’t call me nunu. Grandmother.
+@@ MENCÍA | F04.41 Castelano | now she has looked | ¿De dónde sacaste eso? | Where did you get that?
+@@ MENCÍA | F04.42 Castelano | to nobody | Nos las coltaron en la valca. A tothas. Lo vithe. | They cut them off us in the boat. All of us. I saw it.
+@@ MENCÍA | F04.42a Castelano | her hand in the box of cords, letting them go one at a time | Las más no legaron a viehas. Calenturas. Paltos. | Most of us never got old. Fevers. Childbirth.
+@@ MENCÍA | F04.42b Castelano | she means the Pale; she was nine when they took her | Y la noche. Eso no nos lo havían enseñatho aún. | And the dark. Nobody had taught us about that yet.
+@@ MENCÍA | F04.43 Keilan | her first Keilan in fifty years outside the fever; the twins look at each other | Willa alvene? | Does Willa live?
+@@ LISUNA | F04.44 Keilan |  | Ena. Willa alvetha. | Yes. Willa lives.
+@@ MENCÍA | F04.45 Keilan | what you ask a lost child | Si hain kivo aane? | Whose child are you?
+@@ LISUNA | F04.46 Keilan | she uses the “ours” that counts Mencía in | Ne nasin aatha. | I’m ours.
+@@ MENCÍA | F04.47 Keilan | no ending on it, so it sounds like a child or a liar; Lisuna waits | Humeisa tale aikil. | They came at night.
+@@ MENCÍA | F04.48 Keilan | she mends it herself | Humeisa tale aikiltha. Inu le Willa. | They came at night. I saw them. Mother and Willa.
+@@ MENCÍA | F04.49 Keilan |  | Inu nen esen huliltha. | Mother called my true name.
+@@ LISUNA | F04.50 Keilan |  | Si ma elvilne? | You didn’t answer?
+@@ MENCÍA | F04.51 Keilan | flat | Ne Kastila mimiltha. | I woke the Castilians.
+@@ MENCÍA | F04.52 Keilan | she was grown, and she won’t let herself off | Ne nen kivo hokiltha. | I was carrying my child.
+@@ MENCÍA | F04.53 Keilan | long silence after | Inu hentiltha. Ne thekiltha. | Mother died. I saw it.
+@@ MENCÍA | F04.53a Keilan | they know what she did; they don’t know she’s sorry. Flat all the way to here, almost bored, and she never asks to be forgiven | Tale ma tensitha. | They don’t know.
+@@ SANCHA | F04.54 Castelano | she understood every word; she is begging Lisuna to say it was a prayer | ¿Qué dise? ¿Está resando? | What’s she saying? Is she praying?
+@@ MENCÍA | F04.54a Castelano | she doesn’t answer Sancha; they were about twelve, and she was nine | Catalina. Isavel. Huana. Veatris. Las calenturas, el primel invielno. | Catalina. Isabel. Juana. Beatriz. The fevers, the first winter.
+@@ MENCÍA | F04.54b Castelano |  | Me ponían en methio, para dolmil. | They used to put me in the middle, to sleep.
+> She says four more names; the sound drops out, no caption. Their true names; the girls told each other in the boat, so that somebody would have them.
+@@ MENCÍA | F04.54c Castelano, then Keilan | the last part in Keilan; she doesn’t ask it for herself | Están vaho la higuera. Tale tamoki hoka. | They’re under the fig tree. Carry them home.
+@@ MENCÍA | F04.55 Castelano | this is the detail that breaks her voice; the one time she says the “our” that counts Lisuna in | En casa de nos aldía una lámpara, lo vithe. | There was a lamp burning in our house. I saw it.
+@@ MENCÍA | F04.56 Keilan | small; she has held it back too long | Willa hula. | Call Willa.
+@@ LOPE | F04.57 Castelano | at the door | Vienen. | They’re coming.
+== The kitchen
+> The only way out of the house is through the kitchen, and Jimena is in there. It’s the woman from the doorway.
+> She’s sitting at the table in the dark, with the back door wide open. She always leaves it open.
+@@ JIMENA | F04.58 Castelano | she doesn’t raise her voice, and the twins go | Vosotros dos, huera. | You two, outside.
+@@ JIMENA | F04.59 Castelano |  | ¿Cuántos años tienes? | How old are you?
+@@ LISUNA | F04.60 Castilian | in Castilian | Veinte. | Twenty.
+@@ JIMENA | F04.61 Castelano |  | Yo tenía dose. | I was twelve.
+@@ JIMENA | F04.62 Castelano | as if Lisuna had taken them from her | Veinte años en tu casa. Con tu madre. | Twenty years in your own house. With your mother.
+@@ JIMENA | F04.63 Castelano | she really is asking, and she waits for an answer | ¿Y pol qué tú sí? | Why do you get that?
+@@ JIMENA | F04.64 Castelano | it’s what she told Aulinai through the door | Loré un año. Luego se pasa. | I cried for a year. Then it passes.
+@@ JIMENA | F04.65 Castelano | her hands are flat on the table, and they’re shaking | Mírame. Estoy vien. | Look at me. I’m fine.
+@@ JIMENA | F04.66 Castelano | she thinks Aulinai just ran off | A la otra también se le habría pasatho. | It would have passed for the other one too.
+@@ JIMENA | F04.67 Keilan | in her broken Keilan, with no ending on it, like a child; her own family has never heard her say it | Hai neki ma aikil. | Nobody came for me.
+> The player tells her about the stones, or says nothing.
+@@ LISUNA | F04.68 Keilan | answer 1 | Ilmilmatavi tesen nalatha. Aan sin aatha. | There are fifty stones. One is yours.
+@@ JIMENA | F04.69 Castelano | answer 1; she needs it to be a lie, because if somebody has been missing her all this time, she had no reason to do what she did | Mientes. | You’re lying.
+@@ JIMENA | F04.70 Castelano | either way; she doesn’t call the men, because it’s her own children who’d be punished | Anda, vete. | Go on, get out.
+== The way out
+@@ SANCHA | F05.58 Castelano | close to tears; she means it, and there’s a bit of relief in it, because here is somebody worse off than her | Si te mueres así, aldes. Para siempre. | If you die like this, you’ll burn. Forever.
+@@ LOPE | F05.59 Castelano | he has wet his thumb and drawn a cross on her forehead | Ya está. Agora no te quemas. | There. Now you won’t burn.
+@@ LISUNA | F05.60 Keilan | she wipes it off | Mana. | No.
+@@ SANCHA | F05.61 Castelano | hurt; she steps back | Solo queremos ayuthalte. | We only want to help you.
+@@ LOPE | F05.62 Castelano | quietly, to his sister; they both understood the confession, and he has decided that they didn’t | Avuela tenía rasón. | Grandmother was right.
+~ JESSIE TO DECIDE | Was it their mother who died the night Mencía called out?
+~ JESSIE TO DECIDE | Keep Mencía’s box of cut cords, or cut it?
+~ JESSIE TO DECIDE | Could Lisuna end Mencía’s life at the bed, if Mencía asks her to?
