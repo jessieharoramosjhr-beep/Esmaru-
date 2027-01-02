@@ -45,7 +45,7 @@ def piers(K):
                 # the foot: a plain block a hand wider, then the flutes up to the ceiling
                 h = HALF + .07
                 K.box(x - h, y - h, z, x + h, y + h, z + .42, 'stone', skip='d', dens=14)
-                K.extrude(flutes(x, y, HALF), z + .42, top, 'flute', dens=16)
+                K.extrude(flutes(x, y, HALF), z + .42, top, 'flute', dens=(44, 9))
                 K.solid(x - h, y - h, z, x + h, y + h, top, 'pier')
 VOIDPIERS = {(x, y) for x in (12, 18, 30, 36) for y in (8, 24)} | {(12, 16), (36, 16)}
 
@@ -53,6 +53,7 @@ def floors(K):
     for lv, z in LV.items():
         K.zone = lv; R = [(0, 0, 48, 32)]
         if lv != 'G': R = minus(minus(R, VOID), WELL)
+        if lv == 'L1': R = minus(R, (18 + HALF, 0, 30 - HALF, .34))            # the porch's own stone runs in under the doors
         # cut on the grid, so what is off screen is not in the same piece and the light map keeps square pieces
         cells = [(a, b, c, d) for a, c in zip(GX, GX[1:]) for b, d in zip((0, 8, 16, 24), (8, 16, 24, 32))]
         for cx0, cy0, cx1, cy1 in cells:
@@ -209,7 +210,7 @@ def porch(K):
     # three stone planters along the rail (sheet A-02), and under them the three posts that carry it (sheet A-01)
     for x in (18.62, 24, 29.38):
         planter(K, x, -5.38, z, .42, .62); K.zone = 'G'
-        K.box(x - .5, -6.0, 0, x + .5, -5.0, .42, 'stone', skip='d', dens=10); K.extrude(flutes(x, -5.5, .42, n=4), .42, z - .62, 'flute', dens=10); K.zone = 'porch'
+        K.box(x - .5, -6.0, 0, x + .5, -5.0, .42, 'stone', skip='d', dens=10); K.extrude(flutes(x, -5.5, .42, n=4), .42, z - .62, 'flute', dens=(44, 8)); K.zone = 'porch'
     # the two poles, on round bronze feet; the American one is higher and its flag bigger (script U32.2)
     for x, h in ((19.05, 9.4), (20.25, 6.5)):
         K.extrude([(x + .2 * math.cos(t), -4.75 + .2 * math.sin(t)) for t in [2 * math.pi * i / 20 for i in range(20)]], z, z + .05, 'steel', caps='u', dens=10)
@@ -340,6 +341,6 @@ def build(parts='all'):
 EXTRA = []
 
 if __name__ == '__main__':
-    K = build(); n = sum(len(g.I) for g in K.groups.values()); a = sum(c[0] * c[1] * c[2] ** 2 for c in K.charts)
+    K = build(); n = sum(len(g.I) for g in K.groups.values()); a = sum(c[0] * c[1] * c[2][0] * c[2][1] for c in K.charts)
     print('groups', len(K.groups), 'triangles', n, 'pieces of light', len(K.charts), 'light points %.2f M' % (a / 1e6), 'panes', len(K.glass), 'solids', len(K.solids), 'lamps', len(K.lamps))
     for k, g in sorted(K.groups.items()): print('  ', k, len(g.I))

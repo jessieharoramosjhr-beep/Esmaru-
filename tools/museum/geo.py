@@ -24,7 +24,7 @@ class Kit:
         if k not in s.groups: s.groups[k] = Group(mat, s.zone)
         return s.groups[k]
     def chart(s, w, h, d=None):
-        s.charts.append([max(w, .01), max(h, .01), d or s.density, s.sheet]); return len(s.charts) - 1
+        d = d or s.density; s.charts.append([max(w, .01), max(h, .01), d if isinstance(d, tuple) else (d, d), s.sheet]); return len(s.charts) - 1     # d: light points a metre, across and up
 
     # ---- one flat four-cornered face, corners against the clock seen from outside
     def quad(s, a, b, c, d, mat, dens=None, uv=None, n=None):
@@ -143,8 +143,7 @@ def pack(charts, sheets):
         while True:
             items = []
             for i in ids:
-                w, h, d, _ = charts[i]; pw, ph = max(1, math.ceil(w * d * scale)), max(1, math.ceil(h * d * scale))
-                turn = ph > pw and ph > 64 and False
+                w, h, d, _ = charts[i]; pw, ph = max(1, math.ceil(w * d[0] * scale)), max(1, math.ceil(h * d[1] * scale))
                 items.append((ph + 2 * PAD, pw + 2 * PAD, i))
             items.sort(reverse=True); sky = [(0, 0, size)]; ok = True; res = {}
             for ph, pw, i in items:
